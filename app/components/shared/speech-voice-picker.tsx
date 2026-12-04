@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { Check, Volume2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CONTENT_LANGUAGE_LABELS, toSpeechLocale } from "@/lib/i18n/locales";
+import { fillTemplate } from "@/lib/i18n/format";
 import {
   useSpeech,
   useSpeechGender,
@@ -39,9 +40,7 @@ function subscribeNoop(): () => void {
 }
 
 function interpolate(template: string, values?: Record<string, unknown>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    values && key in values ? String(values[key]) : match,
-  );
+  return fillTemplate(template, values);
 }
 
 interface SpeechVoicePickerProps {
