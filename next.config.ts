@@ -14,7 +14,12 @@ const nextConfig: NextConfig = {
   // need those files in their server trace; including them everywhere would
   // multiply ~14 MB by every function in the deployment.
   outputFileTracingIncludes: (() => {
-    const storyContent = ["./content/stories/compiled/**/*.json.br"];
+    const storyContent = [
+      "./content/stories/compiled/**/*.json.br",
+      // The loader resolves tier filenames from the committed manifest.
+      "./content/stories/manifest.json",
+    ];
+    const cambridgePathway = ["./content/curricula/cambridge/pathway.json"];
     const pages = [
       "/*/leaderboard",
       "/*/learn",
@@ -44,9 +49,12 @@ const nextConfig: NextConfig = {
       "/api/v1/story-choices",
       "/api/v1/story-progress",
     ];
-    return Object.fromEntries(
-      [...pages, ...api].map((route) => [route, storyContent]),
+    const entries: Array<[string, string[]]> = [...pages, ...api].map(
+      (route) => [route, storyContent],
     );
+    // `/practice` also reads the Cambridge pathway pack at request time.
+    entries.push(["/*/practice", [...storyContent, ...cambridgePathway]]);
+    return Object.fromEntries(entries);
   })(),
   
   // Image optimization
