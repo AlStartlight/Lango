@@ -2,7 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { getSessionContext } from "@/lib/auth/session";
 import { isUiLocale } from "@/lib/i18n/locales";
 import { getSceneDetail } from "@/lib/story/repository";
-import { getEpisodeJourney } from "@/lib/story/journey";
+import { getEpisodeJourney, episodeIdFromSceneId } from "@/lib/story/journey";
 import { StoryReader } from "@/components/story/story-reader";
 
 export const dynamic = "force-dynamic";
@@ -23,13 +23,18 @@ export default async function ReaderPage({
   const explanationLocale = ["id", "en", "ja"].includes(context.user.explanationLocale)
     ? context.user.explanationLocale
     : "en";
-  const scene = await getSceneDetail(context.user.id, sceneId, explanationLocale);
+  // Both loaders only need the scene id. Resolve the episode from the content
+  // map (O(1)) and run them together so the reader pays one round trip window
+  // instead of two sequential ones.
+  const language = sceneId.slice(0, 2);
+  const episodeId = episodeIdFromSceneId(sceneId);
+  const [scene, journey] = await Promise.all([
+    getSceneDetail(context.user.id, sceneId, explanationLocale),
+    episodeId
+      ? getEpisodeJourney(context.user.id, { language, episodeId })
+      : Promise.resolve(null),
+  ]);
   if (!scene) notFound();
-
-  const journey = await getEpisodeJourney(context.user.id, {
-    language: scene.languageCode,
-    episodeId: scene.episode.id,
-  });
   if (!journey) notFound();
   if (journey.current?.status === "locked") {
     redirect(`/${lang}/reader?locked=${scene.episode.id}`);
