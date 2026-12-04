@@ -16,6 +16,8 @@ const bodySchema = z.object({
     order: z.array(z.string().max(80)).max(20).optional(),
   }),
   timeSpentMs: z.number().int().min(0).max(30 * 60 * 1000).optional(),
+  /** Bahasa umpan balik/penjelasan; mengikuti bahasa tampilan halaman. */
+  explanationLocale: z.enum(["id", "en", "ja"]).optional(),
 });
 
 export async function POST(request: Request) {
@@ -28,7 +30,8 @@ export async function POST(request: Request) {
   const result = await saveJejakAttempt({
     userId: context.user.id,
     timezone: context.user.timezone,
-    explanationLocale: context.user.explanationLocale,
+    explanationLocale:
+      parsed.data.explanationLocale ?? context.user.explanationLocale,
     ...parsed.data,
   });
   if ("error" in result) {
