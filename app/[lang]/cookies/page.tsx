@@ -41,7 +41,7 @@ export default async function CookiesPage({ params }: Props) {
       
       <section className="w-full py-16 md:py-24 px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
+          <div className="rounded-2xl bg-white p-5 shadow-lg sm:p-8 md:p-12">
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               {translations.legal?.cookies?.title || 'Cookie Policy'}
             </h1>
@@ -62,7 +62,7 @@ export default async function CookiesPage({ params }: Props) {
               <p>
                 These cookies are necessary for the website to function properly. They enable core functionality such as security, network management, and account access. You cannot opt-out of these cookies.
               </p>
-              <table className="w-full border-collapse">
+              <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"><table className="w-full min-w-[32rem] border-collapse">
                 <thead>
                   <tr className="border-b">
                     <th className="text-left py-2">Cookie</th>
@@ -87,13 +87,13 @@ export default async function CookiesPage({ params }: Props) {
                     <td className="py-2">1 year</td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
               
               <h3>Analytics Cookies</h3>
               <p>
                 These cookies help us understand how visitors interact with our website by collecting and reporting information anonymously.
               </p>
-              <table className="w-full border-collapse">
+              <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"><table className="w-full min-w-[32rem] border-collapse">
                 <thead>
                   <tr className="border-b">
                     <th className="text-left py-2">Cookie</th>
@@ -113,7 +113,7 @@ export default async function CookiesPage({ params }: Props) {
                     <td className="py-2">2 years</td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
               
               <h3>Marketing Cookies</h3>
               <p>

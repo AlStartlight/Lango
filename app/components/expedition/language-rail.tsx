@@ -19,9 +19,12 @@ export function LanguageRail({
 }) {
   const list = languages ?? LANGUAGE_SUPPORT_LIST;
   return (
-    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 exp-scroll-hide">
+    <div
+      className="flex snap-x items-center gap-2 overflow-x-auto pb-1.5 exp-scroll-hide"
+      aria-label={label}
+    >
       {label ? (
-        <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wide text-exp-outline">
+        <span className="shrink-0 pr-1 text-[10px] font-extrabold uppercase tracking-wide text-exp-outline">
           {label}
         </span>
       ) : null}
@@ -31,9 +34,9 @@ export function LanguageRail({
           href={hrefFor(support.code)}
           prefetch={false}
           aria-current={support.code === active ? "page" : undefined}
-          className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold transition-colors ${
+          className={`inline-flex min-h-11 shrink-0 snap-start items-center whitespace-nowrap rounded-full px-3.5 text-[11px] font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-exp-primary ${
             support.code === active
-              ? "bg-exp-primary text-exp-on-primary"
+              ? "bg-exp-primary text-exp-on-primary shadow-[0_2px_0_var(--exp-primary)]"
               : "bg-exp-surface-lowest text-exp-on-surface-variant hover:bg-exp-container"
           }`}
         >

@@ -16,8 +16,8 @@ export default async function ReviewPage({ params }: Props) {
   const items = await getReviewQueue(user.id, user.targetLanguage);
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-12">
-      <div className="mb-8 flex items-center justify-between gap-4">
+    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-primary">
             Review queue
@@ -28,7 +28,7 @@ export default async function ReviewPage({ params }: Props) {
         </div>
         <Link
           href={`/${lang}/learn`}
-          className="rounded-xl border border-default px-4 py-2 text-sm font-medium text-secondary-text hover:bg-elevated"
+          className="inline-flex min-h-11 items-center rounded-xl border border-default px-4 text-sm font-medium text-secondary-text hover:bg-elevated"
         >
           Kembali belajar
         </Link>

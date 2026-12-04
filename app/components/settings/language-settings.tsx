@@ -243,7 +243,7 @@ export function LanguageSettings({
     <section
       id="bahasa"
       aria-labelledby="language-settings-title"
-      className="rounded-2xl border border-default bg-surface p-6"
+      className="rounded-2xl border border-default bg-surface p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>

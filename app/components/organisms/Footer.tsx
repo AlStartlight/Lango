@@ -46,15 +46,15 @@ export default function Footer() {
   return (
     <footer className="w-full border-t border-gray-800/20 pt-12 pb-6 px-4">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="md:col-span-2"
+            className="col-span-2 sm:col-span-3 md:col-span-2"
           >
-            <Link href="/" className="inline-block">
+            <Link href={`/${locale}`} className="inline-block">
               <Image src="/Logo.png" alt={t('common.logoAlt')} width={82} height={32} />
             </Link>
             <div className="flex items-center gap-3 mt-4">
@@ -77,12 +77,12 @@ export default function Footer() {
               transition={{ duration: 0.5, delay: (colIdx + 1) * 0.1 }}
             >
               <h4 className="font-bold text-gray-900 mb-4">{t(footerLinks[title as keyof typeof footerLinks])}</h4>
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 {links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={getLocalizedPath(link.href, locale)}
-                      className="text-sm text-gray-500 hover:text-gray-900 transition-colors duration-200"
+                      className="inline-flex min-h-9 items-center text-sm text-gray-500 transition-colors duration-200 hover:text-gray-900"
                     >
                       {t(link.label)}
                     </Link>
@@ -102,7 +102,7 @@ export default function Footer() {
               revokeConsent();
               window.location.reload();
             }}
-            className="text-sm text-gray-500 hover:text-gray-900 underline transition-colors"
+            className="inline-flex min-h-11 items-center text-sm text-gray-500 underline transition-colors hover:text-gray-900"
           >
             {t('footer.cookieSettings', 'Cookie Settings')}
           </button>
@@ -121,8 +121,8 @@ function SocialIcon({ icon }: { icon: string }) {
   };
 
   return (
-    <a href="#" className="w-8 h-8 rounded-full bg-gray-900 flex items-center justify-center hover:bg-gray-700 transition-colors duration-200">
-      <svg className="w-3.5 h-3.5 fill-white" viewBox="0 0 24 24">
+    <a href="#" aria-label={`Lango on ${icon}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-gray-900 transition-colors duration-200 hover:bg-gray-700">
+      <svg className="h-4 w-4 fill-white" viewBox="0 0 24 24" aria-hidden="true">
         <path d={icons[icon]} />
       </svg>
     </a>

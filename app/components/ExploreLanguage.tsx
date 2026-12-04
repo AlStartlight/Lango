@@ -36,13 +36,13 @@ export default function ExploreLanguage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.4, duration: 0.5 }}
-                className="absolute -bottom-6 -right-4 bg-white rounded-2xl shadow-lg p-4 space-y-2"
+                className="mt-3 w-full space-y-2 rounded-2xl bg-white p-3 shadow-lg sm:p-4 lg:absolute lg:-bottom-6 lg:-right-4 lg:mt-0 lg:w-auto"
               >
                  <p className="text-xs text-gray-500 font-medium">{t('home.explore.iWantToLearn')}</p>
                  {languages.map((item) => (
                   <div
                      key={item.key}
-                    className="flex items-center gap-3 px-4 py-2 bg-white border border-gray-100 rounded-xl hover:bg-gray-50 cursor-pointer transition-all"
+                    className="flex min-h-10 items-center gap-3 rounded-xl border border-gray-100 bg-white px-4 py-2 transition-all hover:bg-gray-50"
                   >
                     <Image 
                       src={item.flag} 

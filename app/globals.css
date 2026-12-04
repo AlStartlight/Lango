@@ -181,10 +181,20 @@
   --color-exp-cream: var(--exp-cream);
 }
 
+html,
+body {
+  /* Animated sections translate on the X axis before they enter the viewport.
+     `clip` (unlike `hidden`) contains that motion without creating a scroll
+     container, so sticky headers/docks keep working on every page. */
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+  min-width: 0;
 }
 
 /* -------------------------------------------------------------------------

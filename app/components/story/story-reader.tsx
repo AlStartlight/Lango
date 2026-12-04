@@ -444,7 +444,7 @@ export function StoryReader({
                   type="button"
                   onClick={() => active && speak(active.text, active.id, speed)}
                   aria-label={active && speakingId === active.id ? copy.stop : copy.audio}
-                  className="grid h-9 w-9 place-items-center rounded-full bg-exp-primary text-exp-on-primary shadow-[0_3px_0_var(--exp-primary)] active:translate-y-0.5"
+                  className="grid h-11 w-11 place-items-center rounded-full bg-exp-primary text-exp-on-primary shadow-[0_3px_0_var(--exp-primary)] active:translate-y-0.5"
                 >
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                 </button>
@@ -461,7 +461,7 @@ export function StoryReader({
                   type="button"
                   onClick={() => setSpeed((value) => (value === 1 ? 0.8 : value === 0.8 ? 0.6 : 1))}
                   aria-label={expCopy.audioSpeed}
-                  className="rounded-full bg-exp-container-highest px-2.5 py-1 text-[10px] font-extrabold hover:bg-exp-container"
+                  className="inline-flex min-h-11 items-center rounded-full bg-exp-container-highest px-3.5 text-[11px] font-extrabold hover:bg-exp-container"
                 >
                   {speed.toFixed(1)}x
                 </button>
@@ -469,7 +469,7 @@ export function StoryReader({
                   type="button"
                   onClick={() => setTranslation((value) => !value)}
                   aria-pressed={translation}
-                  className="flex items-center gap-1 rounded-full bg-exp-tertiary-fixed px-2.5 py-1 text-[10px] font-extrabold text-exp-on-tertiary-fixed"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-full bg-exp-tertiary-fixed px-3.5 text-[11px] font-extrabold text-exp-on-tertiary-fixed"
                 >
                   <SubtitlesIcon />
                   {scene.languageCode.toUpperCase()} / {locale.toUpperCase()}
@@ -507,7 +507,7 @@ export function StoryReader({
             <Toggle active={large} onClick={() => setLarge((value) => !value)}>
               Aa
             </Toggle>
-            <span className="ml-auto flex items-center gap-1 rounded-full bg-exp-surface-low px-2.5 py-1 text-[10px] font-extrabold text-exp-on-surface-variant">
+            <span className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-full bg-exp-surface-low px-2.5 py-1 text-[10px] font-extrabold text-exp-on-surface-variant">
               <BookOpen className="h-3 w-3 text-exp-primary" aria-hidden="true" />
               {fill(expCopy.partProgress, { done: stepDone, total: stepTotal })}
             </span>
@@ -1383,7 +1383,7 @@ function Toggle({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-8 rounded-full px-3 text-[10px] font-extrabold transition-colors ${
+      className={`min-h-11 rounded-full px-3.5 text-[11px] font-extrabold transition-colors ${
         active
           ? "bg-exp-primary/10 text-exp-primary ring-1 ring-exp-primary-container"
           : "bg-exp-surface-low text-exp-on-surface-variant hover:bg-exp-container"
