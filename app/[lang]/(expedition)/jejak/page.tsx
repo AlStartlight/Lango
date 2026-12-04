@@ -17,7 +17,14 @@ import {
   Zap,
 } from "lucide-react";
 import { getSessionContext } from "@/lib/auth/session";
-import { isUiLocale, resolveContentLanguage } from "@/lib/i18n/locales";
+import {
+  isUiLocale,
+  pickLocalizedText,
+  resolveContentLanguage,
+  toContentLanguage,
+  toTextLocale,
+} from "@/lib/i18n/locales";
+import { findJejakCaseForLanguage } from "@/lib/jejak/content";
 import { getJejakHub } from "@/lib/jejak/progress";
 import { StoryArtwork } from "@/components/expedition/art";
 import { jejakCopy } from "@/components/jejak/copy";
@@ -39,7 +46,16 @@ export default async function JejakPage({
   if (!context) redirect(`/${lang}/sign-in`);
   const uiLocale = isUiLocale(lang) ? lang : "en";
   const copy = jejakCopy(uiLocale);
-  const language = resolveContentLanguage(context.user.targetLanguage, uiLocale);
+  const preferredLanguage = resolveContentLanguage(
+    context.user.targetLanguage,
+    uiLocale,
+  );
+  const routeLanguage = toContentLanguage(uiLocale);
+  const language = findJejakCaseForLanguage(preferredLanguage)
+    ? preferredLanguage
+    : routeLanguage;
+  const textLocale = toTextLocale(uiLocale);
+  const isJapaneseUi = textLocale === "ja";
   const data = await getJejakHub({
     userId: context.user.id,
     language,
@@ -47,6 +63,12 @@ export default async function JejakPage({
     goalMinutes: context.user.dailyGoalMinutes,
   });
   const active = data.case;
+  const activeTitle =
+    active && isJapaneseUi ? active.titleTranslation.ja ?? active.title : active?.title;
+  const activeLogline =
+    active && isJapaneseUi && active.loglineJa ? active.loglineJa : active?.logline;
+  const activeSetting =
+    active && isJapaneseUi && active.settingJa ? active.settingJa : active?.setting;
   const nextHref =
     active?.nextScene
       ? `/${lang}/jejak/${active.slug}/${active.nextScene.slug}`
@@ -104,7 +126,7 @@ export default async function JejakPage({
             <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="min-h-56 lg:min-h-72">
                 <StoryArtwork
-                  setting={`${active.setting} night cafe`}
+                  setting={`${activeSetting} night cafe`}
                   worldId="ja-jejak"
                   palette={active.palette}
                   variantSeed={active.id}
@@ -124,14 +146,16 @@ export default async function JejakPage({
                       ) : null}
                     </div>
                     <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-exp-secondary-fixed">
-                        {active.nativeTitle}
-                      </p>
+                      {!isJapaneseUi ? (
+                        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-exp-secondary-fixed">
+                          {active.nativeTitle}
+                        </p>
+                      ) : null}
                       <h2 className="mt-1 text-2xl font-extrabold text-exp-surface-lowest drop-shadow sm:text-3xl">
-                        {active.title}
+                        {activeTitle}
                       </h2>
                       <p className="mt-1 line-clamp-2 max-w-md text-[12px] font-semibold text-exp-container-high">
-                        {active.logline}
+                        {activeLogline}
                       </p>
                     </div>
                   </div>
@@ -170,8 +194,7 @@ export default async function JejakPage({
                     {copy.contentWarning}
                   </p>
                   <p className="mt-1 text-[11px] font-semibold leading-snug text-exp-on-surface-variant">
-                    {active.contentWarning[uiLocale as "id" | "en" | "ja"] ??
-                      active.contentWarning.id}
+                    {pickLocalizedText(active.contentWarning, textLocale)}
                   </p>
                 </div>
 
@@ -219,10 +242,11 @@ export default async function JejakPage({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-exp-outline">
-                          {copy.chapter} {chapter.chapterNo} · {chapter.nativeTitle}
+                          {copy.chapter} {chapter.chapterNo}
+                          {!isJapaneseUi ? ` · ${chapter.nativeTitle}` : ""}
                         </p>
                         <h3 className="mt-0.5 text-sm font-extrabold">
-                          {chapter.title}
+                          {isJapaneseUi ? chapter.nativeTitle : chapter.title}
                         </h3>
                       </div>
                       <span className="text-[10px] font-extrabold text-exp-on-surface-variant">
@@ -230,7 +254,9 @@ export default async function JejakPage({
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] font-medium leading-snug text-exp-on-surface-variant">
-                      {chapter.summary}
+                      {isJapaneseUi && chapter.summaryJa
+                        ? chapter.summaryJa
+                        : chapter.summary}
                     </p>
                     <div className="mt-2 flex flex-col gap-1.5">
                       {chapter.scenes.map((scene) => {
@@ -263,11 +289,11 @@ export default async function JejakPage({
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-[12px] font-extrabold">
-                                {scene.title}
+                                {isJapaneseUi ? scene.nativeTitle : scene.title}
                               </span>
                               <span className="block truncate text-[10px] font-semibold text-exp-on-surface-variant">
-                                {scene.nativeTitle} · {scene.estimatedMinutes}{" "}
-                                {copy.minutes}
+                                {isJapaneseUi ? "" : `${scene.nativeTitle} · `}
+                                {scene.estimatedMinutes} {copy.minutes}
                               </span>
                             </span>
                             {scene.locked ? (
