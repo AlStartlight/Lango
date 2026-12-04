@@ -13,6 +13,48 @@ function assert(condition: boolean, message: string) {
 
 const exerciseIds = new Set<string>();
 
+function hasJapanese(value: { ja?: string }): boolean {
+  return typeof value.ja === "string" && value.ja.trim().length > 0;
+}
+
+function assertJapaneseCase(caseItem: (typeof JEJAK_CASES)[number]) {
+  const prefix = `${caseItem.id}`;
+  assert(Boolean(caseItem.loglineJa?.trim()), `${prefix}: loglineJa required`);
+  assert(Boolean(caseItem.settingJa?.trim()), `${prefix}: settingJa required`);
+  assert(hasJapanese(caseItem.contentWarning), `${prefix}: content warning ja required`);
+  for (const character of caseItem.characters) {
+    assert(Boolean(character.roleJa?.trim()), `${character.id}: roleJa required`);
+  }
+  for (const note of caseItem.cultureNotes) {
+    assert(Boolean(note.titleJa?.trim()), `${note.id}: titleJa required`);
+    assert(hasJapanese(note.body), `${note.id}: body ja required`);
+  }
+  for (const item of caseItem.vocabulary) {
+    assert(hasJapanese(item.gloss), `${item.term}: gloss ja required`);
+  }
+  for (const evidence of caseItem.evidence) {
+    assert(Boolean(evidence.titleJa?.trim()), `${evidence.id}: titleJa required`);
+    assert(hasJapanese(evidence.body), `${evidence.id}: body ja required`);
+  }
+  assert(Boolean(caseItem.deduction.promptJa?.trim()), `${prefix}: deduction promptJa required`);
+  assert(hasJapanese(caseItem.deduction.explanation), `${prefix}: deduction explanation ja required`);
+  for (const chapter of caseItem.chapters) {
+    assert(Boolean(chapter.summaryJa?.trim()), `${chapter.id}: summaryJa required`);
+    for (const scene of chapter.scenes) {
+      assert(Boolean(scene.settingJa?.trim()), `${scene.id}: settingJa required`);
+      assert(Boolean(scene.hookJa?.trim()), `${scene.id}: hookJa required`);
+      assert(Boolean(scene.clue.titleJa?.trim()), `${scene.clue.id}: titleJa required`);
+      assert(hasJapanese(scene.clue.body), `${scene.clue.id}: body ja required`);
+      for (const line of scene.lines) {
+        assert(hasJapanese(line.translation), `${line.id}: translation ja required`);
+      }
+      for (const exercise of scene.exercises) {
+        assert(hasJapanese(exercise.explanation), `${exercise.id}: explanation ja required`);
+      }
+    }
+  }
+}
+
 for (const caseItem of JEJAK_CASES) {
   assert(Boolean(caseItem.id), "case id is required");
   assert(Boolean(caseItem.slug), `${caseItem.id}: slug is required`);
@@ -83,6 +125,9 @@ for (const caseItem of JEJAK_CASES) {
   );
   for (const id of caseItem.deduction.timeline) {
     assert(evidenceIds.has(id), `${caseItem.id}: timeline evidence ${id} missing`);
+  }
+  if (caseItem.languageCode === "ja") {
+    assertJapaneseCase(caseItem);
   }
   assert(
     caseItem.deduction.options.some((option) => option.id === caseItem.deduction.answerId),
