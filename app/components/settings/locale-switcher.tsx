@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, ChevronDown, Loader2 } from "lucide-react";
 import {
@@ -22,6 +22,12 @@ interface LocaleSwitcherProps {
   contentLanguage?: string | null;
   className?: string;
   onLocaleChanged?: (next: UiLocale) => void;
+  /**
+   * `inline` renders the list inside the flow (used by the mobile menu so the
+   * drawer's height animation never clips the list). `popover` floats the
+   * list under the trigger for the desktop header.
+   */
+  variant?: "popover" | "inline";
 }
 
 interface LocaleApiResponse {
@@ -40,6 +46,7 @@ export function LocaleSwitcher({
   contentLanguage,
   className = "",
   onLocaleChanged,
+  variant = "popover",
 }: LocaleSwitcherProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -49,6 +56,8 @@ export function LocaleSwitcher({
   const [saving, setSaving] = useState<UiLocale | null>(null);
   const [error, setError] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const inline = variant === "inline";
 
   const activeLocale = isUiLocaleValue(currentLocale) ? currentLocale : "en";
   const active = LANGUAGE_REGISTRY[toContentLanguage(activeLocale)];
@@ -131,13 +140,16 @@ export function LocaleSwitcher({
   }
 
   return (
-    <div className={`relative ${className}`} ref={rootRef}>
+    <div className={`relative ${inline ? "w-full" : ""} ${className}`} ref={rootRef}>
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-11 items-center gap-2 rounded-xl border border-border-default bg-surface px-3 text-sm text-primary transition-colors hover:bg-elevated"
+        className={`flex min-h-11 items-center gap-2 rounded-xl border border-border-default bg-surface px-3 text-sm text-primary transition-colors hover:bg-elevated ${
+          inline ? "w-full justify-between" : ""
+        }`}
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-controls={menuId}
         aria-label={t("settings.uiLocale")}
         aria-busy={Boolean(saving)}
       >
@@ -148,21 +160,26 @@ export function LocaleSwitcher({
           height={14}
           className="h-3.5 w-5 rounded-sm object-cover"
         />
-        <span className="hidden sm:inline">{active.label}</span>
-        <span className="sm:hidden">{active.code.toUpperCase()}</span>
-        <ChevronDown className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+        <span className={inline ? "inline" : "hidden sm:inline"}>{active.label}</span>
+        <span className={inline ? "hidden" : "sm:hidden"}>{active.code.toUpperCase()}</span>
+        <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
       </button>
 
       {open && (
         <div
+          id={menuId}
           role="menu"
           aria-label={t("settings.uiLocale")}
-          className="absolute right-0 top-12 z-[70] w-72 overflow-hidden rounded-2xl border border-border-default bg-surface p-1.5 shadow-xl"
+          className={`overflow-hidden rounded-2xl border border-border-default bg-surface p-1.5 shadow-xl ${
+            inline
+              ? "mt-2 w-full"
+              : "absolute right-0 top-[calc(100%+0.5rem)] z-[70] w-72 max-w-[calc(100vw-1rem)]"
+          }`}
         >
           <p className="px-3 py-2 text-xs font-medium uppercase tracking-wider text-muted">
             {t("settings.uiLocale")}
           </p>
-          <div className="max-h-80 overflow-y-auto">
+          <div className="max-h-[min(21rem,55vh)] overflow-y-auto overscroll-contain">
             {UI_LOCALES.map((locale) => {
               const entry = LANGUAGE_REGISTRY[toContentLanguage(locale)];
               const selected = locale === activeLocale;
