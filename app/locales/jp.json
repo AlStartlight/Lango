@@ -771,6 +771,9 @@
     "explanationLocale": "説明の言語",
     "timezone": "タイムゾーン",
     "syncLanguages": "表示言語を学習言語に合わせる",
+    "applyChanges": "変更を適用",
+    "unsavedLanguageChange": "保存されていない変更があります。",
+    "targetLanguageChanged": "学習する言語を{{language}}に変更しました。他の言語の進捗は保持されます。",
     "saved": "保存しました",
     "saving": "保存中…",
     "saveError": "保存できませんでした。もう一度お試しください。",
@@ -915,5 +918,16 @@
       "B2": "複雑な議論と長い文章",
       "C1": "語感と抽象的な話題"
     }
+  },
+  "cookies": {
+    "title": "Cookieを使用しています",
+    "description": "より良い閲覧体験、パーソナライズされたコンテンツ、アクセス解析のためにCookieを使用しています。「すべて同意する」を押すと、Cookieの使用に同意したことになります。",
+    "learnMore": "Cookieポリシーの詳細",
+    "customize": "カスタマイズ",
+    "rejectAll": "すべて拒否",
+    "acceptAll": "すべて同意する",
+    "customizeTitle": "Cookieの設定",
+    "back": "戻る",
+    "savePreferences": "設定を保存"
   }
 }
