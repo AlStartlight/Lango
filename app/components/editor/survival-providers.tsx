@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { LearningLocaleProvider } from "@/components/editor/learning-locale-context";
 import { LearningI18nGate } from "@/components/editor/learning-i18n-gate";
 import { ModuleProvider } from "@/components/editor/number-name/module-context";
-import { GrammarProvider } from "@/components/editor/grammar/module-context";
 import type { ContentLanguage, UiLocale } from "@/lib/i18n/locales";
 
 /**
@@ -33,9 +32,7 @@ export function SurvivalWorkspaceProviders({
       curriculumLevel={curriculumLevel}
     >
       <ModuleProvider>
-        <GrammarProvider>
-          <LearningI18nGate locale={locale}>{children}</LearningI18nGate>
-        </GrammarProvider>
+        <LearningI18nGate locale={locale}>{children}</LearningI18nGate>
       </ModuleProvider>
     </LearningLocaleProvider>
   );
