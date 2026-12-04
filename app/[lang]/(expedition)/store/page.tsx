@@ -25,8 +25,7 @@ import { getExpeditionHud } from "@/lib/story/expedition";
 import { getResultsOverview } from "@/lib/story/report";
 import { getPassport } from "@/lib/story/repository";
 import { StoryArtwork, LangoMascot } from "@/components/expedition/art";
-import { LevelPills } from "@/components/expedition/level-pills";
-import { LanguageRail } from "@/components/expedition/language-rail";
+import { StudyFilters } from "@/components/molecules/StudyFilters";
 
 export const dynamic = "force-dynamic";
 
@@ -255,29 +254,29 @@ export default async function StorePage({
           </div>
         </section>
 
-        <div className="exp-card flex flex-col gap-2 p-3.5">
-          <LanguageRail
-            active={language}
-            label="Bahasa"
-            hrefFor={(code) => `/${lang}/store?language=${code}${tier ? `&tier=${tier}` : ""}`}
-          />
-          {overview ? (
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <LevelPills
-                levels={overview.levels}
-                activeTier={tier}
-                label="Level"
-                hrefFor={(value) => `/${lang}/store?tier=${value}&language=${language}`}
-              />
+        <StudyFilters
+          activeLanguage={language}
+          languageLabel="Bahasa"
+          languageHrefFor={(code) =>
+            `/${lang}/store?language=${code}${tier ? `&tier=${tier}` : ""}`
+          }
+          levels={overview?.levels ?? []}
+          activeTier={tier}
+          levelLabel="Level"
+          levelHrefFor={(value) =>
+            `/${lang}/store?tier=${value}&language=${language}`
+          }
+          trailing={
+            overview ? (
               <Link
                 href={`/${lang}/store?language=${language}`}
                 className="rounded-full bg-exp-surface-low px-2.5 py-1 text-[10px] font-extrabold text-exp-on-surface-variant hover:bg-exp-container"
               >
                 {copy.allLevels}
               </Link>
-            </div>
-          ) : null}
-        </div>
+            ) : null
+          }
+        />
 
         <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-12">
           <div className="flex flex-col gap-4 xl:col-span-8">
