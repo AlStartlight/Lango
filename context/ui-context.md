@@ -166,7 +166,7 @@ Primitives (defined in `globals.css`):
 Layout rules:
 
 - `ExpeditionShell` (`app/components/expedition/expedition-shell.tsx`) owns the fixed 288px sidebar, mobile drawer, HUD (streak / XP / hearts / daily target) and profile chip. All learner routes live under the `app/[lang]/(expedition)` route group, whose shared `layout.tsx` resolves the session + HUD + story catalog once and renders `StoryShell`. Pages must not render `StoryShell` themselves: the layout keeps the sidebar and HUD mounted across navigation, so only the page segment refetches when a link is clicked. The active sidebar item is derived client-side from `usePathname`; `loading.tsx` in the same group is the instant navigation skeleton.
-- Navigation is: Peta Petualangan (`/learn`), Cerita Interaktif (reader), Latihan & Kuis (`/practice`), Brankas Kata (`/vault`), Hasil & Evaluasi (`/results`), Perpustakaan Cerita (`/stories`), Papan Peringkat (`/leaderboard`), Toko Avatar & Hadiah (`/store`), plus Paspor, **Survival & Trial** (`/learn/survival`, the drill training camp) and **Suasana Belajar** (`/settings/ambience`).
+- Navigation is: Peta Petualangan (`/learn`), Jejak Kota (`/jejak`), Cerita Interaktif (reader), Latihan & Kuis (`/practice`), Brankas Kata (`/vault`), Hasil & Evaluasi (`/results`), Perpustakaan Cerita (`/stories`), Papan Peringkat (`/leaderboard`), Toko Avatar & Hadiah (`/store`), plus Paspor, **Survival & Trial** (`/learn/survival`, the drill training camp) and **Suasana Belajar** (`/settings/ambience`).
 - **Level and content-language rails:** `LevelPills` (`app/components/expedition/level-pills.tsx`) and `LanguageRail` (`app/components/expedition/language-rail.tsx`) are link-only Server Components. They change the story tier via `?tier=T1..T5` and the story language via `?language=<code>` without touching the UI locale in the URL or the saved account preference. All story pages (`/learn`, `/stories`, `/practice`, `/vault`, `/results`, `/store`) accept these parameters.
 - **Brankas Kata:** `/[lang]/vault` is a Spaced Repetition study session built from the vocabulary materials of the selected story level. Rating buttons 1–4 (`again/hard/good/easy`) call `POST /api/v1/review/rate`, which stores SM-2-style state in `SpacedReviewItem`; finishing a session calls `POST /api/v1/review/complete` for the daily +25 XP bonus (idempotent per local day).
 - **Hasil & Evaluasi:** `/[lang]/results` lists chapter reports; `/[lang]/results/[episodeId]` shows the star evaluation, per-skill mastery, XP/time/streak stats, vocabulary recap, scene trail, and next-chapter CTA. Reports are derived from `StorySceneProgress` + `ExerciseAttempt` rows whose `exerciseId` belongs to the episode; never count curriculum attempts that share the same lesson ID.
@@ -182,6 +182,23 @@ Layout rules:
   - Provenance, curation and the source-to-file mapping live in `docs/stitch-artwork.md`. Assets are pre-sized WebP (≤1280px scenes, ≤720px mascots) and served from the app, so no runtime image host is involved.
 - Copy lives in `app/components/expedition/copy.ts` (EN/ID/JA, EN fallback) and is interpolated with `fill()`.
 - Avoid Tailwind's `text-base` utility in new UI: the legacy `--color-base` token makes `text-base` also set text color to `--bg-base`. Use `text-[16px]` or an explicit `text-exp-*` color instead.
+
+## Jejak Kota (Gamified Urban-Legend Cases)
+
+`/[lang]/jejak` is the gamified case-file layer. The sidebar entry **Jejak Kota** sits directly after **Peta Petualangan**; mobile uses the same drawer. It is intentionally a separate experience from the slice-of-life story reader, but reuses the expedition shell, tokens, typography and artwork registry.
+
+- **Surfaces.** Hub (`/jejak`), case map (`/jejak/[caseId]`), scene player (`/jejak/[caseId]/[sceneId]`), evidence board (`/jejak/[caseId]/bukti`), archive (`/jejak/arsip`).
+- **Hub.** Beta pill, case hero with local artwork, active-file progress, hearts/streak/XP/level stat cards, chapter/scene rail, daily-quest card with claim buttons, archive summary, and an honest 13-language availability list (only `ja` is open in the pilot).
+- **Player.** One dialogue line at a time, speaker chip, TTS, kana/romaji/translation toggles, vocabulary rail, content note, then 3 exercises per scene. Exercise feedback is `aria-live`, never auto-advances, and shows the correct answer + explanation. On the last exercise the player completes the scene and shows the clue, XP and next-scene CTA.
+- **Evidence board.** Three-step deduction: order all evidence cards, choose exactly two key cards, choose a conclusion. Server grades timeline/key evidence/answer; stars are 1–3. Wrong deductions show the explanation and allow retry; correct deductions seal the case and route to the archive.
+- **Archive.** Sealed cases show native title, 1–3 stars, clue count and language. Empty state is honest.
+- **Hearts.** Uses server `UserStats.hearts`; the HUD and player show the same value. At 0 hearts the player offers Calm Practice (story progress saved, no XP/league points). Never imply that hearts can be bought with money.
+- **Visual rules.** `--exp-*` tokens only; `.exp-card`, `.exp-pill`, `.exp-progress`, `.exp-btn`, `.exp-answer`. The case identity is archive paper, ink, seals and evidence cards—not a second palette. Avoid `text-base` (legacy `--color-base` sets the text colour); use `text-[16px]`.
+- **Artwork.** Reuse local `public/images/stitch/**` through `StoryArtwork`; pass a fixed-height wrapper (`h-56`, `h-64`, etc.). Do not use `absolute inset-0` on `StoryArtwork` itself: the component has a `relative` base and the conflicting class can collapse the image to height 0.
+- **Honesty.** Pilot is beta; every surface carries the pending native/cultural/pedagogy review note. The hub only marks a language available when a case exists. The deduction is a learning assessment, not a factual claim about a real urban legend.
+- **Accessibility.** 44px controls, keyboard A–D / Enter, visible focus, `aria-pressed` on choices/tokens, `aria-live` feedback, no timer, no jumpscare, content note visible before the case.
+
+Reference screenshots: `docs/assets/jejak-hub.png`, `jejak-player.png`, `jejak-case.png`, `jejak-archive.png`, `jejak-mobile-hub.png`, `jejak-mobile-player.png`.
 
 ## Learning Ambience (Suasana Belajar)
 

@@ -129,6 +129,19 @@ The story layer is an additive extension of FS-09, not a second content platform
 - **Voice:** question audio uses the shared `useSpeech` voice catalogue; dictation uses the browser `SpeechRecognition` API when available and falls back to typing. No audio is uploaded or stored in v1.
 - **Honesty:** the report and hub label readiness as a practice signal, never a hiring prediction; content is labelled beta until native review.
 
+## Jejak Kota Pilot (PRD execution)
+
+`/[lang]/jejak` is the first **Jejak Kota** vertical slice: an original urban-legend case (`ja`, N5) built on the existing expedition shell. It deliberately adds **no tables or columns**; it reuses the generic progress surface so the pilot can ship before a content-platform migration.
+
+- **Content source:** `content/jejak/types.ts` defines the case → chapter → scene → line/exercise/evidence contract; `content/jejak/ja.ts` contains the pilot case (`jejak-ja-komorebi-sanji`, "Tamu Jam Tiga") with 9 scenes / 27 exercises / 5 evidence cards. `content/jejak/index.ts` is the server-safe registry. Answer keys, ordering keys, key evidence and deduction answers stay server-only and are stripped from public DTOs.
+- **Case-as-lesson persistence:** a case is stored as one `LessonProgress` row with `lessonId = case.id`, `languageCode`, `status`, `bestAccuracy`, `completedAt`, and `resumeState = { currentSceneId?, deduction?: { optionId, evidenceIds, timeline, correct, stars, submittedAt } }`. Scene completion stays in `StorySceneProgress` with `worldId = 'jejak:<language>'` and the real scene id. No `StoryProgress` row is created because that table has a foreign key to `StoryWorld`.
+- **Attempts and XP:** answers are written to `ExerciseAttempt` with `lessonId = case.id` and `questionType` = the content exercise type. XP is awarded through `XpEvent` with idempotency keys `jejak-attempt:<clientAttemptId>`, `jejak-scene:<sceneId>`, `jejak-chapter:<chapterId>`, `jejak-case:<caseId>`, `jejak-deduction:<caseId>` and `jejak-quest:<date>:<key>`. Daily quest claims use the same `XpEvent` unique key, so a retry cannot double-claim.
+- **Hearts and streak:** hearts reuse `UserStats.hearts` / `heartsUpdatedAt` (5 max, 1 per 30 minutes). Wrong answers consume a heart; at 0 hearts the case continues as **Calm Practice** without XP/league points. Scene completion still calls `touchStreak`; daily/language activity and `UserLanguageStats` are updated in the same transaction.
+- **Unlocking:** chapter 1 is open; chapter N opens when every scene in chapter N-1 is complete. Inside a chapter, scene N opens when scene N-1 is complete. Both the page and the mutation endpoints enforce the lock, so the API cannot be used to skip ahead or farm later scenes.
+- **Surfaces:** `/[lang]/jejak` (hub, daily quests, archive summary, availability), `/[lang]/jejak/[caseId]` (case map), `/[lang]/jejak/[caseId]/[sceneId]` (story/player), `/[lang]/jejak/[caseId]/bukti` (evidence board), `/[lang]/jejak/arsip` (seals/archive). The sidebar entry is derived from the pathname and sits after Adventure Map.
+- **APIs:** `POST /api/v1/jejak/attempts`, `POST /api/v1/jejak/progress`, `POST /api/v1/jejak/deduction`, `POST /api/v1/jejak/quests/claim`. All are authenticated, Zod-validated, server-graded and transaction-scoped with a 15s timeout.
+- **Rollout honesty:** only `ja` has a case; the hub lists the other 12 languages as `comingSoon`. The case is labelled **beta** and every surface carries the pending native/cultural/pedagogy review note. `npm run test:jejak` validates case structure, unique IDs, Japanese readings/romanization, answer keys, evidence references, and the deduction key.
+
 ## Invariants
 
 1. Request handlers do not run long-lived AI work — that belongs in background tasks.
@@ -144,3 +157,5 @@ The story layer is an additive extension of FS-09, not a second content platform
 10. Published curriculum content is immutable per `contentVersion`; retired questions are hidden from new learners but keep attempts/progress.
 11. Interview scores and readiness are computed and stored server-side; model output (future LLM evaluator) is never trusted as the score.
 12. Interview feedback is persisted as localized codes + numeric metrics, not as generated prose.
+13. Jejak Kota case answer keys, ordering keys, key evidence and deduction answers never leave the server; scene/chapter locks are enforced on both reads and mutations.
+14. Jejak Kota reuses `LessonProgress`, `StorySceneProgress`, `ExerciseAttempt`, `XpEvent` and `UserStats`; it adds no schema until the pilot is reviewed.
