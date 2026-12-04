@@ -24,8 +24,7 @@ import {
 import { getSessionContext } from "@/lib/auth/session";
 import { isUiLocale, resolveContentLanguage } from "@/lib/i18n/locales";
 import { getExpeditionDashboard } from "@/lib/story/expedition";
-import { LevelPills } from "@/components/expedition/level-pills";
-import { LanguageRail } from "@/components/expedition/language-rail";
+import { StudyFilters } from "@/components/molecules/StudyFilters";
 import { StoryArtwork, LangoMascot, pickArtVariant } from "@/components/expedition/art";
 import { expeditionCopy, fill } from "@/components/expedition/copy";
 import { storyCopy } from "@/components/story/story-copy";
@@ -127,42 +126,40 @@ export default async function LearnPage({
           </div>
         </section>
 
-        <div className="exp-card flex flex-col gap-2 p-3.5">
-          <LanguageRail
-            active={language}
-            label={copy.targetLanguage}
-            hrefFor={(code) =>
-              `/${lang}/learn?language=${code}${tier ? `&tier=${tier}` : ""}`
-            }
-          />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-          <LevelPills
-            levels={data.levels}
-            activeTier={
-              tier ??
-              data.levels.find((item) => item.label === data.catalog.levelLabel)?.tier ??
-              null
-            }
-            label={copy.level}
-            hrefFor={(value) => `/${lang}/learn?tier=${value}&language=${language}`}
-          />
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href={`/${lang}/results`}
-              className="exp-pill bg-exp-container text-exp-on-surface-variant hover:bg-exp-container-high"
-            >
-              <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-              {copy.results}
-            </Link>
-            <Link
-              href={`/${lang}/stories?language=${language}`}
-              className="text-[10px] font-extrabold text-exp-primary hover:underline"
-            >
-              {copy.library}
-            </Link>
-          </div>
-          </div>
-        </div>
+        <StudyFilters
+          activeLanguage={language}
+          languageLabel={copy.targetLanguage}
+          languageHrefFor={(code) =>
+            `/${lang}/learn?language=${code}${tier ? `&tier=${tier}` : ""}`
+          }
+          levels={data.levels}
+          activeTier={
+            tier ??
+            data.levels.find((item) => item.label === data.catalog.levelLabel)?.tier ??
+            null
+          }
+          levelLabel={copy.level}
+          levelHrefFor={(value) =>
+            `/${lang}/learn?tier=${value}&language=${language}`
+          }
+          trailing={
+            <>
+              <Link
+                href={`/${lang}/results`}
+                className="exp-pill bg-exp-container text-exp-on-surface-variant hover:bg-exp-container-high"
+              >
+                <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                {copy.results}
+              </Link>
+              <Link
+                href={`/${lang}/stories?language=${language}`}
+                className="text-[10px] font-extrabold text-exp-primary hover:underline"
+              >
+                {copy.library}
+              </Link>
+            </>
+          }
+        />
 
         <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
           {/* Left column */}

@@ -771,6 +771,9 @@
     "explanationLocale": "Bahasa penjelasan",
     "timezone": "Zona waktu",
     "syncLanguages": "Samakan bahasa tampilan dengan bahasa yang dipelajari",
+    "applyChanges": "Terapkan perubahan",
+    "unsavedLanguageChange": "Ada perubahan yang belum disimpan.",
+    "targetLanguageChanged": "Bahasa yang dipelajari diubah ke {{language}}. Progres bahasa lain tetap tersimpan.",
     "saved": "Tersimpan",
     "saving": "Menyimpan…",
     "saveError": "Gagal menyimpan. Coba lagi.",
@@ -915,5 +918,16 @@
       "B2": "Diskusi kompleks dan teks panjang",
       "C1": "Nuansa bahasa dan topik abstrak"
     }
+  },
+  "cookies": {
+    "title": "Kami menggunakan cookie",
+    "description": "Kami menggunakan cookie untuk meningkatkan pengalaman menjelajah, menampilkan konten yang dipersonalisasi, dan menganalisis lalu lintas. Dengan menekan \"Terima Semua\", Anda menyetujui penggunaan cookie kami.",
+    "learnMore": "Pelajari Kebijakan Cookie kami",
+    "customize": "Sesuaikan",
+    "rejectAll": "Tolak Semua",
+    "acceptAll": "Terima Semua",
+    "customizeTitle": "Preferensi Cookie",
+    "back": "Kembali",
+    "savePreferences": "Simpan preferensi"
   }
 }

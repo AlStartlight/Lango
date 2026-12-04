@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
+import { pickLocalizedText } from "@/lib/i18n/locales";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { awardXp, dateKeyInTimezone, touchStreak } from "@/lib/learning/progress";
 import {
@@ -100,7 +101,12 @@ export interface JejakSceneResult {
   nextScene: { id: string; slug: string; title: string } | null;
   chapterCompleted: boolean;
   caseCompleted: boolean;
-  clue: { id: string; title: string; body: Record<string, string> } | null;
+  clue: {
+    id: string;
+    title: string;
+    titleJa?: string;
+    body: Record<string, string>;
+  } | null;
 }
 
 function safeResumeState(value: Prisma.JsonValue | null): JejakResumeState {
@@ -146,15 +152,6 @@ function correctAnswerText(exercise: {
   return (
     exercise.choices.find((choice) => choice.id === exercise.answerId)?.text ?? ""
   );
-}
-
-function pickLocalized(
-  value: { id: string; en: string; ja?: string },
-  locale: string,
-): string {
-  if (locale === "ja" && value.ja) return value.ja;
-  if (locale === "en") return value.en;
-  return value.id || value.en;
 }
 
 async function readHearts(
@@ -277,8 +274,10 @@ function sceneDto(
     title: scene.title,
     nativeTitle: scene.nativeTitle,
     setting: scene.setting,
+    settingJa: scene.settingJa,
     estimatedMinutes: scene.estimatedMinutes,
     hook: scene.hook,
+    hookJa: scene.hookJa,
     languageCode: caseItem.languageCode,
     tier: caseItem.tier,
     level: caseItem.level,
@@ -349,6 +348,7 @@ export const getJejakCaseProgress = cache(async function getJejakCaseProgress(
       title: chapter.title,
       nativeTitle: chapter.nativeTitle,
       summary: chapter.summary,
+      summaryJa: chapter.summaryJa,
       completed: chapterCompleted,
       total: chapter.scenes.length,
       locked: chapterLocked,
@@ -388,7 +388,9 @@ export const getJejakCaseProgress = cache(async function getJejakCaseProgress(
     nativeTitle: caseItem.nativeTitle,
     titleTranslation: caseItem.titleTranslation,
     logline: caseItem.logline,
+    loglineJa: caseItem.loglineJa,
     setting: caseItem.setting,
+    settingJa: caseItem.settingJa,
     palette: caseItem.palette,
     contentWarning: caseItem.contentWarning,
     estimatedMinutes: caseItem.estimatedMinutes,
@@ -397,6 +399,7 @@ export const getJejakCaseProgress = cache(async function getJejakCaseProgress(
     evidence: caseItem.evidence.map((item) => ({
       id: item.id,
       title: item.title,
+      titleJa: item.titleJa,
       body: item.body,
       sceneId: item.sceneId,
       collected: completed.has(item.sceneId),
@@ -923,6 +926,7 @@ export async function saveJejakSceneProgress(input: {
       clue: {
         id: found.scene.clue.id,
         title: found.scene.clue.title,
+        titleJa: found.scene.clue.titleJa,
         body: {
           id: found.scene.clue.body.id,
           en: found.scene.clue.body.en,
@@ -975,7 +979,7 @@ export async function saveJejakAttempt(input: {
       },
     },
   });
-  const explanation = pickLocalized(exercise.explanation, input.explanationLocale);
+  const explanation = pickLocalizedText(exercise.explanation, input.explanationLocale);
   const answerText = correctAnswerText(exercise);
   if (previous) {
     const hearts = await readHearts(input.userId);
@@ -1107,7 +1111,7 @@ export async function submitJejakDeduction(input: {
     return {
       correct: true,
       stars: resume.deduction.stars,
-      explanation: pickLocalized(caseItem.deduction.explanation, input.explanationLocale),
+      explanation: pickLocalizedText(caseItem.deduction.explanation, input.explanationLocale),
       xpEarned: 0,
       caseCompleted: true,
       idempotent: true,
@@ -1127,7 +1131,7 @@ export async function submitJejakDeduction(input: {
     return {
       correct: false,
       stars: 0,
-      explanation: pickLocalized(caseItem.deduction.explanation, input.explanationLocale),
+      explanation: pickLocalizedText(caseItem.deduction.explanation, input.explanationLocale),
       xpEarned: 0,
       caseCompleted: false,
       idempotent: false,
@@ -1223,7 +1227,7 @@ export async function submitJejakDeduction(input: {
   return {
     correct: true,
     stars,
-    explanation: pickLocalized(caseItem.deduction.explanation, input.explanationLocale),
+    explanation: pickLocalizedText(caseItem.deduction.explanation, input.explanationLocale),
     xpEarned: result.xpEarned,
     caseCompleted: true,
     idempotent: false,

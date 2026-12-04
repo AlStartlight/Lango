@@ -1,4 +1,5 @@
 import "server-only";
+import { pickLocalizedText } from "@/lib/i18n/locales";
 import {
   JEJAK_CASES,
   getJejakCaseById,
@@ -37,8 +38,10 @@ export interface JejakSceneDto {
   title: string;
   nativeTitle: string;
   setting: string;
+  settingJa?: string;
   estimatedMinutes: number;
   hook: string;
+  hookJa?: string;
   languageCode: string;
   tier: string;
   level: string;
@@ -80,7 +83,9 @@ export interface JejakCaseDto {
   nativeTitle: string;
   titleTranslation: JejakText;
   logline: string;
+  loglineJa?: string;
   setting: string;
+  settingJa?: string;
   palette: string;
   contentWarning: JejakText;
   estimatedMinutes: number;
@@ -92,6 +97,7 @@ export interface JejakCaseDto {
     title: string;
     nativeTitle: string;
     summary: string;
+    summaryJa?: string;
     completed: number;
     total: number;
     locked: boolean;
@@ -109,6 +115,7 @@ export interface JejakCaseDto {
   evidence: Array<{
     id: string;
     title: string;
+    titleJa?: string;
     body: JejakText;
     sceneId: string;
     collected: boolean;
@@ -117,7 +124,12 @@ export interface JejakCaseDto {
   cultureNotes: JejakCase["cultureNotes"];
   completed: boolean;
   stars: number;
-  collectedClues: Array<{ id: string; title: string; body: JejakText }>;
+  collectedClues: Array<{
+    id: string;
+    title: string;
+    titleJa?: string;
+    body: JejakText;
+  }>;
   nextScene: { id: string; slug: string; title: string; chapterSlug: string } | null;
   totalScenes: number;
   completedScenes: number;
@@ -128,9 +140,7 @@ export function localizedJejakText(
   value: JejakText,
   locale: string,
 ): string {
-  if (locale === "ja" && value.ja) return value.ja;
-  if (locale === "en") return value.en;
-  return value.id || value.en;
+  return pickLocalizedText(value, locale);
 }
 
 export function listJejakCases(): JejakCase[] {

@@ -86,6 +86,7 @@ export interface JejakCopy {
   lockedScene: string;
   openCase: string;
   reviewNote: string;
+  skills: Record<string, string>;
 }
 
 const EN: JejakCopy = {
@@ -182,6 +183,13 @@ const EN: JejakCopy = {
   openCase: "Open case",
   reviewNote:
     "Pilot content is in beta. Native-language, cultural and pedagogy review are pending.",
+  skills: {
+    reading: "Reading",
+    listening: "Listening",
+    vocabulary: "Vocabulary",
+    grammar: "Grammar",
+    inference: "Inference",
+  },
 };
 
 const ID: JejakCopy = {
@@ -276,6 +284,13 @@ const ID: JejakCopy = {
   openCase: "Buka berkas",
   reviewNote:
     "Konten pilot masih beta. Review bahasa, budaya, dan pedagogi belum selesai.",
+  skills: {
+    reading: "Membaca",
+    listening: "Menyimak",
+    vocabulary: "Kosakata",
+    grammar: "Tata bahasa",
+    inference: "Inferensi",
+  },
 };
 
 const JA: JejakCopy = {
@@ -369,6 +384,13 @@ const JA: JejakCopy = {
   lockedScene: "前のシーンを先に完了してください。",
   openCase: "ファイルを開く",
   reviewNote: "パイロットコンテンツはベータです。言語・文化・教育のレビューは未完了です。",
+  skills: {
+    reading: "読解",
+    listening: "聴解",
+    vocabulary: "語彙",
+    grammar: "文法",
+    inference: "推論",
+  },
 };
 
 export function jejakCopy(locale: string): JejakCopy {

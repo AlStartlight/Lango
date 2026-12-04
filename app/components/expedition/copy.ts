@@ -1,3 +1,5 @@
+import { fillTemplate } from "@/lib/i18n/format";
+
 export interface ExpeditionCopy {
   // Navigation & chrome
   map: string;
@@ -21,6 +23,7 @@ export interface ExpeditionCopy {
   close: string;
   level: string;
   profile: string;
+  verifyBanner: string;
   streakDays: string;
   xp: string;
   hearts: string;
@@ -206,6 +209,17 @@ export interface ExpeditionCopy {
   backToMap: string;
   noQuestions: string;
   noQuestionsBody: string;
+  // Cambridge pathway
+  cambridgeTitle: string;
+  cambridgeSubtitle: string;
+  cambridgeStage: string;
+  cambridgeFocus: string;
+  cambridgeObjectives: string;
+  cambridgeAssessment: string;
+  cambridgeOfficial: string;
+  cambridgeAligned: string;
+  cambridgeSyllabus: string;
+  cambridgeDisclaimerTitle: string;
   // Leaderboard
   leaderboardTitle: string;
   leaderboardSubtitle: string;
@@ -248,6 +262,7 @@ const EN: ExpeditionCopy = {
   close: "Close",
   level: "Level",
   profile: "Profile",
+  verifyBanner: "Verify your email to secure your expedition progress.",
   streakDays: "days",
   xp: "XP",
   hearts: "Hearts",
@@ -427,6 +442,16 @@ const EN: ExpeditionCopy = {
   backToMap: "Back to the map",
   noQuestions: "No quiz questions yet",
   noQuestionsBody: "Read a scene first so Lango can build a quiz for you.",
+  cambridgeTitle: "Cambridge pathway",
+  cambridgeSubtitle: "Story practice mapped to Cambridge stages and skills.",
+  cambridgeStage: "Cambridge stage",
+  cambridgeFocus: "Focus for this language",
+  cambridgeObjectives: "Learning objectives",
+  cambridgeAssessment: "Checkpoint",
+  cambridgeOfficial: "Official Cambridge syllabus",
+  cambridgeAligned: "CEFR-aligned pathway",
+  cambridgeSyllabus: "Syllabus",
+  cambridgeDisclaimerTitle: "About this pathway",
   leaderboardTitle: "Explorer league",
   leaderboardSubtitle: "Every scene you read lifts your rank.",
   rank: "Rank",
@@ -468,6 +493,7 @@ const ID: ExpeditionCopy = {
   close: "Tutup",
   level: "Level",
   profile: "Profil",
+  verifyBanner: "Verifikasi email untuk mengamankan progres ekspedisimu.",
   streakDays: "Hari",
   hearts: "Nyawa",
   dailyTarget: "Target Harian",
@@ -646,6 +672,16 @@ const ID: ExpeditionCopy = {
   backToMap: "Kembali ke Peta",
   noQuestions: "Belum ada soal kuis",
   noQuestionsBody: "Baca satu scene dulu agar Lango bisa menyiapkan kuis untukmu.",
+  cambridgeTitle: "Jalur Cambridge",
+  cambridgeSubtitle: "Latihan cerita yang dipetakan ke tahap dan keterampilan Cambridge.",
+  cambridgeStage: "Tahap Cambridge",
+  cambridgeFocus: "Fokus bahasa ini",
+  cambridgeObjectives: "Tujuan belajar",
+  cambridgeAssessment: "Checkpoint",
+  cambridgeOfficial: "Silabus Cambridge resmi",
+  cambridgeAligned: "Jalur setara CEFR",
+  cambridgeSyllabus: "Silabus",
+  cambridgeDisclaimerTitle: "Tentang jalur ini",
   leaderboardTitle: "Liga Penjelajah",
   leaderboardSubtitle: "Setiap scene yang kamu baca menaikkan peringkatmu.",
   rank: "Peringkat",
@@ -687,6 +723,7 @@ const JA: ExpeditionCopy = {
   close: "閉じる",
   level: "レベル",
   profile: "プロフィール",
+  verifyBanner: "メールを確認して、冒険の進捗を守りましょう。",
   streakDays: "日",
   hearts: "ハート",
   dailyTarget: "デイリー目標",
@@ -865,6 +902,16 @@ const JA: ExpeditionCopy = {
   backToMap: "マップに戻る",
   noQuestions: "クイズ問題がまだありません",
   noQuestionsBody: "まずシーンを読むと、ランゴがクイズを用意します。",
+  cambridgeTitle: "ケンブリッジ・パスウェイ",
+  cambridgeSubtitle: "ケンブリッジのステージとスキルに沿った物語練習。",
+  cambridgeStage: "ケンブリッジ・ステージ",
+  cambridgeFocus: "この言語の重点",
+  cambridgeObjectives: "学習目標",
+  cambridgeAssessment: "チェックポイント",
+  cambridgeOfficial: "ケンブリッジ公式シラバス",
+  cambridgeAligned: "CEFR準拠のパスウェイ",
+  cambridgeSyllabus: "シラバス",
+  cambridgeDisclaimerTitle: "このパスウェイについて",
   leaderboardTitle: "探検家リーグ",
   leaderboardSubtitle: "読んだシーンがあなたの順位を上げます。",
   rank: "順位",
@@ -893,7 +940,5 @@ export function fill(
   template: string,
   values: Record<string, string | number>,
 ): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? String(values[key]) : match,
-  );
+  return fillTemplate(template, values);
 }

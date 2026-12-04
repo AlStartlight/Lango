@@ -1,4 +1,5 @@
 import type { InterviewFeedbackCode } from "@/lib/interview/types";
+import { fillTemplate } from "@/lib/i18n/format";
 
 export type InterviewLocale = "id" | "en" | "ja";
 
@@ -501,9 +502,7 @@ export function interviewFill(
   template: string,
   values: Record<string, string | number>,
 ): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? String(values[key]) : match,
-  );
+  return fillTemplate(template, values);
 }
 
 export const INTERVIEW_LOCALE_TO_SPEECH: Record<string, string> = {

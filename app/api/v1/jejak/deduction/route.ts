@@ -11,6 +11,8 @@ const bodySchema = z.object({
   optionId: z.string().min(1).max(80),
   evidenceIds: z.array(z.string().min(1).max(200)).max(10),
   timeline: z.array(z.string().min(1).max(200)).max(10),
+  /** Bahasa umpan balik/penjelasan; mengikuti bahasa tampilan halaman. */
+  explanationLocale: z.enum(["id", "en", "ja"]).optional(),
 });
 
 export async function POST(request: Request) {
@@ -23,7 +25,8 @@ export async function POST(request: Request) {
   const result = await submitJejakDeduction({
     userId: context.user.id,
     timezone: context.user.timezone,
-    explanationLocale: context.user.explanationLocale,
+    explanationLocale:
+      parsed.data.explanationLocale ?? context.user.explanationLocale,
     ...parsed.data,
   });
   if ("error" in result) {

@@ -30,6 +30,11 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
+  // Machine translation rewrites React-owned text nodes and can crash the
+  // interactive learner surface. Lango ships its own 12 UI locales instead.
+  other: {
+    google: "notranslate",
+  },
 };
 
 export default async function RootLayout({
@@ -45,7 +50,14 @@ export default async function RootLayout({
   const script = toScript(lang);
 
   return (
-    <html lang={toHtmlLang(lang)} dir={dir} data-script={script}>
+    <html
+      lang={toHtmlLang(lang)}
+      dir={dir}
+      data-script={script}
+      data-scroll-behavior="smooth"
+      translate="no"
+      className="notranslate"
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} script-${script} antialiased`}
         suppressHydrationWarning

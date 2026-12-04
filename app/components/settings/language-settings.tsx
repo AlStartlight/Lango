@@ -72,19 +72,28 @@ export function LanguageSettings({
       : "en",
   );
   const [syncLanguages, setSyncLanguages] = useState(false);
+  const [draftTarget, setDraftTarget] = useState<LanguageCode | null>(null);
+  const [draftLevel, setDraftLevel] = useState<CurriculumLevelCode | null>(null);
+  const [changeNote, setChangeNote] = useState("");
   const [state, setState] = useState<SaveState>("idle");
   const [error, setError] = useState("");
   const [pendingLocale, setPendingLocale] = useState<UiLocale | null>(null);
+  const [pendingApply, setPendingApply] = useState(false);
   const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const levels = levelsForLanguage(targetLanguage);
+  const shownTarget = draftTarget ?? targetLanguage;
+  const shownLevel = draftLevel ?? curriculumLevel;
+  const hasPendingLanguageChange =
+    shownTarget !== targetLanguage || shownLevel !== curriculumLevel;
+
+  const levels = levelsForLanguage(shownTarget);
   const targetSupport = LANGUAGE_SUPPORT_LIST.find(
-    (language) => language.code === targetLanguage,
+    (language) => language.code === shownTarget,
   );
-  const targetCounts = availability[targetLanguage];
+  const targetCounts = availability[shownTarget];
 
   const availabilityLabel = useMemo(() => {
-    const counts = availability[targetLanguage];
+    const counts = availability[shownTarget];
     if (!counts || counts.status === "none") {
       return t("settings.availabilityNone");
     }
@@ -95,7 +104,7 @@ export function LanguageSettings({
     return t("settings.availabilityPreview", {
       count: counts.totalQuestions,
     });
-  }, [availability, targetLanguage, t]);
+  }, [availability, shownTarget, t]);
 
   useEffect(
     () => () => {
@@ -175,6 +184,15 @@ export function LanguageSettings({
       setUiLocale(previous.uiLocale);
       setTargetLanguage(previous.targetLanguage);
       setCurriculumLevel(previous.curriculumLevel);
+      return;
+    }
+
+    if (syncLanguages) {
+      // The UI-locale change just persisted its own target language; a stale
+      // draft would otherwise contradict the saved preference.
+      setDraftTarget(null);
+      setDraftLevel(null);
+      setChangeNote("");
     }
   }
 
@@ -187,44 +205,72 @@ export function LanguageSettings({
     void applyUiLocale(next);
   }
 
-  async function applyTargetLanguage(next: LanguageCode) {
-    if (next === targetLanguage) return;
-    const previous = {
-      targetLanguage,
-      curriculumLevel,
-      uiLocale,
-    };
-    const nextLevel = isLevelForLanguage(next, curriculumLevel)
-      ? curriculumLevel
+  function chooseTargetLanguage(next: LanguageCode) {
+    if (next === shownTarget) return;
+    const nextLevel = isLevelForLanguage(next, shownLevel)
+      ? shownLevel
       : defaultLevelForLanguage(next);
-    const nextUi = syncLanguages ? toRouteLocale(next) : uiLocale;
-    setTargetLanguage(next);
-    setCurriculumLevel(nextLevel);
-    if (syncLanguages) setUiLocale(nextUi);
+    setDraftTarget(next);
+    setDraftLevel(nextLevel);
+    setChangeNote("");
+  }
+
+  function chooseLevel(next: CurriculumLevelCode) {
+    if (next === shownLevel) return;
+    setDraftLevel(next);
+    setChangeNote("");
+  }
+
+  async function applyLanguageChange() {
+    if (!hasPendingLanguageChange || state === "saving") return;
+
+    const nextTarget = shownTarget;
+    const nextLevel = shownLevel;
+    const nextUi = syncLanguages ? toRouteLocale(nextTarget) : uiLocale;
+    const shouldNavigate = nextUi !== uiLocale;
+    const previousUi = uiLocale;
 
     const payload: Record<string, unknown> = {
-      targetLanguage: next,
+      targetLanguage: nextTarget,
       curriculumLevel: nextLevel,
       ...(syncLanguages ? { uiLocale: nextUi } : {}),
     };
 
-    const ok = syncLanguages
+    if (shouldNavigate) setUiLocale(nextUi);
+
+    const ok = shouldNavigate
       ? await save(payload, { nextLocale: nextUi })
       : await save(payload);
 
     if (!ok) {
-      setTargetLanguage(previous.targetLanguage);
-      setCurriculumLevel(previous.curriculumLevel);
-      setUiLocale(previous.uiLocale);
+      // Keep the draft so the learner can retry without re-selecting.
+      if (shouldNavigate) setUiLocale(previousUi);
+      return;
     }
+
+    setTargetLanguage(nextTarget);
+    setCurriculumLevel(nextLevel);
+    setDraftTarget(null);
+    setDraftLevel(null);
+    setChangeNote(
+      t("settings.targetLanguageChanged", {
+        language:
+          LANGUAGE_SUPPORT_LIST.find((language) => language.code === nextTarget)
+            ?.label ?? nextTarget,
+      }),
+    );
+
+    if (!shouldNavigate) router.refresh();
   }
 
-  async function applyLevel(next: CurriculumLevelCode) {
-    if (next === curriculumLevel) return;
-    const previous = curriculumLevel;
-    setCurriculumLevel(next);
-    const ok = await save({ curriculumLevel: next });
-    if (!ok) setCurriculumLevel(previous);
+  function requestApplyLanguageChange() {
+    if (!hasPendingLanguageChange) return;
+    const nextUi = syncLanguages ? toRouteLocale(shownTarget) : uiLocale;
+    if (hasUnsavedPassword && nextUi !== uiLocale) {
+      setPendingApply(true);
+      return;
+    }
+    void applyLanguageChange();
   }
 
   async function applyExplanationLocale(next: string) {
@@ -327,9 +373,9 @@ export function LanguageSettings({
           </label>
           <select
             id="target-language"
-            value={targetLanguage}
+            value={shownTarget}
             onChange={(event) =>
-              void applyTargetLanguage(event.target.value as LanguageCode)
+              chooseTargetLanguage(event.target.value as LanguageCode)
             }
             disabled={state === "saving"}
             aria-describedby="target-language-help"
@@ -377,9 +423,9 @@ export function LanguageSettings({
           </label>
           <select
             id="curriculum-level"
-            value={curriculumLevel}
+            value={shownLevel}
             onChange={(event) =>
-              void applyLevel(event.target.value as CurriculumLevelCode)
+              chooseLevel(event.target.value as CurriculumLevelCode)
             }
             disabled={state === "saving"}
             className={selectClasses()}
@@ -426,18 +472,39 @@ export function LanguageSettings({
         {t("settings.syncLanguages")}
       </label>
 
+      <div className="mt-4 flex flex-col gap-3 rounded-xl border border-default bg-base px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <p aria-live="polite" className="text-xs text-secondary-text">
+          {hasPendingLanguageChange
+            ? t("settings.unsavedLanguageChange")
+            : changeNote}
+        </p>
+        <button
+          type="button"
+          onClick={requestApplyLanguageChange}
+          disabled={!hasPendingLanguageChange || state === "saving"}
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-accent-primary px-5 text-sm font-semibold text-white hover:bg-accent-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {state === "saving" && hasPendingLanguageChange
+            ? t("settings.saving")
+            : t("settings.applyChanges")}
+        </button>
+      </div>
+
       <p className="mt-4 text-xs text-muted-text">
         {t("settings.timezone")}: {user.timezone}
       </p>
 
-      {pendingLocale && (
+      {(pendingLocale || pendingApply) && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="language-confirm-title"
           className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 p-4"
           onKeyDown={(event) => {
-            if (event.key === "Escape") setPendingLocale(null);
+            if (event.key === "Escape") {
+              setPendingLocale(null);
+              setPendingApply(false);
+            }
           }}
         >
           <div className="w-full max-w-md rounded-2xl border border-default bg-surface p-6 shadow-xl">
@@ -445,7 +512,9 @@ export function LanguageSettings({
               id="language-confirm-title"
               className="text-base font-semibold text-primary"
             >
-              {t("settings.switchLanguage")}
+              {pendingApply
+                ? t("settings.applyChanges")
+                : t("settings.switchLanguage")}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-secondary-text">
               {t("settings.dirtyPasswordPrompt")}
@@ -453,7 +522,10 @@ export function LanguageSettings({
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
-                onClick={() => setPendingLocale(null)}
+                onClick={() => {
+                  setPendingLocale(null);
+                  setPendingApply(false);
+                }}
                 className="min-h-11 rounded-xl border border-default px-4 text-sm font-medium text-secondary-text hover:bg-elevated"
               >
                 {t("settings.cancel")}
@@ -461,13 +533,18 @@ export function LanguageSettings({
               <button
                 type="button"
                 onClick={() => {
-                  const next = pendingLocale;
+                  const nextLocale = pendingLocale;
+                  const applyPending = pendingApply;
                   setPendingLocale(null);
-                  if (next) void applyUiLocale(next);
+                  setPendingApply(false);
+                  if (applyPending) void applyLanguageChange();
+                  else if (nextLocale) void applyUiLocale(nextLocale);
                 }}
                 className="min-h-11 rounded-xl bg-accent-primary px-4 text-sm font-semibold text-white hover:bg-accent-primary/90"
               >
-                {t("settings.switchLanguage")}
+                {pendingApply
+                  ? t("settings.applyChanges")
+                  : t("settings.switchLanguage")}
               </button>
             </div>
           </div>

@@ -1,6 +1,10 @@
 import { notFound, redirect } from "next/navigation";
 import { getSessionContext } from "@/lib/auth/session";
-import { isUiLocale, resolveContentLanguage } from "@/lib/i18n/locales";
+import {
+  isUiLocale,
+  resolveContentLanguage,
+  toContentLanguage,
+} from "@/lib/i18n/locales";
 import { findJejakCaseBySlug } from "@/lib/jejak/content";
 import { getJejakCaseProgress } from "@/lib/jejak/progress";
 import { JejakDeduction } from "@/components/jejak/deduction";
@@ -23,7 +27,10 @@ export default async function JejakDeductionPage({
   const uiLocale = isUiLocale(lang) ? lang : "en";
   const copy = jejakCopy(uiLocale);
   const language = resolveContentLanguage(context.user.targetLanguage, uiLocale);
-  const caseItem = findJejakCaseBySlug(language, caseId);
+  // Tetap buka berkas sesuai locale URL meskipun bahasa belajar profil berbeda.
+  const caseItem =
+    findJejakCaseBySlug(language, caseId) ??
+    findJejakCaseBySlug(toContentLanguage(uiLocale), caseId);
   if (!caseItem) notFound();
   const progress = await getJejakCaseProgress(
     context.user.id,

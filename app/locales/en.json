@@ -771,6 +771,9 @@
     "explanationLocale": "Explanation language",
     "timezone": "Time zone",
     "syncLanguages": "Match interface language to learning language",
+    "applyChanges": "Apply changes",
+    "unsavedLanguageChange": "You have unsaved changes.",
+    "targetLanguageChanged": "Learning language changed to {{language}}. Progress in other languages is kept.",
     "saved": "Saved",
     "saving": "Saving…",
     "saveError": "Could not save. Try again.",
@@ -915,5 +918,16 @@
       "B2": "Complex discussion and long texts",
       "C1": "Language nuance and abstract topics"
     }
+  },
+  "cookies": {
+    "title": "We use cookies",
+    "description": "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies.",
+    "learnMore": "Learn more about our Cookie Policy",
+    "customize": "Customize",
+    "rejectAll": "Reject All",
+    "acceptAll": "Accept All",
+    "customizeTitle": "Cookie Preferences",
+    "back": "Back",
+    "savePreferences": "Save preferences"
   }
 }

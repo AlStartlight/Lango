@@ -30,6 +30,7 @@
 - **Vercel Blob**: generated artifacts — lesson plan Markdown at `lessons/{learnerId}/{planId}.md` and progress reports at `reports/{learnerId}/{reportId}.md`.
 - The blob URL is stored in the database (`filePath`) as the canonical reference to the generated artifact.
 - Exercise history and scores are stored as structured rows in PostgreSQL, not as blobs.
+- The leaderboard reads `User` ordered by `role`, `xpPoints DESC`, `createdAt ASC`; the `User_role_xpPoints_createdAt_idx` index backs that scan, and `getLearnerLeague` caches the global top-10 for 60 seconds per server instance. The viewer's own row is always resolved exactly.
 
 ## Auth and Role Model
 
@@ -113,6 +114,18 @@ The story layer is an additive extension of FS-09, not a second content platform
 - **Answer-key boundary:** the scene/material DTOs never include `answerKey` or `explanation`; grading happens in `POST /api/v1/story-attempts` (file-backed, works for all languages) or the existing `/api/v1/attempts` for imported curriculum rows.
 - **Romanization:** 100% of `ja`/`zh` lines carry romaji/pinyin in the generated library; `ja` lines carry kana readings. The reader defaults romanization on for `ja`/`zh`, supports furigana for `ja`, and persists toggles locally.
 - **Quality gate:** the generated library is schema-validated by `content:stories:validate` (0 errors, 0 warnings). Human native/culture/pedagogy review remains the publication gate; `StoryReview` rows are seeded as `pending` and the UI/report expose that backlog.
+
+## Cambridge Pathway for Story Practice
+
+`/practice` exposes a Cambridge-aligned pathway on top of the existing story library. It adds a framework and selector layer, not a second content platform.
+
+- **Content source:** `content/curricula/cambridge/pathway.json` defines five stages — Cambridge Primary (T1/A1), Lower Secondary (T2/A2), Upper Secondary/IGCSE Core (T3/B1), IGCSE Extended (T4/B2), and AS & A Level (T5/C1) — with per-stage reading/vocabulary/grammar/culture objectives, an assessment descriptor, a disclaimer, and a per-language pack (syllabus label, official flag, optional script note, and one focus sentence per tier). `npm run check:cambridge` validates the schema, 13-language coverage, tier coverage, required strands, and placeholder-free text.
+- **Honesty:** ten languages map to real Cambridge International syllabi (`en, es, fr, de, it, pt, ar, zh, ja, hi`); `nl`, `ko`, and `id` are labelled **CEFR-aligned** because Cambridge publishes no syllabus for them. The pack's disclaimer states the pathway is a pedagogical alignment, not an official Cambridge qualification.
+- **Runtime:** `app/lib/curriculum/cambridge.ts` is server-only and caches the pack on the global object (same pattern as the story library). Story content stays file-backed; no database rows or migrations are added.
+- **Selectors:** `/practice?language=<code>&stage=<stage-id>` are read-only. They never persist to `User`/`UserLanguageProfile` and never change the `[lang]` UI locale (invariants 8–9). The default stage is derived from the learner's `curriculumLevel` by tier index (A1/N5/HSK1-2 → T1 … C1/N1/HSK6 → T5).
+- **Question selection:** `getPracticeSet` filters the story library to the selected tier and takes at most one multiple-choice exercise per scene, so a practice set spans eight scenes instead of repeating one. Grading still goes through `POST /api/v1/story-attempts`, which is language-agnostic and keeps `answerKey` server-only.
+- **Deployment:** `next.config.ts` traces `content/curricula/cambridge/pathway.json` into `/*/practice` only, next to the packed story libraries.
+- **UI:** `CambridgePathwayPanel` (server component) renders the language rail, the five stage pills, the stage summary, the per-language focus, the syllabus line, the four objectives, the checkpoint, and the disclaimer. The quiz HUD shows the active stage (`B1 · Cambridge Upper Secondary`) as its difficulty label.
 
 ## Visa Kerja Interview Practice (PRD execution)
 

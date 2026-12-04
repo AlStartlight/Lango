@@ -20,7 +20,7 @@ import {
 import type { JejakSceneDto } from "@/lib/jejak/content";
 import { StoryArtwork } from "@/components/expedition/art";
 import { useSpeech, useSpeechGender } from "@/lib/use-speech";
-import { toSpeechLocale } from "@/lib/i18n/locales";
+import { toSpeechLocale, toTextLocale, pickLocalizedText } from "@/lib/i18n/locales";
 import type { JejakCopy } from "./copy";
 
 type Phase = "story" | "practice" | "complete";
@@ -41,7 +41,12 @@ interface SceneResult {
   nextScene: { id: string; slug: string; title: string } | null;
   chapterCompleted: boolean;
   caseCompleted: boolean;
-  clue: { id: string; title: string; body: Record<string, string> } | null;
+  clue: {
+    id: string;
+    title: string;
+    titleJa?: string;
+    body: Record<string, string>;
+  } | null;
 }
 
 export function JejakPlayer({
@@ -58,6 +63,12 @@ export function JejakPlayer({
   const { speak: speakText, cancel: cancelSpeech } = useSpeech();
   const [voiceGender] = useSpeechGender(scene.languageCode);
   const speechLocale = toSpeechLocale(scene.languageCode);
+  const textLocale = toTextLocale(lang);
+  const isJapaneseUi = textLocale === "ja";
+  const sceneTitle = isJapaneseUi ? scene.nativeTitle : scene.title;
+  const sceneSetting =
+    isJapaneseUi && scene.settingJa ? scene.settingJa : scene.setting;
+  const sceneHook = isJapaneseUi && scene.hookJa ? scene.hookJa : scene.hook;
   const [lineIndex, setLineIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("story");
   const [exerciseIndex, setExerciseIndex] = useState(0);
@@ -142,6 +153,7 @@ export function JejakPlayer({
               ? { order }
               : { choiceId: choiceId ?? undefined },
           timeSpentMs: Math.max(0, Date.now() - startedAt.current),
+          explanationLocale: textLocale,
         }),
       });
       const payload = await response.json().catch(() => null);
@@ -235,7 +247,7 @@ export function JejakPlayer({
       <section className="exp-card overflow-hidden">
         <div className="min-h-44 sm:min-h-56">
           <StoryArtwork
-            setting={`${scene.setting} night cafe`}
+            setting={`${sceneSetting} night cafe`}
             worldId="ja-jejak"
             palette={scene.palette}
             variantSeed={scene.id}
@@ -253,11 +265,13 @@ export function JejakPlayer({
               </div>
               <div className="flex items-end justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-exp-secondary-fixed">
-                    {scene.nativeTitle}
-                  </p>
+                  {!isJapaneseUi ? (
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-exp-secondary-fixed">
+                      {scene.nativeTitle}
+                    </p>
+                  ) : null}
                   <h1 className="mt-0.5 truncate text-xl font-extrabold text-exp-surface-lowest drop-shadow sm:text-2xl">
-                    {scene.title}
+                    {sceneTitle}
                   </h1>
                 </div>
                 <span className="hidden rounded-full bg-exp-primary/90 px-2.5 py-1 text-[10px] font-extrabold text-exp-on-primary sm:block">
@@ -309,7 +323,7 @@ export function JejakPlayer({
                   {line.speaker ?? copy.story}
                 </p>
                 <p className="text-[10px] font-semibold text-exp-on-surface-variant">
-                  {scene.setting}
+                  {sceneSetting}
                 </p>
               </div>
               <button
@@ -342,15 +356,14 @@ export function JejakPlayer({
               ) : null}
               {translation ? (
                 <p className="mt-3 border-t border-exp-container-high pt-3 text-[12px] font-medium leading-relaxed text-exp-on-surface-variant">
-                  {line.translation[lang as "id" | "en" | "ja"] ??
-                    line.translation.id}
+                  {pickLocalizedText(line.translation, textLocale)}
                 </p>
               ) : null}
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
               <p className="text-[10px] font-semibold text-exp-outline">
-                {scene.hook}
+                {sceneHook}
               </p>
               {isLastLine ? (
                 <button
@@ -398,7 +411,7 @@ export function JejakPlayer({
                       </span>
                     </span>
                     <span className="text-[9px] font-semibold text-exp-on-surface-variant">
-                      {item.gloss[lang as "id" | "en" | "ja"] ?? item.gloss.id}
+                      {pickLocalizedText(item.gloss, textLocale)}
                     </span>
                   </button>
                 ))}
@@ -410,8 +423,7 @@ export function JejakPlayer({
                 {copy.contentWarning}
               </p>
               <p className="mt-1 text-[10px] font-semibold leading-snug text-exp-on-surface-variant">
-                {scene.contentWarning[lang as "id" | "en" | "ja"] ??
-                  scene.contentWarning.id}
+                {pickLocalizedText(scene.contentWarning, textLocale)}
               </p>
             </section>
           </aside>
@@ -430,7 +442,7 @@ export function JejakPlayer({
               </h2>
             </div>
             <span className="exp-pill bg-exp-surface-low text-exp-on-surface-variant">
-              {exercise.skill}
+              {copy.skills[exercise.skill] ?? exercise.skill}
             </span>
           </div>
 
@@ -626,9 +638,22 @@ export function JejakPlayer({
             <p className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.14em] text-exp-outline">
               {copy.clueUnlocked}
             </p>
-            <h2 className="mt-1 text-2xl font-extrabold">{result.clue?.title}</h2>
+            <h2 className="mt-1 text-2xl font-extrabold">
+              {isJapaneseUi && result.clue?.titleJa
+                ? result.clue.titleJa
+                : result.clue?.title}
+            </h2>
             <p className="mt-2 text-sm font-medium leading-relaxed text-exp-on-surface-variant">
-              {result.clue?.body[lang as "id" | "en" | "ja"] ?? result.clue?.body.id}
+              {result.clue
+                ? pickLocalizedText(
+                    {
+                      id: result.clue.body.id,
+                      en: result.clue.body.en ?? result.clue.body.id,
+                      ja: result.clue.body.ja,
+                    },
+                    textLocale,
+                  )
+                : null}
             </p>
             <div className="mt-4 grid grid-cols-3 gap-2">
               <Metric value={`+${result.xpEarned}`} label="XP" />

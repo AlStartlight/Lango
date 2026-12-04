@@ -13,10 +13,10 @@ import type {
   ArcExport,
   EpisodeExport,
   LocalizedText,
-  SceneExport,
-  StoryMaterialExport,
 } from "../../../scripts/story/types";
 import { EPISODE_UNLOCK_RATIO, computeEpisodeStates, type EpisodeStatus } from "./journey";
+import { getStoryLearnerState } from "./state";
+import { episodeIdForSceneId } from "./ids";
 
 export interface StoryCatalogWorld {
   id: string;
@@ -153,24 +153,8 @@ function localized(value: LocalizedText, locale: string): LocalizedText {
   return value;
 }
 
-/**
- * One progress read per user/language per request. Catalog, world detail, and
- * episode detail are often needed together on the same page; React `cache`
- * makes them share this query instead of each running its own.
- */
-const getLanguageProgress = cache(async function getLanguageProgress(
-  userId: string,
-  language: string,
-): Promise<Array<{ sceneId: string; status: string }>> {
-  if (!prisma) return [];
-  return prisma.storySceneProgress.findMany({
-    where: { userId, languageCode: language },
-    select: { sceneId: true, status: true },
-  });
-});
-
 async function completedSceneIds(userId: string, language: string): Promise<Set<string>> {
-  const rows = await getLanguageProgress(userId, language);
+  const { rows } = await getStoryLearnerState(userId, language);
   return new Set(rows.filter((row) => row.status === "completed").map((row) => row.sceneId));
 }
 
@@ -184,17 +168,17 @@ export const getStoryCatalog = cache(async function getStoryCatalog(
   } catch {
     return null;
   }
-  // Both reads are independent; run them in the same round trip window so a
-  // page navigation does not pay two sequential database latencies.
-  const [completed, progress] = await Promise.all([
-    completedSceneIds(userId, language),
-    prisma
-      ? prisma.storyProgress.findFirst({ where: { userId, languageCode: language, worldId: content.world.id } })
-      : Promise.resolve(null),
-  ]);
+  // One shared state read; the catalog, world page, journey, and dashboard all
+  // reuse it within the same request.
+  const state = await getStoryLearnerState(userId, language);
+  const completed = new Set(
+    state.rows.filter((row) => row.status === "completed").map((row) => row.sceneId),
+  );
+  const pointer =
+    state.pointer?.worldId === content.world.id ? state.pointer : null;
   const sceneOrder = content.sceneOrder;
   const next = sceneOrder.find((sceneId) => !completed.has(sceneId)) ?? null;
-  const currentSceneId = progress?.currentSceneId ?? next;
+  const currentSceneId = pointer?.currentSceneId ?? next;
   const current = currentSceneId ? content.scenes.get(currentSceneId) : null;
   const currentEpisode = current
     ? content.episodes.get(content.episodeBySceneId.get(current.id) ?? "") ?? null
@@ -265,12 +249,9 @@ export const getWorldDetail = cache(async function getWorldDetail(
     return null;
   }
   if (content.world.id !== worldId) return null;
-  const [rows, progress] = await Promise.all([
-    getLanguageProgress(userId, content.language),
-    prisma
-      ? prisma.storyProgress.findFirst({ where: { userId, languageCode: content.language, worldId } })
-      : Promise.resolve(null),
-  ]);
+  const state = await getStoryLearnerState(userId, content.language);
+  const rows = state.rows;
+  const pointer = state.pointer?.worldId === worldId ? state.pointer : null;
   const completed = new Set(
     rows.filter((row) => row.status === "completed").map((row) => row.sceneId),
   );
@@ -279,7 +260,7 @@ export const getWorldDetail = cache(async function getWorldDetail(
     content,
     completed,
     touched,
-    progress?.currentEpisodeId ?? null,
+    pointer?.currentEpisodeId ?? null,
   );
   const levels = content.levels.map((level) => ({
     tier: level.tier,
@@ -323,7 +304,7 @@ export const getWorldDetail = cache(async function getWorldDetail(
     total: content.scenes.size,
     percent: content.scenes.size === 0 ? 0 : Math.round((completed.size / content.scenes.size) * 100),
     currentSceneId:
-      progress?.currentSceneId ??
+      pointer?.currentSceneId ??
       content.sceneOrder.find((sceneId) => !completed.has(sceneId)) ??
       null,
     startSceneId: content.sceneOrder[0] ?? null,
@@ -627,15 +608,12 @@ export async function saveStoryProgress(input: ProgressInput): Promise<{
   if (!found) return null;
   const scene = found.scenes.get(input.sceneId);
   if (!scene) return null;
-  const arcId = scene.id.replace(/-p\d+$/, "");
-  const sceneNumber = Number(scene.id.match(/-p(\d+)$/)?.[1] ?? "1");
-  const episodeId = `${arcId}-l${String(Math.ceil(sceneNumber / 10)).padStart(2, "0")}`;
+  const episodeId = episodeIdForSceneId(scene.id);
+  const arcId = episodeId.replace(/-l\d+$/, "");
   const next = nextSceneId(found, scene.id);
   const minutes = Math.max(0, Math.min(30, Math.round(input.minutes ?? 0)));
-  const episode =
-    [...found.episodes.values()].find((item) =>
-      item.scenes.some((itemScene) => itemScene.id === scene.id),
-    ) ?? null;
+  const episodeIdFromMap = found.episodeBySceneId.get(scene.id);
+  const episode = episodeIdFromMap ? found.episodes.get(episodeIdFromMap) ?? null : null;
   const episodeTotal = episode?.scenes.length ?? 0;
   const unlockThreshold = Math.max(1, Math.ceil(episodeTotal * EPISODE_UNLOCK_RATIO));
   const nextEpisode = episode ? findNextEpisodeAfter(found, episode.id) : null;
@@ -914,11 +892,7 @@ export async function submitStoryAttempt(input: {
   const correctChoice = exercise.choices?.find((choice) => choice.id === correctChoiceId);
   const explanation = localized(exercise.explanation, input.explanationLocale);
   const explanationText = explanation[input.explanationLocale as "id" | "en" | "ja"] ?? explanation.id;
-  const episodeId = (() => {
-    const arcId = scene.id.replace(/-p\d+$/, "");
-    const sceneNumber = Number(scene.id.match(/-p(\d+)$/)?.[1] ?? "1");
-    return `${arcId}-l${String(Math.ceil(sceneNumber / 10)).padStart(2, "0")}`;
-  })();
+  const episodeId = episodeIdForSceneId(scene.id);
 
   const existing = await prisma.exerciseAttempt.findUnique({
     where: { userId_clientAttemptId: { userId: input.userId, clientAttemptId: input.clientAttemptId } },

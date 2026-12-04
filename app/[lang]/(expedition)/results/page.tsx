@@ -17,8 +17,7 @@ import { getSessionContext } from "@/lib/auth/session";
 import { isUiLocale, resolveContentLanguage } from "@/lib/i18n/locales";
 import { getResultsOverview } from "@/lib/story/report";
 import { StoryArtwork } from "@/components/expedition/art";
-import { LevelPills } from "@/components/expedition/level-pills";
-import { LanguageRail } from "@/components/expedition/language-rail";
+import { StudyFilters } from "@/components/molecules/StudyFilters";
 import { expeditionCopy } from "@/components/expedition/copy";
 
 export const dynamic = "force-dynamic";
@@ -166,23 +165,19 @@ export default async function ResultsPage({
             </section>
 
             {/* Level rail */}
-            <div className="exp-card flex flex-col gap-2 p-3.5">
-              <LanguageRail
-                active={language}
-                label="Bahasa"
-                hrefFor={(code) =>
-                  `/${lang}/results?language=${code}${tier ? `&tier=${tier}` : ""}`
-                }
-              />
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <LevelPills
-                  levels={overview.levels}
-                  activeTier={tier}
-                  label={copy.level}
-                  hrefFor={(value) =>
-                    `/${lang}/results?tier=${value}&language=${language}`
-                  }
-                />
+            <StudyFilters
+              activeLanguage={language}
+              languageLabel="Bahasa"
+              languageHrefFor={(code) =>
+                `/${lang}/results?language=${code}${tier ? `&tier=${tier}` : ""}`
+              }
+              levels={overview.levels}
+              activeTier={tier}
+              levelLabel={copy.level}
+              levelHrefFor={(value) =>
+                `/${lang}/results?tier=${value}&language=${language}`
+              }
+              trailing={
                 <Link
                   href={`/${lang}/results?language=${language}`}
                   className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${
@@ -193,8 +188,8 @@ export default async function ResultsPage({
                 >
                   {copy.allLevels}
                 </Link>
-              </div>
-            </div>
+              }
+            />
 
             {episodes.length === 0 ? (
               <section className="exp-card flex flex-col items-center gap-3 p-10 text-center">
