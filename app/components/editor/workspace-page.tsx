@@ -2,17 +2,33 @@
 
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Compass, Swords } from "lucide-react";
 import { useModule } from "@/components/editor/number-name/module-context";
 import { useLearningLocale } from "@/components/editor/learning-locale-context";
 import { NumberNameModule } from "@/components/editor/number-name/number-name-module";
-import { GrammarModule } from "@/components/editor/grammar/grammar-module";
 import { CurriculumModule } from "@/components/editor/curriculum/curriculum-module";
 import { SurvivalCamp } from "@/components/expedition/survival-camp";
 import { CONTENT_LANGUAGE_LABELS } from "@/lib/i18n/locales";
 
+/**
+ * Grammar ships its own dataset (~1 MB). Load provider + module only when the
+ * learner opens the grammar drill instead of on every Survival page.
+ */
+const GrammarExperience = dynamic(() => import("./grammar/grammar-experience"), {
+  loading: () => <ModuleLoading />,
+});
+
 const FULLSCREEN_MODULES = new Set(["number-name", "grammar", "curriculum"]);
+
+function ModuleLoading() {
+  return (
+    <div className="grid min-h-[420px] place-items-center p-6" role="status" aria-busy="true">
+      <span className="exp-skeleton h-24 w-full max-w-sm rounded-2xl" />
+    </div>
+  );
+}
 
 function ModulePlaceholder({ title }: { title: string }) {
   const { t } = useTranslation();
@@ -78,7 +94,7 @@ export function WorkspacePage({ lang }: { lang: string }) {
       view = <NumberNameModule lang={contentLanguage} />;
       break;
     case "grammar":
-      view = <GrammarModule lang={contentLanguage} />;
+      view = <GrammarExperience lang={contentLanguage} />;
       break;
     case "curriculum":
       view = (
