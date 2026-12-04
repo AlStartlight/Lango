@@ -404,7 +404,7 @@ export function ExpeditionShell({
 
             {!emailVerified && (
               <div className="flex flex-wrap items-center justify-center gap-2 border-b border-exp-secondary/30 bg-exp-secondary-fixed px-4 py-2 text-center text-xs font-semibold text-exp-secondary">
-                <span>Verifikasi email untuk mengamankan progres ekspedisimu.</span>
+                <span>{copy.verifyBanner}</span>
                 <Link
                   href={`/${lang}/profile`}
                   className="inline-flex min-h-9 items-center rounded-full bg-exp-surface-lowest/70 px-3 font-extrabold underline decoration-2 underline-offset-2 hover:bg-exp-surface-lowest"

@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import type { JejakCaseDto } from "@/lib/jejak/content";
+import { pickLocalizedText, toTextLocale } from "@/lib/i18n/locales";
 import type { JejakCopy } from "./copy";
 
 interface DeductionResult {
@@ -38,6 +39,12 @@ export function JejakDeduction({
   const [result, setResult] = useState<DeductionResult | null>(null);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const textLocale = toTextLocale(lang);
+  const isJapaneseUi = textLocale === "ja";
+  const evidenceTitle = (item: { title: string; titleJa?: string }) =>
+    isJapaneseUi && item.titleJa ? item.titleJa : item.title;
+  const summary =
+    isJapaneseUi && caseFile.loglineJa ? caseFile.loglineJa : caseFile.logline;
 
   const evidenceById = new Map(caseFile.evidence.map((item) => [item.id, item]));
   const timelineEvidence = timeline
@@ -83,6 +90,7 @@ export function JejakDeduction({
           optionId,
           evidenceIds: keyEvidence,
           timeline,
+          explanationLocale: textLocale,
         }),
       });
       const payload = await response.json().catch(() => null);
@@ -222,7 +230,7 @@ export function JejakDeduction({
                           {index + 1}
                         </span>
                         <span className="min-w-0 flex-1 truncate text-[12px] font-extrabold">
-                          {item.title}
+                          {evidenceTitle(item)}
                         </span>
                       </li>
                     );
@@ -253,10 +261,10 @@ export function JejakDeduction({
                     />
                     <span className="min-w-0">
                       <span className="block text-[12px] font-extrabold">
-                        {item.title}
+                        {evidenceTitle(item)}
                       </span>
                       <span className="mt-0.5 block text-[10px] font-medium leading-snug text-exp-on-surface-variant">
-                        {item.body[lang as "id" | "en" | "ja"] ?? item.body.id}
+                        {pickLocalizedText(item.body, textLocale)}
                       </span>
                     </span>
                     {chosen ? (
@@ -298,7 +306,7 @@ export function JejakDeduction({
                           : "bg-exp-surface-low text-exp-on-surface-variant hover:bg-exp-container"
                       } disabled:opacity-60`}
                     >
-                      {item.title}
+                      {evidenceTitle(item)}
                       {chosen ? (
                         <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
                       ) : null}
@@ -311,7 +319,7 @@ export function JejakDeduction({
             <section className="exp-card p-4 sm:p-5">
               <h2 className="text-[16px] font-extrabold">{copy.conclusion}</h2>
               <p className="mt-1 text-[11px] font-semibold text-exp-on-surface-variant">
-                {caseFile.logline}
+                {summary}
               </p>
               <div className="mt-3 flex flex-col gap-2">
                 {caseFile.deductionOptions.map((option, index) => {

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ScrollText, Star, Trophy } from "lucide-react";
 import { getSessionContext } from "@/lib/auth/session";
-import { isUiLocale } from "@/lib/i18n/locales";
+import { isUiLocale, toTextLocale } from "@/lib/i18n/locales";
 import { getJejakArchive } from "@/lib/jejak/progress";
 import { jejakCopy } from "@/components/jejak/copy";
 
@@ -22,6 +22,7 @@ export default async function JejakArchivePage({
   if (!context) redirect(`/${lang}/sign-in`);
   const uiLocale = isUiLocale(lang) ? lang : "en";
   const copy = jejakCopy(uiLocale);
+  const isJapaneseUi = toTextLocale(uiLocale) === "ja";
   const archive = await getJejakArchive(context.user.id);
 
   return (
@@ -82,11 +83,13 @@ export default async function JejakArchivePage({
                   {item.languageCode.toUpperCase()} · {item.stars}/3 {copy.stars}
                 </span>
                 <span className="mt-0.5 block truncate text-sm font-extrabold">
-                  {item.title}
+                  {isJapaneseUi ? item.nativeTitle : item.title}
                 </span>
-                <span className="block truncate text-[10px] font-semibold text-exp-on-surface-variant">
-                  {item.nativeTitle}
-                </span>
+                {!isJapaneseUi ? (
+                  <span className="block truncate text-[10px] font-semibold text-exp-on-surface-variant">
+                    {item.nativeTitle}
+                  </span>
+                ) : null}
               </span>
               <ArrowRight
                 className="h-4 w-4 shrink-0 text-exp-primary transition-transform group-hover:translate-x-0.5"

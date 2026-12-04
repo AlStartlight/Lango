@@ -1,5 +1,5 @@
 import "server-only";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import type {
@@ -32,16 +32,48 @@ interface CacheEntry {
 const globalCache = globalThis as unknown as {
   __langoStoryContentCache?: Map<string, CacheEntry>;
   __langoStoryContentTick?: number;
+  __langoStoryWorldIds?: Map<string, string>;
 };
 
 const cache = globalCache.__langoStoryContentCache ?? new Map<string, CacheEntry>();
 globalCache.__langoStoryContentCache = cache;
 const MAX_CACHE = 3;
 
+/** Story libraries are packed one file per tier: `{worldId}-t{1..5}`. */
+const STORY_TIERS = ["t1", "t2", "t3", "t4", "t5"] as const;
+
+interface StoryManifest {
+  libraries?: Array<{ language?: string; worldId?: string }>;
+}
+
+/**
+ * Read the committed manifest once per process. Resolving filenames from it
+ * keeps the loader deterministic; walking the directory at request time made
+ * Turbopack trace the whole project into every story route.
+ */
+function readWorldIds(): Map<string, string> {
+  const cached = globalCache.__langoStoryWorldIds;
+  if (cached) return cached;
+
+  const manifestPath = join(process.cwd(), "content", "stories", "manifest.json");
+  const parsed = JSON.parse(readFileSync(manifestPath, "utf8")) as StoryManifest;
+  const worldIds = new Map<string, string>();
+  for (const library of parsed.libraries ?? []) {
+    if (library.language && library.worldId) {
+      worldIds.set(library.language, library.worldId);
+    }
+  }
+  globalCache.__langoStoryWorldIds = worldIds;
+  return worldIds;
+}
+
 function readLanguage(language: string): StoryWorldContent {
   // Production builds ship only the Brotli-compressed libraries (about 13 MB
   // for all 13 languages) so the server bundle stays inside Vercel's limit.
   // Local development and content validation use the raw JSON.
+  const worldId = readWorldIds().get(language);
+  if (!worldId) throw new Error(`Story library not found for ${language}`);
+
   const candidates = [
     {
       directory: join(process.cwd(), "content", "stories", "compiled", language),
@@ -60,18 +92,14 @@ function readLanguage(language: string): StoryWorldContent {
   let packed = false;
 
   for (const candidate of candidates) {
-    try {
-      const found = readdirSync(candidate.directory)
-        .filter((file) => file.endsWith(candidate.suffix))
-        .sort();
-      if (found.length > 0) {
-        directory = candidate.directory;
-        files = found;
-        packed = candidate.packed;
-        break;
-      }
-    } catch {
-      // Try the next representation.
+    const found = STORY_TIERS.map((tier) => `${worldId}-${tier}${candidate.suffix}`).filter(
+      (file) => existsSync(join(candidate.directory, file)),
+    );
+    if (found.length > 0) {
+      directory = candidate.directory;
+      files = found;
+      packed = candidate.packed;
+      break;
     }
   }
 

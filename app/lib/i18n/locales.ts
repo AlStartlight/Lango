@@ -492,6 +492,44 @@ export function toContentLanguage(locale: string): LanguageCode {
   return getLocaleDefinition(locale).contentLanguage;
 }
 
+/**
+ * Bahasa teks terjemahan/penjelasan. Rute memakai `jp`/`in`, sedangkan konten
+ * menyimpan kunci `ja`/`id`; tanpa normalisasi ini `/jp` jatuh ke teks `id`.
+ */
+export type TextLocale = "id" | "en" | "ja";
+
+export function toTextLocale(locale: string): TextLocale {
+  const normalized = locale.trim().toLowerCase().replace(/_/g, "-");
+  if (normalized === "ja" || normalized === "jp" || normalized.startsWith("ja-")) {
+    return "ja";
+  }
+  if (normalized === "id" || normalized === "in" || normalized.startsWith("id-")) {
+    return "id";
+  }
+  return "en";
+}
+
+export interface LocalizedTextValue {
+  id: string;
+  en: string;
+  ja?: string;
+}
+
+/**
+ * Pilih teks terlokalisasi dengan rantai fallback yang deterministik:
+ * locale yang diminta → `en` → `id`.
+ */
+export function pickLocalizedText(
+  value: LocalizedTextValue,
+  locale: string,
+): string {
+  const textLocale = toTextLocale(locale);
+  const preferred = value[textLocale];
+  if (preferred?.trim()) return preferred;
+  if (value.en?.trim()) return value.en;
+  return value.id;
+}
+
 /** `ja` (konten) → `jp` (rute publik). */
 export function toRouteLocale(code: string): UiLocale {
   if (isUiLocale(code)) return code;

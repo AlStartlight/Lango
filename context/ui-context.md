@@ -132,6 +132,12 @@ Rules:
 
 Reference screenshots: `docs/assets/survival-camp.png` (camp hub), `docs/assets/survival-camp-drill.png` (drill + feedback), `docs/assets/survival-camp-mobile.png` (mobile hub).
 
+## Browser Translation (crash prevention)
+
+Lango ships its own 12 UI locales, so the document opts out of machine translation: the root layout sets `<html translate="no" class="notranslate">` and emits `<meta name="google" content="notranslate">`. Chrome/Edge's built-in translator and the Google Translate extension rewrite React-owned text nodes (wrapping them in `<font>` elements); that desync previously crashed the Jejak player with `NotFoundError: Failed to execute 'removeChild' on 'Node'`.
+
+As defence in depth, `app/lib/dom/external-dom-mutations.ts` installs a client guard from `ClientProviders` before hydration. It tolerates `removeChild` / `insertBefore` / `replaceChild` calls on nodes whose parent was changed by an extension instead of throwing, and warns once in development. Do not remove either layer: an extension can still force translation after the opt-out, and the guard keeps the React tree recoverable if it does.
+
 ## Lango Expedition (Story-First Learning UI)
 
 The learner-facing story experience follows the Stitch "Lango Expedition" design system. Tokens live in `globals.css` under `--exp-*` and map to Tailwind as `bg-exp-surface`, `text-exp-primary`, `border-exp-container-high`, etc. Never hardcode the expedition palette in components.

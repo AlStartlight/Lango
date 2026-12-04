@@ -2,8 +2,7 @@ import { redirect } from "next/navigation";
 import { getSessionContext } from "@/lib/auth/session";
 import { isUiLocale, resolveContentLanguage } from "@/lib/i18n/locales";
 import { getVaultDeck } from "@/lib/story/vault";
-import { LevelPills } from "@/components/expedition/level-pills";
-import { LanguageRail } from "@/components/expedition/language-rail";
+import { StudyFilters } from "@/components/molecules/StudyFilters";
 import { WordVault } from "@/components/story/word-vault";
 
 export const dynamic = "force-dynamic";
@@ -55,19 +54,18 @@ export default async function VaultPage({
 
   return (
     <>
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-2 px-4 pt-4 sm:px-6 lg:px-8">
-        <LanguageRail
-          active={language}
-          label="Bahasa"
-          hrefFor={(code) =>
+      <div className="mx-auto w-full max-w-[1440px] px-4 pt-4 sm:px-6 lg:px-8">
+        <StudyFilters
+          card={false}
+          activeLanguage={language}
+          languageLabel="Bahasa"
+          languageHrefFor={(code) =>
             `/${lang}/vault?language=${code}${tier ? `&tier=${tier}` : ""}`
           }
-        />
-        <LevelPills
           levels={deck.levels}
           activeTier={tier ?? deck.tier}
-          label="Level"
-          hrefFor={(value) =>
+          levelLabel="Level"
+          levelHrefFor={(value) =>
             `/${lang}/vault?tier=${value}&language=${language}`
           }
         />

@@ -1,0 +1,863 @@
+{
+  "schemaVersion": "1.0.0",
+  "contentVersion": "2026.12.0",
+  "framework": "Cambridge",
+  "disclaimer": {
+    "id": "Jalur Cambridge memetakan lima tahap belajar ke perpustakaan cerita Lango. Ini pemetaan pedagogis untuk latihan, bukan sertifikasi atau ujian resmi Cambridge. Hanya bahasa dengan silabus Cambridge International yang ditandai resmi; bahasa lain memakai pemetaan setara CEFR.",
+    "en": "The Cambridge pathway maps five learning stages onto Lango's story library. It is a pedagogical alignment for practice, not an official Cambridge certification or exam. Only languages with a Cambridge International syllabus are marked official; other languages use a CEFR-equivalent alignment."
+  },
+  "stages": [
+    {
+      "id": "primary",
+      "tier": "T1",
+      "label": "Cambridge Primary",
+      "stageRange": "Stage 5–6 · Primary Checkpoint",
+      "cefr": "A1",
+      "ageRange": "9–11",
+      "summary": {
+        "id": "Membaca cerita pendek dengan kalimat sederhana, kosakata konkret, dan bantuan terjemahan.",
+        "en": "Read short stories with simple sentences, concrete vocabulary, and translation support."
+      },
+      "strands": [
+        {
+          "id": "reading",
+          "label": {
+            "id": "Membaca",
+            "en": "Reading"
+          },
+          "objective": {
+            "id": "Membaca 6–12 baris per scene dan menemukan informasi yang tertulis jelas.",
+            "en": "Read 6–12 lines per scene and find explicitly stated information."
+          }
+        },
+        {
+          "id": "vocabulary",
+          "label": {
+            "id": "Kosakata",
+            "en": "Vocabulary"
+          },
+          "objective": {
+            "id": "Mengenali 8–10 kata baru per scene: orang, tempat, benda, dan makanan.",
+            "en": "Recognise 8–10 new words per scene: people, places, objects, and food."
+          }
+        },
+        {
+          "id": "grammar",
+          "label": {
+            "id": "Tata bahasa",
+            "en": "Grammar"
+          },
+          "objective": {
+            "id": "Menggunakan kalimat nominal dan verba dasar dalam pola yang berulang.",
+            "en": "Use noun sentences and basic verbs in repeating patterns."
+          }
+        },
+        {
+          "id": "culture",
+          "label": {
+            "id": "Budaya",
+            "en": "Culture"
+          },
+          "objective": {
+            "id": "Mengenali sapaan, nama tempat, dan kebiasaan sehari-hari dari dunia cerita.",
+            "en": "Recognise greetings, place names, and everyday habits from the story world."
+          }
+        }
+      ],
+      "assessment": {
+        "id": "Checkpoint: 8 latihan pilihan ganda; tuntas bila tepat ≥70%.",
+        "en": "Checkpoint: 8 multiple-choice exercises; pass at ≥70% correct."
+      }
+    },
+    {
+      "id": "lower-secondary",
+      "tier": "T2",
+      "label": "Cambridge Lower Secondary",
+      "stageRange": "Stage 7–8",
+      "cefr": "A2",
+      "ageRange": "11–14",
+      "summary": {
+        "id": "Cerita bertingkat dengan dialog sehari-hari, waktu, arah, dan opini sederhana.",
+        "en": "Levelled stories with everyday dialogue, time, directions, and simple opinions."
+      },
+      "strands": [
+        {
+          "id": "reading",
+          "label": {
+            "id": "Membaca",
+            "en": "Reading"
+          },
+          "objective": {
+            "id": "Menghubungkan dua informasi dalam satu scene dan menebak arti kata dari konteks.",
+            "en": "Link two pieces of information in one scene and infer word meaning from context."
+          }
+        },
+        {
+          "id": "vocabulary",
+          "label": {
+            "id": "Kosakata",
+            "en": "Vocabulary"
+          },
+          "objective": {
+            "id": "Menguasai kata kerja rutinitas, arah, cuaca, dan perasaan.",
+            "en": "Master routine verbs, directions, weather, and feelings."
+          }
+        },
+        {
+          "id": "grammar",
+          "label": {
+            "id": "Tata bahasa",
+            "en": "Grammar"
+          },
+          "objective": {
+            "id": "Memakai kala kini dan lampau dasar, kata ganti objek, serta penghubung sebab-akibat.",
+            "en": "Use basic present and past tense, object pronouns, and cause–effect connectors."
+          }
+        },
+        {
+          "id": "culture",
+          "label": {
+            "id": "Budaya",
+            "en": "Culture"
+          },
+          "objective": {
+            "id": "Membandingkan kebiasaan di dunia cerita dengan kebiasaan sendiri.",
+            "en": "Compare habits in the story world with the learner's own habits."
+          }
+        }
+      ],
+      "assessment": {
+        "id": "Checkpoint: 8 latihan dan satu tugas menulis 3 kalimat; tuntas bila tepat ≥70%.",
+        "en": "Checkpoint: 8 exercises plus a 3-sentence writing task; pass at ≥70% correct."
+      }
+    },
+    {
+      "id": "igcse-core",
+      "tier": "T3",
+      "label": "Cambridge Upper Secondary",
+      "stageRange": "Stage 9 · IGCSE Core",
+      "cefr": "B1",
+      "ageRange": "14–16",
+      "summary": {
+        "id": "Cerita dengan konflik dan informasi tersirat; latihan membaca intensif dan menyimak.",
+        "en": "Stories with conflict and implied information; intensive reading and listening practice."
+      },
+      "strands": [
+        {
+          "id": "reading",
+          "label": {
+            "id": "Membaca",
+            "en": "Reading"
+          },
+          "objective": {
+            "id": "Menemukan gagasan utama, urutan peristiwa, dan rujukan kata dalam teks.",
+            "en": "Identify the main idea, sequence of events, and pronoun references in a text."
+          }
+        },
+        {
+          "id": "vocabulary",
+          "label": {
+            "id": "Kosakata",
+            "en": "Vocabulary"
+          },
+          "objective": {
+            "id": "Menggunakan frasa kerja, kolokasi, dan kosakata tema sekolah, kota, serta pekerjaan.",
+            "en": "Use verb phrases, collocations, and topic vocabulary for school, town, and work."
+          }
+        },
+        {
+          "id": "grammar",
+          "label": {
+            "id": "Tata bahasa",
+            "en": "Grammar"
+          },
+          "objective": {
+            "id": "Menyusun kalimat majemuk dengan kala lampau dan modalitas dasar.",
+            "en": "Build compound sentences with past tense and basic modality."
+          }
+        },
+        {
+          "id": "culture",
+          "label": {
+            "id": "Budaya",
+            "en": "Culture"
+          },
+          "objective": {
+            "id": "Menjelaskan norma sosial yang muncul dalam konflik cerita.",
+            "en": "Explain the social norms that surface in the story's conflict."
+          }
+        }
+      ],
+      "assessment": {
+        "id": "IGCSE Core-style: 8 latihan dan ringkasan 40–60 kata.",
+        "en": "IGCSE Core-style: 8 exercises plus a 40–60 word summary."
+      }
+    },
+    {
+      "id": "igcse",
+      "tier": "T4",
+      "label": "Cambridge IGCSE",
+      "stageRange": "IGCSE Extended",
+      "cefr": "B2",
+      "ageRange": "14–17",
+      "summary": {
+        "id": "Narasi panjang dengan nada, sikap penutur, dan informasi tersirat yang harus ditafsirkan.",
+        "en": "Longer narratives where tone, speaker attitude, and implied information must be interpreted."
+      },
+      "strands": [
+        {
+          "id": "reading",
+          "label": {
+            "id": "Membaca",
+            "en": "Reading"
+          },
+          "objective": {
+            "id": "Menafsirkan nada, sikap penutur, dan informasi tersirat dalam dialog.",
+            "en": "Interpret tone, speaker attitude, and implied information in dialogue."
+          }
+        },
+        {
+          "id": "vocabulary",
+          "label": {
+            "id": "Kosakata",
+            "en": "Vocabulary"
+          },
+          "objective": {
+            "id": "Menguasai idiom, register formal/netral, dan kata abstrak.",
+            "en": "Master idioms, formal and neutral register, and abstract words."
+          }
+        },
+        {
+          "id": "grammar",
+          "label": {
+            "id": "Tata bahasa",
+            "en": "Grammar"
+          },
+          "objective": {
+            "id": "Memakai kalimat kompleks, bentuk pasif, dan wacana tidak langsung.",
+            "en": "Use complex sentences, passive voice, and reported speech."
+          }
+        },
+        {
+          "id": "culture",
+          "label": {
+            "id": "Budaya",
+            "en": "Culture"
+          },
+          "objective": {
+            "id": "Menganalisis perspektif budaya dan sumber informasi dalam cerita.",
+            "en": "Analyse cultural perspectives and information sources in the story."
+          }
+        }
+      ],
+      "assessment": {
+        "id": "IGCSE Extended-style: 8 latihan dan paragraf argumentatif 80–100 kata.",
+        "en": "IGCSE Extended-style: 8 exercises plus an 80–100 word argumentative paragraph."
+      }
+    },
+    {
+      "id": "as-a-level",
+      "tier": "T5",
+      "label": "Cambridge Advanced",
+      "stageRange": "AS & A Level",
+      "cefr": "C1",
+      "ageRange": "16–18",
+      "summary": {
+        "id": "Teks sastra dan argumentatif dengan gaya bahasa, sudut pandang, dan struktur wacana.",
+        "en": "Literary and argumentative texts with style, point of view, and discourse structure."
+      },
+      "strands": [
+        {
+          "id": "reading",
+          "label": {
+            "id": "Membaca",
+            "en": "Reading"
+          },
+          "objective": {
+            "id": "Mengevaluasi argumen, gaya bahasa, dan struktur naratif sebuah teks.",
+            "en": "Evaluate a text's argument, style, and narrative structure."
+          }
+        },
+        {
+          "id": "vocabulary",
+          "label": {
+            "id": "Kosakata",
+            "en": "Vocabulary"
+          },
+          "objective": {
+            "id": "Menggunakan diksi sastra, nuansa makna, dan istilah analitis.",
+            "en": "Use literary diction, shades of meaning, and analytical terms."
+          }
+        },
+        {
+          "id": "grammar",
+          "label": {
+            "id": "Tata bahasa",
+            "en": "Grammar"
+          },
+          "objective": {
+            "id": "Mengelola struktur kompleks, inversi, dan kohesi wacana.",
+            "en": "Control complex structures, inversion, and discourse cohesion."
+          }
+        },
+        {
+          "id": "culture",
+          "label": {
+            "id": "Budaya",
+            "en": "Culture"
+          },
+          "objective": {
+            "id": "Membandingkan representasi budaya dan bias dalam teks.",
+            "en": "Compare cultural representation and bias across texts."
+          }
+        }
+      ],
+      "assessment": {
+        "id": "AS/A Level-style: 8 latihan dan esai analitis 150–200 kata.",
+        "en": "AS/A Level-style: 8 exercises plus a 150–200 word analytical essay."
+      }
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge Primary & Lower Secondary English · IGCSE First Language English · AS & A Level English Language",
+        "en": "Cambridge Primary & Lower Secondary English · IGCSE First Language English · AS & A Level English Language"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, bunyi huruf, angka, dan keluarga dengan kalimat pendek.",
+            "en": "Greetings, letter sounds, numbers, and family in short sentences."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas harian, waktu, arah, dan present continuous.",
+            "en": "Daily routines, time, directions, and the present continuous."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Narasi lampau, opini, dan situasi kota sehari-hari.",
+            "en": "Past narratives, opinions, and everyday town situations."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi panjang, register formal dan informal, serta inferensi.",
+            "en": "Extended narrative, formal and informal register, and inference."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumentasi, gaya bahasa, dan analisis kritis teks pendek.",
+            "en": "Argument, style, and critical analysis of short texts."
+          }
+        }
+      }
+    },
+    {
+      "code": "es",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE Spanish · AS & A Level Spanish",
+        "en": "Cambridge IGCSE Spanish · AS & A Level Spanish"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, nama, angka, dan keluarga dengan kalimat nominal.",
+            "en": "Greetings, names, numbers, and family with noun sentences."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas harian, jam, arah, dan verba present tense.",
+            "en": "Daily routines, time, directions, and present-tense verbs."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Pengalaman lampau, opini sederhana, dan percakapan di pasar.",
+            "en": "Past experiences, simple opinions, and market conversations."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi panjang, subjuntivo dasar, dan budaya Spanyol serta Amerika Latin.",
+            "en": "Longer narrative, introductory subjunctive, and Spanish and Latin American culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, idiom, dan analisis teks pendek.",
+            "en": "Argument, formal register, idioms, and short-text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "fr",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE French · AS & A Level French",
+        "en": "Cambridge IGCSE French · AS & A Level French"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, artikel un/une, angka, dan keluarga.",
+            "en": "Greetings, un/une articles, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Aktivitas harian, passé composé dasar, dan tempat di kota.",
+            "en": "Daily activities, basic passé composé, and places in town."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita masa lalu, opini, dan interaksi di kafe.",
+            "en": "Past narratives, opinions, and café interactions."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi sastra, subjonctif, dan variasi Francophone.",
+            "en": "Literary narrative, subjunctive, and Francophone variety."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Debat, register formal, dan analisis gaya.",
+            "en": "Debate, formal register, and stylistic analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "de",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE German · AS & A Level German",
+        "en": "Cambridge IGCSE German · AS & A Level German"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, artikel der/die/das, angka, dan keluarga.",
+            "en": "Greetings, der/die/das articles, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, kasus Akkusativ, arah, dan cuaca.",
+            "en": "Routines, the accusative case, directions, and weather."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Peristiwa lampau dengan Perfekt, opini, dan kehidupan kota.",
+            "en": "Past events with the perfect tense, opinions, and city life."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, Konjunktiv II, dan budaya Jerman, Austria, serta Swiss.",
+            "en": "Narrative, Konjunktiv II, and German, Austrian, and Swiss culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, nominalisasi, dan analisis teks.",
+            "en": "Argument, nominalisation, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "it",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE Italian",
+        "en": "Cambridge IGCSE Italian"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, artikel, angka, dan keluarga.",
+            "en": "Greetings, articles, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, passato prossimo dasar, arah, dan makanan.",
+            "en": "Routines, basic passato prossimo, directions, and food."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan percakapan di trattoria.",
+            "en": "Past narratives, opinions, and trattoria conversations."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, congiuntivo, dan variasi regional Italia.",
+            "en": "Narrative, congiuntivo, and Italian regional variety."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, dan analisis sastra pendek.",
+            "en": "Argument, formal register, and short literary analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "pt",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE Portuguese as a First Language · AS & A Level Portuguese",
+        "en": "Cambridge IGCSE Portuguese as a First Language · AS & A Level Portuguese"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, artikel, angka, dan keluarga.",
+            "en": "Greetings, articles, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, pretérito perfeito dasar, dan tempat di kota.",
+            "en": "Routines, basic pretérito perfeito, and places in town."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan percakapan di pasar.",
+            "en": "Past narratives, opinions, and market conversations."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, subjuntivo, dan perbedaan Brasil–Portugal.",
+            "en": "Narrative, subjunctive, and Brazilian–European differences."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, dan analisis teks.",
+            "en": "Argument, formal register, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "ar",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE Arabic (First & Foreign Language) · AS & A Level Arabic",
+        "en": "Cambridge IGCSE Arabic (First & Foreign Language) · AS & A Level Arabic"
+      },
+      "scriptNote": {
+        "id": "Teks berjalan kanan-ke-kiri; fusha dipakai sebagai ragam utama cerita.",
+        "en": "Text runs right-to-left; fusha is the main register of the stories."
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, huruf dan bunyi baru, angka, serta keluarga dalam fusha sederhana.",
+            "en": "Greetings, new letters and sounds, numbers, and family in simple fusha."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, kata kerja madhi dan mudhari', arah, serta tempat.",
+            "en": "Routines, past and present verbs, directions, and places."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan dialog formal versus sehari-hari.",
+            "en": "Past narratives, opinions, and formal versus everyday dialogue."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, ragam fusha dan dialek, serta budaya Arab.",
+            "en": "Narrative, fusha and dialect variation, and Arab culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, retorika, dan analisis teks.",
+            "en": "Argument, rhetoric, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "zh",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE Chinese · AS & A Level Chinese",
+        "en": "Cambridge IGCSE Chinese · AS & A Level Chinese"
+      },
+      "scriptNote": {
+        "id": "Pinyin ditampilkan di semua baris; aksara Han sederhana dipakai.",
+        "en": "Pinyin is shown on every line; simplified Han characters are used."
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, nada dasar, angka, dan keluarga dengan pinyin.",
+            "en": "Greetings, basic tones, numbers, and family with pinyin."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, partikel 了 dan 过 dasar, arah, serta makanan.",
+            "en": "Routines, basic 了 and 过 particles, directions, and food."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan dialog di kota.",
+            "en": "Past narratives, opinions, and city dialogue."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, chengyu dasar, dan budaya Tionghoa.",
+            "en": "Narrative, basic chengyu, and Chinese culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, dan analisis teks.",
+            "en": "Argument, formal register, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "ja",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE Japanese as a Foreign Language · Cambridge International AS Level Japanese",
+        "en": "Cambridge IGCSE Japanese as a Foreign Language · Cambridge International AS Level Japanese"
+      },
+      "scriptNote": {
+        "id": "Kana reading dan romaji tersedia untuk setiap baris.",
+        "en": "Kana readings and romaji are available for every line."
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, hiragana dan katakana, angka, serta keluarga.",
+            "en": "Greetings, hiragana and katakana, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, bentuk て, arah, dan belanja.",
+            "en": "Routines, the て-form, directions, and shopping."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau dengan bentuk た, opini, dan honorifik dasar.",
+            "en": "Past narratives with the た-form, opinions, and basic honorifics."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, keigo, dan budaya kerja Jepang.",
+            "en": "Narrative, keigo, and Japanese workplace culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, dan analisis teks.",
+            "en": "Argument, formal register, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "hi",
+      "official": true,
+      "syllabus": {
+        "id": "Cambridge IGCSE Hindi as a Second Language",
+        "en": "Cambridge IGCSE Hindi as a Second Language"
+      },
+      "scriptNote": {
+        "id": "Devanagari dipakai dengan transliterasi Latin pada kata kunci.",
+        "en": "Devanagari is used with Latin transliteration on key words."
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, Devanagari dasar, angka, dan keluarga.",
+            "en": "Greetings, basic Devanagari, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, kala lampau sederhana, arah, dan pasar.",
+            "en": "Routines, simple past tense, directions, and the market."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan dialog formal.",
+            "en": "Past narratives, opinions, and formal dialogue."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, register, dan budaya India.",
+            "en": "Narrative, register, and Indian culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, idiom, dan analisis teks.",
+            "en": "Argument, idioms, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "nl",
+      "official": false,
+      "syllabus": {
+        "id": "Belum ada silabus Cambridge International; dipetakan setara CEFR",
+        "en": "No Cambridge International syllabus; CEFR-equivalent alignment"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, artikel de/het, angka, dan keluarga.",
+            "en": "Greetings, de/het articles, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, perfect tense dasar, arah, dan cuaca.",
+            "en": "Routines, basic perfect tense, directions, and weather."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan kehidupan kota.",
+            "en": "Past narratives, opinions, and city life."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, urutan kata, dan budaya Belanda serta Flandria.",
+            "en": "Narrative, word order, and Dutch and Flemish culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, dan analisis teks.",
+            "en": "Argument, formal register, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "ko",
+      "official": false,
+      "syllabus": {
+        "id": "Belum ada silabus Cambridge International; dipetakan setara CEFR",
+        "en": "No Cambridge International syllabus; CEFR-equivalent alignment"
+      },
+      "scriptNote": {
+        "id": "Hangul dipakai dengan romanisasi pada kata kunci.",
+        "en": "Hangul is used with romanisation on key words."
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, Hangul, angka, dan keluarga.",
+            "en": "Greetings, Hangul, numbers, and family."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, kala lampau dasar, arah, dan makanan.",
+            "en": "Routines, basic past tense, directions, and food."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan dialog formal serta informal.",
+            "en": "Past narratives, opinions, and formal and informal dialogue."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, honorifik, dan budaya Korea.",
+            "en": "Narrative, honorifics, and Korean culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, dan analisis teks.",
+            "en": "Argument, formal register, and text analysis."
+          }
+        }
+      }
+    },
+    {
+      "code": "id",
+      "official": false,
+      "syllabus": {
+        "id": "Belum ada silabus Cambridge International; dipetakan setara CEFR",
+        "en": "No Cambridge International syllabus; CEFR-equivalent alignment"
+      },
+      "stages": {
+        "T1": {
+          "focus": {
+            "id": "Sapaan, angka, dan keluarga dengan kalimat sederhana.",
+            "en": "Greetings, numbers, and family in simple sentences."
+          }
+        },
+        "T2": {
+          "focus": {
+            "id": "Rutinitas, waktu, arah, dan kata kerja dasar.",
+            "en": "Routines, time, directions, and basic verbs."
+          }
+        },
+        "T3": {
+          "focus": {
+            "id": "Cerita lampau, opini, dan percakapan di pasar.",
+            "en": "Past narratives, opinions, and market conversations."
+          }
+        },
+        "T4": {
+          "focus": {
+            "id": "Narasi, imbuhan meN- dan ber-, serta budaya Nusantara.",
+            "en": "Narrative, meN- and ber- affixes, and Nusantara culture."
+          }
+        },
+        "T5": {
+          "focus": {
+            "id": "Argumen, register formal, dan analisis teks.",
+            "en": "Argument, formal register, and text analysis."
+          }
+        }
+      }
+    }
+  ]
+}

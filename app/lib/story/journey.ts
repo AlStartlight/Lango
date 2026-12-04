@@ -2,6 +2,7 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import type { EpisodeExport, LevelExport } from "../../../scripts/story/types";
 import { getStoryContent, type StoryWorldContent } from "./content";
+import { getStoryLearnerState } from "./state";
 
 /**
  * Episode journey + unlock engine.
@@ -129,10 +130,7 @@ interface TrackEntry {
 }
 
 export function episodeIdForScene(content: StoryWorldContent, sceneId: string): string | null {
-  for (const episode of content.episodes.values()) {
-    if (episode.scenes.some((scene) => scene.id === sceneId)) return episode.id;
-  }
-  return null;
+  return content.episodeBySceneId.get(sceneId) ?? null;
 }
 
 export function episodeIdFromSceneId(sceneId: string): string | null {
@@ -281,25 +279,10 @@ function summarize(
 }
 
 async function loadProgress(userId: string, language: string) {
-  if (!prisma) {
-    return {
-      rows: [] as RawProgress[],
-      currentEpisodeId: null as string | null,
-    };
-  }
-  const [rows, progress] = await Promise.all([
-    prisma.storySceneProgress.findMany({
-      where: { userId, languageCode: language },
-      select: { sceneId: true, status: true },
-    }),
-    prisma.storyProgress.findFirst({
-      where: { userId, languageCode: language },
-      select: { currentEpisodeId: true, currentSceneId: true },
-    }),
-  ]);
+  const state = await getStoryLearnerState(userId, language);
   return {
-    rows: rows as RawProgress[],
-    currentEpisodeId: progress?.currentEpisodeId ?? null,
+    rows: state.rows as RawProgress[],
+    currentEpisodeId: state.pointer?.currentEpisodeId ?? null,
   };
 }
 

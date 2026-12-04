@@ -45,6 +45,8 @@ export interface JejakExercise {
 export interface JejakClue {
   id: string;
   title: string;
+  /** Judul bahasa Jepang; dipakai saat UI `jp`. */
+  titleJa?: string;
   body: JejakText;
 }
 
@@ -55,8 +57,12 @@ export interface JejakScene {
   title: string;
   nativeTitle: string;
   setting: string;
+  /** Lokasi bahasa Jepang; dipakai saat UI `jp`. */
+  settingJa?: string;
   estimatedMinutes: number;
   hook: string;
+  /** Kalimat pemicu bahasa Jepang; dipakai saat UI `jp`. */
+  hookJa?: string;
   lines: JejakLine[];
   exercises: JejakExercise[];
   clue: JejakClue;
@@ -69,12 +75,16 @@ export interface JejakChapter {
   title: string;
   nativeTitle: string;
   summary: string;
+  /** Ringkasan bahasa Jepang; dipakai saat UI `jp`. */
+  summaryJa?: string;
   scenes: JejakScene[];
 }
 
 export interface JejakEvidence {
   id: string;
   title: string;
+  /** Judul bahasa Jepang; dipakai saat UI `jp`. */
+  titleJa?: string;
   body: JejakText;
   sceneId: string;
   isKey: boolean;
@@ -82,6 +92,8 @@ export interface JejakEvidence {
 
 export interface JejakDeduction {
   prompt: string;
+  /** Pertanyaan bahasa Jepang; dipakai saat UI `jp`. */
+  promptJa?: string;
   timeline: string[];
   keyEvidenceIds: string[];
   options: JejakChoice[];
@@ -94,11 +106,15 @@ export interface JejakCharacter {
   name: string;
   nativeName: string;
   role: string;
+  /** Peran bahasa Jepang; dipakai saat UI `jp`. */
+  roleJa?: string;
 }
 
 export interface JejakCultureNote {
   id: string;
   title: string;
+  /** Judul bahasa Jepang; dipakai saat UI `jp`. */
+  titleJa?: string;
   body: JejakText;
   sources: string[];
   reviewStatus: "pending" | "reviewed";
@@ -122,7 +138,11 @@ export interface JejakCase {
   nativeTitle: string;
   titleTranslation: JejakText;
   logline: string;
+  /** Logline bahasa Jepang; dipakai saat UI `jp`. */
+  loglineJa?: string;
   setting: string;
+  /** Latar bahasa Jepang; dipakai saat UI `jp`. */
+  settingJa?: string;
   palette: string;
   contentWarning: JejakText;
   estimatedMinutes: number;

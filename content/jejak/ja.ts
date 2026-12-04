@@ -26,7 +26,9 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
   },
   logline:
     "Aoi mendengar pesanan “itsumo no” pukul 03.03 di kedai yang sudah tutup. Buku catatan merah neneknya menyimpan janji yang belum selesai.",
+  loglineJa: "Aoiは閉店後の午前三時三分に、「いつもの」という注文を聞きました。祖母の赤いノートには、まだ果たされていない約束が残っていました。",
   setting: "Kedai Komorebi, Sendai — malam musim panas",
+  settingJa: "仙台の喫茶店「こもれび」—夏の夜",
   palette: "#4C3B6B",
   contentWarning: {
     id: "Suasana malam, kesedihan, dan kehilangan. Tidak ada jumpscare atau kekerasan grafis.",
@@ -41,30 +43,35 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       name: "Aoi",
       nativeName: "ササキ・アオイ",
       role: "Penjaga kedai sementara",
+      roleJa: "店を任された孫",
     },
     {
       id: "sato",
       name: "Sato",
       nativeName: "佐藤さん",
       role: "Pelanggan tetap selama 40 tahun",
+      roleJa: "四十年通う常連客",
     },
     {
       id: "fumiko",
       name: "Fumiko",
       nativeName: "フミコさん",
       role: "Nenek Aoi, pemilik kedai",
+      roleJa: "Aoiの祖母で、店の持ち主",
     },
     {
       id: "michiko",
       name: "Michiko",
       nativeName: "ミチコさん",
       role: "Tamu berjaket biru",
+      roleJa: "青いコートの客",
     },
   ],
   cultureNotes: [
     {
       id: "jejak-ja-culture-kissaten",
       title: "Kissaten dan pelanggan tetap",
+      titleJa: "喫茶店と常連客",
       body: {
         id: "Kissaten adalah kedai kopi tradisional Jepang. Pelanggan tetap sering punya pesanan yang tidak perlu diucapkan lagi—cukup “itsumo no” (yang biasa). Hubungan seperti ini adalah bagian dari kehangatan kedai, bukan sekadar transaksi.",
         en: "A kissaten is a traditional Japanese coffee shop. Regulars often have an order that needs no explanation—just “itsumo no” (the usual). That relationship is part of the warmth of the shop, not only a transaction.",
@@ -76,6 +83,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-culture-303",
       title: "Pukul 03.03",
+      titleJa: "午前三時三分",
       body: {
         id: "Dalam cerita ini, pukul 03.03 adalah waktu janji lama. Angka ini sengaja dipakai sebagai jangkar misteri, bukan sebagai kepercayaan atau ritual nyata.",
         en: "In this story, 03:03 is the time of an old promise. The number is a mystery anchor, not a real belief or ritual.",
@@ -86,16 +94,16 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     },
   ],
   vocabulary: [
-    { term: "店", reading: "みせ", romanization: "mise", gloss: { id: "toko", en: "shop" } },
-    { term: "客", reading: "きゃく", romanization: "kyaku", gloss: { id: "pelanggan", en: "customer" } },
-    { term: "赤い", reading: "あかい", romanization: "akai", gloss: { id: "merah", en: "red" } },
-    { term: "写真", reading: "しゃしん", romanization: "shashin", gloss: { id: "foto", en: "photograph" } },
-    { term: "約束", reading: "やくそく", romanization: "yakusoku", gloss: { id: "janji", en: "promise" } },
-    { term: "手紙", reading: "てがみ", romanization: "tegami", gloss: { id: "surat", en: "letter" } },
-    { term: "待つ", reading: "まつ", romanization: "matsu", gloss: { id: "menunggu", en: "to wait" } },
-    { term: "毎年", reading: "まいとし", romanization: "maitoshi", gloss: { id: "setiap tahun", en: "every year" } },
-    { term: "青い", reading: "あおい", romanization: "aoi", gloss: { id: "biru", en: "blue" } },
-    { term: "匂い", reading: "におい", romanization: "nioi", gloss: { id: "aroma", en: "smell / scent" } },
+    { term: "店", reading: "みせ", romanization: "mise", gloss: { id: "toko", en: "shop", ja: "商品を売る所" } },
+    { term: "客", reading: "きゃく", romanization: "kyaku", gloss: { id: "pelanggan", en: "customer", ja: "店に来る人" } },
+    { term: "赤い", reading: "あかい", romanization: "akai", gloss: { id: "merah", en: "red", ja: "赤い色" } },
+    { term: "写真", reading: "しゃしん", romanization: "shashin", gloss: { id: "foto", en: "photograph", ja: "カメラで撮った絵" } },
+    { term: "約束", reading: "やくそく", romanization: "yakusoku", gloss: { id: "janji", en: "promise", ja: "守ると決めたこと" } },
+    { term: "手紙", reading: "てがみ", romanization: "tegami", gloss: { id: "surat", en: "letter", ja: "人に送る文章" } },
+    { term: "待つ", reading: "まつ", romanization: "matsu", gloss: { id: "menunggu", en: "to wait", ja: "来るまでそこにいること" } },
+    { term: "毎年", reading: "まいとし", romanization: "maitoshi", gloss: { id: "setiap tahun", en: "every year", ja: "一年ごとに" } },
+    { term: "青い", reading: "あおい", romanization: "aoi", gloss: { id: "biru", en: "blue", ja: "青い色" } },
+    { term: "匂い", reading: "におい", romanization: "nioi", gloss: { id: "aroma", en: "smell / scent", ja: "鼻で感じるもの" } },
   ],
   chapters: [
     {
@@ -106,6 +114,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       nativeTitle: "開いたドア",
       summary:
         "Aoi menutup kedai, lalu mendengar bel pintu pukul 03.03. Tidak ada siapa pun di luar—hanya buku catatan merah yang menulis pesanan.",
+      summaryJa: "Aoiが店を閉めると、午前三時三分にドアのベルが鳴りました。外にはだれもいません。カウンターには、注文が書かれた赤いノートがありました。",
       scenes: [
         {
           id: "jejak-ja-sanji-s1",
@@ -114,8 +123,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Bel di Malam Hari",
           nativeTitle: "夜のベル",
           setting: "Kedai Komorebi, pukul 23.00",
+          settingJa: "こもれび、二十三時",
           estimatedMinutes: 5,
           hook: "Aoi sudah membalik papan “tutup” ketika bel pintu berbunyi.",
+          hookJa: "Aoiが「閉店」の札を返したとき、ドアのベルが鳴りました。",
           lines: [
             {
               id: "jejak-ja-sanji-s1-l1",
@@ -123,7 +134,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "今日は、もう閉めます。",
               reading: "きょうは、もうしめます。",
               romanization: "Kyō wa, mō shimemasu.",
-              translation: { id: "Hari ini aku tutup sekarang.", en: "I'm closing up for today." },
+              translation: { id: "Hari ini aku tutup sekarang.", en: "I'm closing up for today.", ja: "今日はもう店を閉めます。" },
             },
             {
               id: "jejak-ja-sanji-s1-l2",
@@ -131,7 +142,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "夜の十一時、店はしずかでした。",
               reading: "よるのじゅういちじ、みせはしずかでした。",
               romanization: "Yoru no jūichi-ji, mise wa shizuka deshita.",
-              translation: { id: "Pukul sebelas malam, kedai sunyi.", en: "At eleven at night, the shop was quiet." },
+              translation: { id: "Pukul sebelas malam, kedai sunyi.", en: "At eleven at night, the shop was quiet.", ja: "夜の十一時、店は静かでした。" },
             },
             {
               id: "jejak-ja-sanji-s1-l3",
@@ -139,7 +150,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "その時、ドアのベルが鳴りました。",
               reading: "そのとき、ドアのベルがなりました。",
               romanization: "Sono toki, doa no beru ga narimashita.",
-              translation: { id: "Saat itu, bel pintu berbunyi.", en: "Then the doorbell rang." },
+              translation: { id: "Saat itu, bel pintu berbunyi.", en: "Then the doorbell rang.", ja: "そのとき、ドアのベルが鳴りました。" },
             },
             {
               id: "jejak-ja-sanji-s1-l4",
@@ -147,7 +158,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "お客さん？……だれもいません。",
               reading: "おきゃくさん？……だれもいません。",
               romanization: "Okyakusan? …… Dare mo imasen.",
-              translation: { id: "Pelanggan?…… Tidak ada siapa pun.", en: "A customer? … There's no one." },
+              translation: { id: "Pelanggan?…… Tidak ada siapa pun.", en: "A customer? … There's no one.", ja: "お客さん？……でも、だれもいません。" },
             },
           ],
           exercises: [
@@ -166,6 +177,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Teks menyebut 夜の十一時—pukul sebelas malam.",
                 en: "The text says 夜の十一時—eleven at night.",
+                ja: "本文に「夜の十一時」とあります。つまり、午後十一時のことです。",
               },
             },
             {
@@ -183,6 +195,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Bentuk lampau sopan 〜ました dipakai karena bel sudah berbunyi.",
                 en: "The polite past form 〜ました is used because the bell already rang.",
+                ja: "ベルはもう鳴ったので、過去を表す丁寧な形「〜ました」を使います。",
               },
             },
             {
@@ -200,15 +213,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Bel berbunyi, tetapi Aoi tidak melihat siapa pun di luar.",
                 en: "The bell rang, but Aoi saw no one outside.",
+                ja: "ベルが鳴ったのに、Aoiは外にだれも見ませんでした。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue1",
             title: "Bel tanpa tamu",
+            titleJa: "客のいないベル",
             body: {
               id: "Bel pintu berbunyi pukul 23.00, tetapi tidak ada orang di luar.",
               en: "The doorbell rang at 23:00, but there was no one outside.",
+              ja: "夜の十一時にドアのベルが鳴りましたが、外にはだれもいませんでした。",
             },
           },
         },
@@ -219,8 +235,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Buku Catatan Merah",
           nativeTitle: "赤いノート",
           setting: "Konter kedai",
+          settingJa: "店のカウンター",
           estimatedMinutes: 5,
           hook: "Di atas konter ada buku catatan merah yang tidak biasa.",
+          hookJa: "カウンターの上に、見慣れない赤いノートがありました。",
           lines: [
             {
               id: "jejak-ja-sanji-s2-l1",
@@ -228,7 +246,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "カウンターの上に、赤いノートがありました。",
               reading: "カウンターのうえに、あかいノートがありました。",
               romanization: "Kauntā no ue ni, akai nōto ga arimashita.",
-              translation: { id: "Di atas konter ada buku catatan merah.", en: "There was a red notebook on the counter." },
+              translation: { id: "Di atas konter ada buku catatan merah.", en: "There was a red notebook on the counter.", ja: "カウンターの上に、赤いノートが置いてありました。" },
             },
             {
               id: "jejak-ja-sanji-s2-l2",
@@ -236,7 +254,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "これは、おばあちゃんのノートです。",
               reading: "これは、おばあちゃんのノートです。",
               romanization: "Kore wa, obāchan no nōto desu.",
-              translation: { id: "Ini buku catatan nenek.", en: "This is Grandma's notebook." },
+              translation: { id: "Ini buku catatan nenek.", en: "This is Grandma's notebook.", ja: "これは、おばあちゃんのノートです。" },
             },
             {
               id: "jejak-ja-sanji-s2-l3",
@@ -244,7 +262,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "ノートに「いつもの」と書いてありました。",
               reading: "ノートに「いつもの」とかいてありました。",
               romanization: "Nōto ni “itsumo no” to kaite arimashita.",
-              translation: { id: "Di buku itu tertulis “yang biasa”.", en: "“The usual” was written in the notebook." },
+              translation: { id: "Di buku itu tertulis “yang biasa”.", en: "“The usual” was written in the notebook.", ja: "ノートに「いつもの」と書いてありました。" },
             },
             {
               id: "jejak-ja-sanji-s2-l4",
@@ -252,7 +270,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "でも、だれが書いたんですか。",
               reading: "でも、だれがかいたんですか。",
               romanization: "Demo, dare ga kaita n desu ka.",
-              translation: { id: "Tapi siapa yang menulisnya?", en: "But who wrote it?" },
+              translation: { id: "Tapi siapa yang menulisnya?", en: "But who wrote it?", ja: "でも、それはだれが書いたのですか。" },
             },
           ],
           exercises: [
@@ -268,7 +286,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
                 { id: "d", text: "黒" },
               ],
               answerId: "a",
-              explanation: { id: "Teks menyebut 赤いノート—buku catatan merah.", en: "The text says 赤いノート—a red notebook." },
+              explanation: { id: "Teks menyebut 赤いノート—buku catatan merah.", en: "The text says 赤いノート—a red notebook.", ja: "本文に「赤いノート」とあります。ノートの色は赤です。" },
             },
             {
               id: "jejak-ja-sanji-s2-e2",
@@ -285,6 +303,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "〜てありました menyatakan keadaan hasil tulisan yang masih ada.",
                 en: "〜てありました describes the resulting state of something written.",
+                ja: "「〜てありました」は、書いた結果が今も残っていることを表します。",
               },
             },
             {
@@ -304,15 +323,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Pola これ は A の B です: “Ini adalah B milik A.”",
                 en: "The pattern これ は A の B です means “This is A's B.”",
+                ja: "「これ は A の B です」で「これはAのBです」という意味になります。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue2",
             title: "Pesanan di buku merah",
+            titleJa: "赤いノートの注文",
             body: {
               id: "Pesanan “itsumo no” tertulis di buku merah milik nenek.",
               en: "The order “itsumo no” is written in Grandma's red notebook.",
+              ja: "おばあちゃんの赤いノートに、「いつもの」という注文が書いてありました。",
             },
           },
         },
@@ -323,8 +345,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Foto 1994",
           nativeTitle: "一九九四年の写真",
           setting: "Meja arsip di belakang konter",
+          settingJa: "カウンターの後ろの整理机",
           estimatedMinutes: 5,
           hook: "Di antara halaman buku, Aoi menemukan foto lama.",
+          hookJa: "ページの間に、Aoiは古い写真を見つけました。",
           lines: [
             {
               id: "jejak-ja-sanji-s3-l1",
@@ -332,7 +356,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "ノートの間に、古い写真がありました。",
               reading: "ノートのあいだに、ふるいしゃしんがありました。",
               romanization: "Nōto no aida ni, furui shashin ga arimashita.",
-              translation: { id: "Di antara halaman buku ada foto lama.", en: "There was an old photograph between the pages." },
+              translation: { id: "Di antara halaman buku ada foto lama.", en: "There was an old photograph between the pages.", ja: "ノートのページの間に、古い写真がはさまっていました。" },
             },
             {
               id: "jejak-ja-sanji-s3-l2",
@@ -340,7 +364,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "一九九四年……おばあちゃんと、青いコートの女の人がいます。",
               reading: "せんきゅうひゃくきゅうじゅうよねん……おばあちゃんと、あおいコートのおんなのひとがいます。",
               romanization: "Sen kyūhyaku kyūjū yon nen…… Obāchan to, aoi kōto no onna no hito ga imasu.",
-              translation: { id: "1994…… ada nenek dan perempuan berjaket biru.", en: "1994… there's Grandma and a woman in a blue coat." },
+              translation: { id: "1994…… ada nenek dan perempuan berjaket biru.", en: "1994… there's Grandma and a woman in a blue coat.", ja: "一九九四年……おばあちゃんと、青いコートを着た女の人が写っています。" },
             },
             {
               id: "jejak-ja-sanji-s3-l3",
@@ -348,7 +372,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "写真の裏に「三時三分、いつもの」とありました。",
               reading: "しゃしんのうらに「さんじさんぷん、いつもの」とありました。",
               romanization: "Shashin no ura ni “sanji sanpun, itsumo no” to arimashita.",
-              translation: { id: "Di belakang foto tertulis “pukul 03.03, yang biasa”.", en: "On the back: “3:03, the usual.”" },
+              translation: { id: "Di belakang foto tertulis “pukul 03.03, yang biasa”.", en: "On the back: “3:03, the usual.”", ja: "写真の裏に「三時三分、いつもの」と書いてありました。" },
             },
             {
               id: "jejak-ja-sanji-s3-l4",
@@ -356,7 +380,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "三時三分……あのベルと同じ時間です。",
               reading: "さんじさんぷん……あのベルとおなじじかんです。",
               romanization: "Sanji sanpun…… Ano beru to onaji jikan desu.",
-              translation: { id: "03.03…… waktu yang sama dengan bel itu.", en: "3:03… the same time as that bell." },
+              translation: { id: "03.03…… waktu yang sama dengan bel itu.", en: "3:03… the same time as that bell.", ja: "三時三分……あのベルが鳴ったのと同じ時間です。" },
             },
           ],
           exercises: [
@@ -375,6 +399,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Aoi melihat nenek dan perempuan berjaket biru di foto.",
                 en: "Aoi sees Grandma and a woman in a blue coat.",
+                ja: "写真には、おばあちゃんと青いコートの女の人が写っています。",
               },
             },
             {
@@ -392,6 +417,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Bentuk lampau ありました dipakai karena tulisan itu ditemukan di foto lama.",
                 en: "The past form ありました is used because the writing was found on the old photo.",
+                ja: "古い写真に書かれていたので、過去形の「ありました」を使います。",
               },
             },
             {
@@ -409,15 +435,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Waktu di belakang foto sama dengan waktu bel berbunyi.",
                 en: "The time on the photo matches the time the bell rang.",
+                ja: "写真の裏の時間は、ベルが鳴った時間と同じです。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue3",
             title: "Foto 1994",
+            titleJa: "一九九四年の写真",
             body: {
               id: "Foto 1994 menunjukkan nenek dan perempuan berjaket biru; di belakangnya tertulis 03.03.",
               en: "The 1994 photo shows Grandma and a woman in a blue coat; “03:03” is written on the back.",
+              ja: "一九九四年の写真に、おばあちゃんと青いコートの女の人が写っています。裏に「三時三分」とあります。",
             },
           },
         },
@@ -431,6 +460,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       nativeTitle: "ない注文",
       summary:
         "Aoi bertanya kepada Sato tentang “itsumo no” dan mencoba membuatnya. Bel berbunyi lagi, dan sebuah catatan kecil muncul di depan pintu.",
+      summaryJa: "Aoiは佐藤さんに「いつもの」について聞き、作ってみます。またベルが鳴り、ドアの前に小さな紙が現れました。",
       scenes: [
         {
           id: "jejak-ja-sanji-s4",
@@ -439,8 +469,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Kata-Kata Sato",
           nativeTitle: "佐藤さんの話",
           setting: "Meja dekat jendela, sore hari",
+          settingJa: "窓ぎわの席、夕方",
           estimatedMinutes: 5,
           hook: "Sato, pelanggan tetap selama empat puluh tahun, mengenali kata itu.",
+          hookJa: "四十年の常連、佐藤さんがその言葉を覚えていました。",
           lines: [
             {
               id: "jejak-ja-sanji-s4-l1",
@@ -448,7 +480,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "佐藤さん、「いつもの」って何ですか。",
               reading: "さとうさん、「いつもの」ってなんですか。",
               romanization: "Satō-san, “itsumo no” tte nan desu ka.",
-              translation: { id: "Sato, apa itu “itsumo no”?", en: "Sato, what is “itsumo no”?" },
+              translation: { id: "Sato, apa itu “itsumo no”?", en: "Sato, what is “itsumo no”?", ja: "佐藤さん、「いつもの」とは何ですか。" },
             },
             {
               id: "jejak-ja-sanji-s4-l2",
@@ -456,7 +488,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "ああ、それは古いブレンドだ。君のおばあちゃんが作った。",
               reading: "ああ、それはふるいブレンドだ。きみのおばあちゃんがつくった。",
               romanization: "Ā, sore wa furui burendo da. Kimi no obāchan ga tsukutta.",
-              translation: { id: "Ah, itu blend lama. Nenekmu yang membuatnya.", en: "Ah, that's an old blend. Your grandma made it." },
+              translation: { id: "Ah, itu blend lama. Nenekmu yang membuatnya.", en: "Ah, that's an old blend. Your grandma made it.", ja: "ああ、それは古いブレンドだ。君のおばあちゃんが作ったものだ。" },
             },
             {
               id: "jejak-ja-sanji-s4-l3",
@@ -464,7 +496,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "だれが飲んでいたんですか。",
               reading: "だれがのんでいたんですか。",
               romanization: "Dare ga nonde ita n desu ka.",
-              translation: { id: "Siapa yang meminumnya?", en: "Who used to drink it?" },
+              translation: { id: "Siapa yang meminumnya?", en: "Who used to drink it?", ja: "だれが飲んでいたのですか。" },
             },
             {
               id: "jejak-ja-sanji-s4-l4",
@@ -472,7 +504,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "青いコートの女性だ。毎年、同じ日に来ていたよ。",
               reading: "あおいコートのじょせいだ。まいとし、おなじひにきていたよ。",
               romanization: "Aoi kōto no josei da. Maitoshi, onaji hi ni kite ita yo.",
-              translation: { id: "Perempuan berjaket biru. Setiap tahun dia datang di hari yang sama.", en: "The woman in the blue coat. She came on the same day every year." },
+              translation: { id: "Perempuan berjaket biru. Setiap tahun dia datang di hari yang sama.", en: "The woman in the blue coat. She came on the same day every year.", ja: "青いコートの女性だ。毎年、同じ日に来ていたよ。" },
             },
           ],
           exercises: [
@@ -488,7 +520,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
                 { id: "d", text: "水" },
               ],
               answerId: "a",
-              explanation: { id: "Sato menyebut 古いブレンド—blend lama.", en: "Sato calls it 古いブレンド—an old blend." },
+              explanation: { id: "Sato menyebut 古いブレンド—blend lama.", en: "Sato calls it 古いブレンド—an old blend.", ja: "佐藤さんは「古いブレンド」だと言っています。" },
             },
             {
               id: "jejak-ja-sanji-s4-e2",
@@ -505,6 +537,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "〜ていました menyatakan kebiasaan berulang di masa lampau.",
                 en: "〜ていました describes a repeated past habit.",
+                ja: "「〜ていました」は、過去に何度も繰り返した習慣を表します。",
               },
             },
             {
@@ -522,15 +555,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Sato mengingat pelanggan berjaket biru dan kebiasaannya.",
                 en: "Sato remembers the customer in the blue coat and her routine.",
+                ja: "佐藤さんは青いコートの客と、その習慣を覚えています。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue4",
             title: "Kesaksian Sato",
+            titleJa: "佐藤さんの証言",
             body: {
               id: "Sato tahu “itsumo no” adalah blend lama; perempuan berjaket biru datang setiap tahun.",
               en: "Sato knows “itsumo no” is an old blend; the woman in the blue coat came every year.",
+              ja: "佐藤さんは「いつもの」が古いブレンドだと知っていて、青いコートの女の人が毎年来ていたことを覚えています。",
             },
           },
         },
@@ -541,8 +577,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Aroma yang Dikenali",
           nativeTitle: "懐かしい匂い",
           setting: "Dapur kedai",
+          settingJa: "店の厨房",
           estimatedMinutes: 5,
           hook: "Aoi mengikuti resep lama dan tiba-tiba mengenali aromanya.",
+          hookJa: "Aoiは古いレシピ通りに作り、ふと懐かしい香りに気づきました。",
           lines: [
             {
               id: "jejak-ja-sanji-s5-l1",
@@ -550,7 +588,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "Aoiはレシピを見ながら、コーヒーを作りました。",
               reading: "あおいはレシピをみながら、コーヒーをつくりました。",
               romanization: "Aoi wa reshipi o minagara, kōhī o tsukurimashita.",
-              translation: { id: "Aoi membuat kopi sambil melihat resep.", en: "Aoi made coffee while looking at the recipe." },
+              translation: { id: "Aoi membuat kopi sambil melihat resep.", en: "Aoi made coffee while looking at the recipe.", ja: "Aoiはレシピを見ながら、コーヒーを入れました。" },
             },
             {
               id: "jejak-ja-sanji-s5-l2",
@@ -558,7 +596,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "この匂い……子供のころ、おばあちゃんの店で嗅いだことがあります。",
               reading: "このにおい……こどものころ、おばあちゃんのみせでかいだことがあります。",
               romanization: "Kono nioi…… Kodomo no koro, obāchan no mise de kaida koto ga arimasu.",
-              translation: { id: "Aroma ini…… waktu kecil aku pernah menciumnya di kedai nenek.", en: "This scent… I smelled it at Grandma's shop when I was little." },
+              translation: { id: "Aroma ini…… waktu kecil aku pernah menciumnya di kedai nenek.", en: "This scent… I smelled it at Grandma's shop when I was little.", ja: "この匂い……子供のころ、おばあちゃんの店でかいだことがあります。" },
             },
             {
               id: "jejak-ja-sanji-s5-l3",
@@ -566,7 +604,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "その時、またベルが鳴りました。",
               reading: "そのとき、またベルがなりました。",
               romanization: "Sono toki, mata beru ga narimashita.",
-              translation: { id: "Saat itu, bel berbunyi lagi.", en: "Then the bell rang again." },
+              translation: { id: "Saat itu, bel berbunyi lagi.", en: "Then the bell rang again.", ja: "そのとき、またベルが鳴りました。" },
             },
             {
               id: "jejak-ja-sanji-s5-l4",
@@ -574,7 +612,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "今度こそ、外を見てみます。",
               reading: "こんどこそ、そとをみてみます。",
               romanization: "Kondo koso, soto o mite mimasu.",
-              translation: { id: "Kali ini aku akan melihat ke luar.", en: "This time, I'll look outside." },
+              translation: { id: "Kali ini aku akan melihat ke luar.", en: "This time, I'll look outside.", ja: "今度こそ、外を見てみます。" },
             },
           ],
           exercises: [
@@ -590,7 +628,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
                 { id: "d", text: "お茶" },
               ],
               answerId: "a",
-              explanation: { id: "Aoi membuat コーヒー—kopi.", en: "Aoi made コーヒー—coffee." },
+              explanation: { id: "Aoi membuat コーヒー—kopi.", en: "Aoi made コーヒー—coffee.", ja: "Aoiは「コーヒー」を作りました。" },
             },
             {
               id: "jejak-ja-sanji-s5-e2",
@@ -607,6 +645,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "〜たことがあります menyatakan pengalaman pernah melakukan sesuatu.",
                 en: "〜たことがあります expresses having done something before.",
+                ja: "「〜たことがあります」は、以前にした経験を表します。",
               },
             },
             {
@@ -625,15 +664,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "今度こそ menekankan “kali ini benar-benar”; 外を見てみます = “akan mencoba melihat ke luar”.",
                 en: "今度こそ emphasizes “this time for sure”; 外を見てみます means “will try looking outside.”",
+                ja: "「今度こそ」は「今度はきっと」と気持ちを強めます。「外を見てみます」は「外を見てみるつもりです」という意味です。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue5",
             title: "Aroma lama",
+            titleJa: "昔の香り",
             body: {
               id: "Aoi membuat blend lama dan mengenali aromanya dari masa kecil; bel berbunyi lagi.",
               en: "Aoi made the old blend and recognized its scent from childhood; the bell rang again.",
+              ja: "Aoiは古いブレンドを作り、子供のころの香りを思い出しました。そのあと、またベルが鳴りました。",
             },
           },
         },
@@ -644,8 +686,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Catatan di Depan Pintu",
           nativeTitle: "ドアの前の紙",
           setting: "Depan kedai, malam",
+          settingJa: "店の前、夜",
           estimatedMinutes: 5,
           hook: "Tidak ada tamu, tetapi ada selembar kertas di depan pintu.",
+          hookJa: "客はいませんが、ドアの前に紙が一枚ありました。",
           lines: [
             {
               id: "jejak-ja-sanji-s6-l1",
@@ -653,7 +697,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "外には、だれもいませんでした。",
               reading: "そとには、だれもいませんでした。",
               romanization: "Soto ni wa, dare mo imasen deshita.",
-              translation: { id: "Di luar tidak ada siapa pun.", en: "There was no one outside." },
+              translation: { id: "Di luar tidak ada siapa pun.", en: "There was no one outside.", ja: "外には、だれもいませんでした。" },
             },
             {
               id: "jejak-ja-sanji-s6-l2",
@@ -661,7 +705,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "でも、ドアの前に小さな紙がありました。",
               reading: "でも、ドアのまえにちいさなかみがありました。",
               romanization: "Demo, doa no mae ni chiisana kami ga arimashita.",
-              translation: { id: "Tetapi di depan pintu ada kertas kecil.", en: "But there was a small piece of paper in front of the door." },
+              translation: { id: "Tetapi di depan pintu ada kertas kecil.", en: "But there was a small piece of paper in front of the door.", ja: "でも、ドアの前に小さな紙が落ちていました。" },
             },
             {
               id: "jejak-ja-sanji-s6-l3",
@@ -669,7 +713,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "「来年も、三時三分に来ます。」……来年？",
               reading: "「らいねんも、さんじさんぷんにきます。」……らいねん？",
               romanization: "“Rainen mo, sanji sanpun ni kimasu.”…… Rainen?",
-              translation: { id: "“Tahun depan juga, aku akan datang pukul 03.03.”…… Tahun depan?", en: "“I'll come again next year at 3:03.”… Next year?" },
+              translation: { id: "“Tahun depan juga, aku akan datang pukul 03.03.”…… Tahun depan?", en: "“I'll come again next year at 3:03.”… Next year?", ja: "「来年も、三時三分に来ます。」……来年？" },
             },
             {
               id: "jejak-ja-sanji-s6-l4",
@@ -677,7 +721,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "この人は、今年も来たかったのかもしれません。",
               reading: "このひとは、ことしもきたかったのかもしれません。",
               romanization: "Kono hito wa, kotoshi mo kitakatta no kamoshiremasen.",
-              translation: { id: "Orang ini mungkin juga ingin datang tahun ini.", en: "Maybe this person wanted to come this year too." },
+              translation: { id: "Orang ini mungkin juga ingin datang tahun ini.", en: "Maybe this person wanted to come this year too.", ja: "この人は、今年も来たかったのかもしれません。" },
             },
           ],
           exercises: [
@@ -693,7 +737,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
                 { id: "d", text: "鍵" },
               ],
               answerId: "a",
-              explanation: { id: "Ada 小さな紙—selembar kertas kecil.", en: "There was 小さな紙—a small piece of paper." },
+              explanation: { id: "Ada 小さな紙—selembar kertas kecil.", en: "There was 小さな紙—a small piece of paper.", ja: "ドアの前に「小さな紙」がありました。" },
             },
             {
               id: "jejak-ja-sanji-s6-e2",
@@ -710,6 +754,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Kalimat di kertas adalah janji untuk masa depan: 来ます.",
                 en: "The note is a promise about the future: 来ます.",
+                ja: "紙に書いてあるのは未来の約束なので、「来ます」を使います。",
               },
             },
             {
@@ -727,15 +772,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Tulisan “来年も来ます” menunjukkan niat untuk kembali.",
                 en: "“来年も来ます” shows the intention to return.",
+                ja: "「来年も来ます」という言葉から、また来るつもりだと分かります。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue6",
             title: "Janji tahun depan",
+            titleJa: "来年の約束",
             body: {
               id: "Catatan di depan pintu: “Tahun depan juga aku akan datang pukul 03.03.”",
               en: "The note at the door: “I'll come again next year at 3:03.”",
+              ja: "ドアの前に「来年も三時三分に来ます」と書いた紙がありました。",
             },
           },
         },
@@ -749,6 +797,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       nativeTitle: "最後のページの名前",
       summary:
         "Surat di halaman terakhir mengungkap janji lama. Aoi menunggu di kedai sampai pukul 03.03 dan akhirnya bertemu Michiko.",
+      summaryJa: "最後のページの手紙が、昔の約束を明かします。Aoiは店で午前三時三分まで待ち、ついにミチコさんに会いました。",
       scenes: [
         {
           id: "jejak-ja-sanji-s7",
@@ -757,8 +806,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Surat di Halaman Terakhir",
           nativeTitle: "最後のページの手紙",
           setting: "Meja arsip, tengah malam",
+          settingJa: "整理机、真夜中",
           estimatedMinutes: 6,
           hook: "Di halaman terakhir buku merah, ada surat yang belum pernah dikirim.",
+          hookJa: "赤いノートの最後のページに、出していない手紙がありました。",
           lines: [
             {
               id: "jejak-ja-sanji-s7-l1",
@@ -766,7 +817,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "ノートの最後のページに、手紙がはさんでありました。",
               reading: "ノートのさいごのページに、てがみがはさんでありました。",
               romanization: "Nōto no saigo no pēji ni, tegami ga hasan de arimashita.",
-              translation: { id: "Di halaman terakhir buku, terselip surat.", en: "A letter was tucked into the last page of the notebook." },
+              translation: { id: "Di halaman terakhir buku, terselip surat.", en: "A letter was tucked into the last page of the notebook.", ja: "ノートの最後のページに、手紙がはさまっていました。" },
             },
             {
               id: "jejak-ja-sanji-s7-l2",
@@ -774,7 +825,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "「ふみこさんへ。あの日、私は来られませんでした。ごめんなさい。」",
               reading: "「ふみこさんへ。あのひ、わたしはこられませんでした。ごめんなさい。」",
               romanization: "“Fumiko-san e. Ano hi, watashi wa koraremasen deshita. Gomen nasai.”",
-              translation: { id: "“Untuk Fumiko. Hari itu aku tidak bisa datang. Maafkan aku.”", en: "“Dear Fumiko. I couldn't come that day. I'm sorry.”" },
+              translation: { id: "“Untuk Fumiko. Hari itu aku tidak bisa datang. Maafkan aku.”", en: "“Dear Fumiko. I couldn't come that day. I'm sorry.”", ja: "「ふみこさんへ。あの日、私は来られませんでした。ごめんなさい。」" },
             },
             {
               id: "jejak-ja-sanji-s7-l3",
@@ -782,7 +833,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "「でも、いつものコーヒーを、また飲みたいです。」",
               reading: "「でも、いつものコーヒーを、またのみたいです。」",
               romanization: "“Demo, itsumo no kōhī o, mata nomitai desu.”",
-              translation: { id: "“Tetapi aku ingin minum kopi yang biasa lagi.”", en: "“But I want to drink the usual coffee again.”" },
+              translation: { id: "“Tetapi aku ingin minum kopi yang biasa lagi.”", en: "“But I want to drink the usual coffee again.”", ja: "「でも、いつものコーヒーを、また飲みたいです。」" },
             },
             {
               id: "jejak-ja-sanji-s7-l4",
@@ -790,7 +841,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "この手紙、だれが書いたんですか。おばあちゃんに聞かなければ。",
               reading: "このてがみ、だれがかいたんですか。おばあちゃんにきかなければ。",
               romanization: "Kono tegami, dare ga kaita n desu ka. Obāchan ni kikanakereba.",
-              translation: { id: "Surat ini ditulis siapa? Aku harus bertanya kepada nenek.", en: "Who wrote this letter? I have to ask Grandma." },
+              translation: { id: "Surat ini ditulis siapa? Aku harus bertanya kepada nenek.", en: "Who wrote this letter? I have to ask Grandma.", ja: "この手紙は、だれが書いたのですか。おばあちゃんに聞かなければ。" },
             },
           ],
           exercises: [
@@ -809,6 +860,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Surat terselip di halaman terakhir buku catatan.",
                 en: "The letter was tucked into the last page of the notebook.",
+                ja: "手紙はノートの最後のページにはさまっていました。",
               },
             },
             {
@@ -826,6 +878,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "〜たいです menyatakan keinginan penulis surat.",
                 en: "〜たいです expresses the letter writer's desire.",
+                ja: "「〜たいです」は、手紙の書き手の願いを表します。",
               },
             },
             {
@@ -843,15 +896,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Penulis meminta maaf dan merindukan kopi itu—penyesalan dan kerinduan.",
                 en: "The writer apologizes and misses the coffee—regret and longing.",
+                ja: "書き手は謝りながら、あのコーヒーをまた飲みたいと思っています。後悔と懐かしさが感じられます。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue7",
             title: "Surat Michiko",
+            titleJa: "ミチコさんの手紙",
             body: {
               id: "Surat untuk Fumiko: penulis menyesal tidak datang dan ingin minum kopi itu lagi.",
               en: "A letter to Fumiko: the writer regrets not coming and wants to drink that coffee again.",
+              ja: "ふみこさんへの手紙には、来られなかったお詫びと、またあのコーヒーを飲みたいという気持ちが書いてありました。",
             },
           },
         },
@@ -862,8 +918,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Janji di Ruang Rumah Sakit",
           nativeTitle: "病院の約束",
           setting: "Rumah sakit, keesokan hari",
+          settingJa: "病院、翌日",
           estimatedMinutes: 5,
           hook: "Nenek membuka rahasia di balik surat dan foto itu.",
+          hookJa: "おばあちゃんが、手紙と写真の秘密を話しました。",
           lines: [
             {
               id: "jejak-ja-sanji-s8-l1",
@@ -871,7 +929,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "次の日、Aoiは祖母の病院へ行きました。",
               reading: "つぎのひ、あおいはそぼのびょういんへいきました。",
               romanization: "Tsugi no hi, Aoi wa sobo no byōin e ikimashita.",
-              translation: { id: "Hari berikutnya, Aoi pergi ke rumah sakit nenek.", en: "The next day, Aoi went to her grandmother's hospital." },
+              translation: { id: "Hari berikutnya, Aoi pergi ke rumah sakit nenek.", en: "The next day, Aoi went to her grandmother's hospital.", ja: "次の日、Aoiは祖母の病院へ行きました。" },
             },
             {
               id: "jejak-ja-sanji-s8-l2",
@@ -879,7 +937,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "その手紙は、ミチコさんからです。毎年、三時三分に来る約束でした。",
               reading: "そのてがみは、ミチコさんからです。まいとし、さんじさんぷんにくるやくそくでした。",
               romanization: "Sono tegami wa, Michiko-san kara desu. Maitoshi, sanji sanpun ni kuru yakusoku deshita.",
-              translation: { id: "Surat itu dari Michiko. Kami berjanji dia datang setiap tahun pukul 03.03.", en: "That letter is from Michiko. We promised she'd come every year at 3:03." },
+              translation: { id: "Surat itu dari Michiko. Kami berjanji dia datang setiap tahun pukul 03.03.", en: "That letter is from Michiko. We promised she'd come every year at 3:03.", ja: "その手紙は、ミチコさんからです。毎年、三時三分に来る約束でした。" },
             },
             {
               id: "jejak-ja-sanji-s8-l3",
@@ -887,7 +945,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "今年は、まだ来ていません。",
               reading: "ことしは、まだきていません。",
               romanization: "Kotoshi wa, mada kite imasen.",
-              translation: { id: "Tahun ini dia belum datang.", en: "She hasn't come this year yet." },
+              translation: { id: "Tahun ini dia belum datang.", en: "She hasn't come this year yet.", ja: "今年は、まだ来ていません。" },
             },
             {
               id: "jejak-ja-sanji-s8-l4",
@@ -895,7 +953,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "待っていてあげて。きっと来ます。",
               reading: "まっていてあげて。きっときます。",
               romanization: "Matte ite agete. Kitto kimasu.",
-              translation: { id: "Tunggu dia. Pasti dia datang.", en: "Wait for her. She'll come." },
+              translation: { id: "Tunggu dia. Pasti dia datang.", en: "Wait for her. She'll come.", ja: "待っていてあげて。きっと来ます。" },
             },
           ],
           exercises: [
@@ -911,7 +969,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
                 { id: "d", text: "Aoi" },
               ],
               answerId: "a",
-              explanation: { id: "Nenek mengatakan surat itu dari Michiko.", en: "Grandma says the letter is from Michiko." },
+              explanation: { id: "Nenek mengatakan surat itu dari Michiko.", en: "Grandma says the letter is from Michiko.", ja: "おばあちゃんは、手紙はミチコさんからだと話しました。" },
             },
             {
               id: "jejak-ja-sanji-s8-e2",
@@ -925,7 +983,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
                 { id: "d", text: "手紙" },
               ],
               answerId: "a",
-              explanation: { id: "Kata 約束 berarti janji.", en: "約束 means promise." },
+              explanation: { id: "Kata 約束 berarti janji.", en: "約束 means promise.", ja: "「約束」は、守ると決めたことを意味します。" },
             },
             {
               id: "jejak-ja-sanji-s8-e3",
@@ -942,15 +1000,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Fumiko berkata 待っていてあげて—“tolong tunggu dia”.",
                 en: "Fumiko says 待っていてあげて—“please wait for her.”",
+                ja: "ふみこさんは「待っていてあげて」と頼みました。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue8",
             title: "Janji Fumiko dan Michiko",
+            titleJa: "ふみことミチコの約束",
             body: {
               id: "Nenek menjelaskan bahwa Michiko adalah pengirim surat; mereka berjanji bertemu setiap 03.03.",
               en: "Grandma explains that Michiko sent the letter; they promised to meet every year at 03:03.",
+              ja: "おばあちゃんは、手紙の送り主はミチコさんで、毎年三時三分に会う約束をしていたと話しました。",
             },
           },
         },
@@ -961,8 +1022,10 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           title: "Tamu Jam Tiga",
           nativeTitle: "午前三時のお客さん",
           setting: "Kedai Komorebi, pukul 03.03",
+          settingJa: "こもれび、午前三時三分",
           estimatedMinutes: 6,
           hook: "Aoi menunggu sampai bel berbunyi untuk terakhir kalinya.",
+          hookJa: "Aoiは最後にもう一度ベルが鳴るまで待ちました。",
           lines: [
             {
               id: "jejak-ja-sanji-s9-l1",
@@ -970,7 +1033,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "その夜、Aoiは三時三分まで店で待ちました。",
               reading: "そのよる、あおいはさんじさんぷんまでみせでまちました。",
               romanization: "Sono yoru, Aoi wa sanji sanpun made mise de machimashita.",
-              translation: { id: "Malam itu, Aoi menunggu di kedai sampai 03.03.", en: "That night, Aoi waited at the shop until 3:03." },
+              translation: { id: "Malam itu, Aoi menunggu di kedai sampai 03.03.", en: "That night, Aoi waited at the shop until 3:03.", ja: "その夜、Aoiは三時三分まで店で待ちました。" },
             },
             {
               id: "jejak-ja-sanji-s9-l2",
@@ -978,7 +1041,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "ベルが鳴りました。青いコートの女の人が立っていました。",
               reading: "ベルがなりました。あおいコートのおんなのひとがたっていました。",
               romanization: "Beru ga narimashita. Aoi kōto no onna no hito ga tatte imashita.",
-              translation: { id: "Bel berbunyi. Seorang perempuan berjaket biru berdiri di sana.", en: "The bell rang. A woman in a blue coat was standing there." },
+              translation: { id: "Bel berbunyi. Seorang perempuan berjaket biru berdiri di sana.", en: "The bell rang. A woman in a blue coat was standing there.", ja: "ベルが鳴りました。青いコートの女の人が立っていました。" },
             },
             {
               id: "jejak-ja-sanji-s9-l3",
@@ -986,7 +1049,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "いらっしゃいませ。いつものコーヒーですね。",
               reading: "いらっしゃいませ。いつものコーヒーですね。",
               romanization: "Irasshaimase. Itsumo no kōhī desu ne.",
-              translation: { id: "Selamat datang. Kopi yang biasa, ya?", en: "Welcome. The usual coffee, right?" },
+              translation: { id: "Selamat datang. Kopi yang biasa, ya?", en: "Welcome. The usual coffee, right?", ja: "いらっしゃいませ。いつものコーヒーですね。" },
             },
             {
               id: "jejak-ja-sanji-s9-l4",
@@ -994,7 +1057,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               text: "はい。……ただいま。",
               reading: "はい。……ただいま。",
               romanization: "Hai. …… Tadaima.",
-              translation: { id: "Ya.…… Aku pulang.", en: "Yes. … I'm home." },
+              translation: { id: "Ya.…… Aku pulang.", en: "Yes. … I'm home.", ja: "はい。……ただいま。" },
             },
           ],
           exercises: [
@@ -1013,6 +1076,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Tamu terakhir adalah perempuan berjaket biru—Michiko.",
                 en: "The final guest is the woman in the blue coat—Michiko.",
+                ja: "最後に来たのは、青いコートの女の人、ミチコさんでした。",
               },
             },
             {
@@ -1030,6 +1094,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "Bentuk lampau 待ちました menceritakan apa yang Aoi lakukan malam itu.",
                 en: "The past form 待ちました narrates what Aoi did that night.",
+                ja: "Aoiがその夜したことを、過去形の「待ちました」で語っています。",
               },
             },
             {
@@ -1047,15 +1112,18 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
               explanation: {
                 id: "“Tadaima” membuat kedai terasa seperti tempat yang ia kenal dan rindukan.",
                 en: "“Tadaima” makes the shop feel like a place she knows and has missed.",
+                ja: "「ただいま」は、自分が帰る場所だと感じていることを伝えます。",
               },
             },
           ],
           clue: {
             id: "jejak-ja-sanji-clue9",
             title: "Tamu yang kembali",
+            titleJa: "帰ってきた客",
             body: {
               id: "Michiko datang pukul 03.03; Aoi menyambutnya dengan “itsumo no” dan Michiko merasa pulang.",
               en: "Michiko arrives at 03:03; Aoi greets her with “itsumo no,” and Michiko feels she has come home.",
+              ja: "ミチコさんは三時三分に来ました。Aoiは「いつもの」で迎え、ミチコさんは「ただいま」と言いました。",
             },
           },
         },
@@ -1066,9 +1134,11 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev1",
       title: "Bel pukul 23.00",
+      titleJa: "二十三時のベル",
       body: {
         id: "Bel pintu berbunyi, tetapi tidak ada tamu di luar.",
         en: "The doorbell rings, but there is no guest outside.",
+        ja: "ドアのベルが鳴りましたが、外に客はいませんでした。",
       },
       sceneId: "jejak-ja-sanji-s1",
       isKey: false,
@@ -1076,9 +1146,11 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev2",
       title: "Buku catatan merah",
+      titleJa: "赤いノート",
       body: {
         id: "Pesanan “itsumo no” tertulis di buku merah milik nenek.",
         en: "The order “itsumo no” is written in Grandma's red notebook.",
+        ja: "おばあちゃんの赤いノートに、「いつもの」という注文が書いてありました。",
       },
       sceneId: "jejak-ja-sanji-s2",
       isKey: false,
@@ -1086,9 +1158,11 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev3",
       title: "Foto 1994",
+      titleJa: "一九九四年の写真",
       body: {
         id: "Foto nenek dan perempuan berjaket biru; di belakangnya tertulis 03.03.",
         en: "A photo of Grandma and a woman in a blue coat; “03:03” is written on the back.",
+        ja: "おばあちゃんと青いコートの女の人の写真です。裏に「三時三分」と書いてあります。",
       },
       sceneId: "jejak-ja-sanji-s3",
       isKey: true,
@@ -1096,9 +1170,11 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev4",
       title: "Kesaksian Sato",
+      titleJa: "佐藤さんの証言",
       body: {
         id: "Sato mengenali blend lama dan mengingat pelanggan berjaket biru yang datang setiap tahun.",
         en: "Sato recognizes the old blend and remembers the blue-coated customer who came every year.",
+        ja: "佐藤さんは古いブレンドを覚えていて、青いコートの客が毎年来ていたことを知っています。",
       },
       sceneId: "jejak-ja-sanji-s4",
       isKey: false,
@@ -1106,9 +1182,11 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev5",
       title: "Surat Michiko",
+      titleJa: "ミチコさんの手紙",
       body: {
         id: "Michiko menulis bahwa ia tidak bisa datang pada suatu tahun dan ingin minum kopi itu lagi.",
         en: "Michiko wrote that she could not come one year and wanted to drink that coffee again.",
+        ja: "ミチコさんは、ある年来られなかったことと、またあのコーヒーを飲みたいことを書いています。",
       },
       sceneId: "jejak-ja-sanji-s7",
       isKey: true,
@@ -1116,6 +1194,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
   ],
   deduction: {
     prompt: "Apa yang sebenarnya terjadi di Kedai Komorebi?",
+    promptJa: "こもれびで、本当は何があったのでしょうか。",
     timeline: [
       "jejak-ja-sanji-ev1",
       "jejak-ja-sanji-ev2",

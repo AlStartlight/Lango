@@ -7,9 +7,10 @@ import {
   resolveContentLanguage,
 } from "@/lib/i18n/locales";
 import { getSessionContext } from "@/lib/auth/session";
-import { prisma } from "@/lib/prisma";
 import { getStoryContent } from "@/lib/story/content";
 import { getStoryCatalog, getWorldDetail } from "@/lib/story/repository";
+import { getStoryLearnerState } from "@/lib/story/state";
+import { episodeIdForSceneId } from "@/lib/story/ids";
 import { expeditionCopy } from "@/components/expedition/copy";
 import {
   StoryLibrary,
@@ -22,12 +23,6 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   robots: { index: false, follow: false },
 };
-
-function episodeIdFromScene(sceneId: string): string {
-  const arcId = sceneId.replace(/-p\d+$/, "");
-  const sceneNumber = Number(sceneId.match(/-p(\d+)$/)?.[1] ?? "1");
-  return `${arcId}-l${String(Math.ceil(sceneNumber / 10)).padStart(2, "0")}`;
-}
 
 export default async function StoriesPage({
   params,
@@ -77,20 +72,14 @@ export default async function StoriesPage({
     }
   })();
 
-  const [progressRows, inProgress] = prisma
-    ? await Promise.all([
-        prisma.storySceneProgress.findMany({
-          where: { userId: context.user.id, languageCode: language, status: "completed" },
-          select: { sceneId: true },
-        }),
-        prisma.storySceneProgress.count({
-          where: { userId: context.user.id, languageCode: language, status: "in_progress" },
-        }),
-      ])
-    : [[], 0];
+  const state = await getStoryLearnerState(context.user.id, language);
+  const completedSceneIds = state.rows
+    .filter((row) => row.status === "completed")
+    .map((row) => row.sceneId);
+  const inProgress = state.rows.filter((row) => row.status === "in_progress").length;
 
-  const sentences = progressRows.reduce(
-    (total, row) => total + (content?.scenes.get(row.sceneId)?.lines.length ?? 0),
+  const sentences = completedSceneIds.reduce(
+    (total, sceneId) => total + (content?.scenes.get(sceneId)?.lines.length ?? 0),
     0,
   );
 
@@ -116,7 +105,7 @@ export default async function StoriesPage({
   );
 
   const currentEpisodeId = catalog.continue
-    ? episodeIdFromScene(catalog.continue.sceneId)
+    ? episodeIdForSceneId(catalog.continue.sceneId)
     : null;
   const featuredId =
     episodes.find((episode) => episode.id === currentEpisodeId)?.id ??
@@ -162,7 +151,7 @@ export default async function StoriesPage({
       detail.levels.find((level) => level.levelCode === context.user.curriculumLevel)?.label ??
       featuredEpisode?.levelLabel ??
       "",
-    started: progressRows.length + inProgress,
+    started: state.rows.length,
   };
 
   return (

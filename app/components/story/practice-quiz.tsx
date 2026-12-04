@@ -36,13 +36,13 @@ export function PracticeQuiz({
   locale,
   languageCode,
   questions,
-  levels,
+  levelLabel,
 }: {
   lang: string;
   locale: string;
   languageCode: string;
   questions: PracticeQuestion[];
-  levels: Array<{ tier: string; label: string; levelCode: string }>;
+  levelLabel: string;
 }) {
   const copy = expeditionCopy(locale);
   const { t } = useTranslation();
@@ -204,7 +204,7 @@ export function PracticeQuiz({
     times.length === 0
       ? 0
       : Math.round(times.reduce((a, b) => a + b, 0) / times.length / 100) / 10;
-  const levelRange = levels[0]?.label ?? "";
+  const levelRange = levelLabel;
 
   const progress = done
     ? 100
