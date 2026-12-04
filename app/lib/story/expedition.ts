@@ -1,8 +1,11 @@
 import "server-only";
+import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { dateKeyInTimezone } from "@/lib/learning/progress";
+import { pickLocalizedRecord } from "@/lib/i18n/text";
 import { getStoryContent } from "./content";
 import { getSceneDetail, getStoryCatalog, getWorldDetail } from "./repository";
+import { getStoryLearnerState } from "./state";
 import type { SessionUser } from "@/lib/auth/session";
 
 export interface ExpeditionHud {
@@ -122,11 +125,10 @@ function localized(
   value: Record<string, string> | undefined,
   locale: string,
 ): string {
-  if (!value) return "";
-  return value[locale] ?? value.id ?? value.en ?? Object.values(value)[0] ?? "";
+  return pickLocalizedRecord(value, locale);
 }
 
-export async function getExpeditionHud(
+export const getExpeditionHud = cache(async function getExpeditionHud(
   user: Pick<SessionUser, "id" | "name" | "avatarUrl" | "timezone" | "dailyGoalMinutes">,
 ): Promise<ExpeditionHud> {
   const fallback: ExpeditionHud = {
@@ -168,40 +170,62 @@ export async function getExpeditionHud(
     goalMinutes: user.dailyGoalMinutes ?? 15,
     dueReview,
   };
+});
+
+interface LeagueMember {
+  id: string;
+  name: string;
+  avatarUrl: string | null;
+  xpPoints: number;
+  streakDays: number;
+  level: number;
+}
+
+const LEAGUE_CACHE_MS = 60_000;
+const leagueCache = globalThis as unknown as {
+  __langoLeagueCache?: { at: number; rows: LeagueMember[] };
+};
+
+const LEAGUE_MEMBER_SELECT = {
+  id: true,
+  name: true,
+  avatarUrl: true,
+  xpPoints: true,
+  streakDays: true,
+  level: true,
+} as const;
+
+/**
+ * The top-10 query is global and changes slowly. Cache it for a minute per
+ * server instance so every dashboard render does not re-sort the learner table.
+ * The viewer's own row is still resolved exactly.
+ */
+async function getLeagueLeaders(): Promise<LeagueMember[]> {
+  if (!prisma) return [];
+  const cached = leagueCache.__langoLeagueCache;
+  if (cached && Date.now() - cached.at < LEAGUE_CACHE_MS) return cached.rows;
+
+  const rows = await prisma.user.findMany({
+    where: { role: "learner" },
+    orderBy: [{ xpPoints: "desc" }, { createdAt: "asc" }],
+    take: 10,
+    select: LEAGUE_MEMBER_SELECT,
+  });
+  leagueCache.__langoLeagueCache = { at: Date.now(), rows };
+  return rows;
 }
 
 export async function getLearnerLeague(userId: string): Promise<LeagueRow[]> {
   if (!prisma) return [];
-  const [rows, me] = await Promise.all([
-    prisma.user.findMany({
-      where: { role: "learner" },
-      orderBy: [{ xpPoints: "desc" }, { createdAt: "asc" }],
-      take: 10,
-      select: {
-        id: true,
-        name: true,
-        avatarUrl: true,
-        xpPoints: true,
-        streakDays: true,
-        level: true,
-      },
-    }),
-    prisma.user.findUnique({
+  const rows = await getLeagueLeaders();
+  const mine = rows.find((row) => row.id === userId);
+  const me =
+    mine ??
+    (await prisma.user.findUnique({
       where: { id: userId },
-      select: { id: true, name: true, avatarUrl: true, xpPoints: true, streakDays: true, level: true },
-    }),
-  ]);
-  const meRow: LeagueRow | null = me
-    ? {
-        id: me.id,
-        name: me.name,
-        avatarUrl: me.avatarUrl,
-        xp: me.xpPoints,
-        streak: me.streakDays,
-        level: me.level,
-        isMe: true,
-      }
-    : null;
+      select: LEAGUE_MEMBER_SELECT,
+    }));
+
   const list = rows.map((row) => ({
     id: row.id,
     name: row.name,
@@ -211,7 +235,17 @@ export async function getLearnerLeague(userId: string): Promise<LeagueRow[]> {
     level: row.level,
     isMe: row.id === userId,
   }));
-  if (meRow && !list.some((row) => row.isMe)) list.push(meRow);
+  if (me && !mine) {
+    list.push({
+      id: me.id,
+      name: me.name,
+      avatarUrl: me.avatarUrl,
+      xp: me.xpPoints,
+      streak: me.streakDays,
+      level: me.level,
+      isMe: true,
+    });
+  }
   return list.slice(0, 10);
 }
 
@@ -247,14 +281,11 @@ export async function getExpeditionDashboard(
         prisma.spacedReviewItem.count({
           where: { userId: user.id, moduleId: "story", createdAt: { gte: today } },
         }),
-        prisma.storySceneProgress.count({
-          where: { userId: user.id, status: "in_progress" },
-        }),
       ])
-    : Promise.resolve([0, 0, 0] as const);
+    : Promise.resolve([0, 0] as const);
 
   if (!catalog?.world) {
-    const [completedToday, reviewAddedToday] = await countsPromise;
+    await countsPromise;
     return {
       hud,
       catalog: {
@@ -298,13 +329,16 @@ export async function getExpeditionDashboard(
     };
   }
 
-  const [detail, sceneFromCatalog, [completedToday, reviewAddedToday, inProgressCount]] = await Promise.all([
+  const statePromise = getStoryLearnerState(user.id, language);
+  const [detail, sceneFromCatalog, [completedToday, reviewAddedToday], state] = await Promise.all([
     getWorldDetail(user.id, catalog.world.id),
     catalog.continue
       ? getSceneDetail(user.id, catalog.continue.sceneId, user.explanationLocale)
       : Promise.resolve(null),
     countsPromise,
+    statePromise,
   ]);
+  const inProgressCount = state.rows.filter((row) => row.status === "in_progress").length;
   const requestedTier =
     tierOverride && /^T[1-5]$/.test(tierOverride) && detail?.levels.some((item) => item.tier === tierOverride)
       ? tierOverride
@@ -322,17 +356,11 @@ export async function getExpeditionDashboard(
       arcMeta?.episodes.find((episode) => episode.completed < episode.scenes) ?? arcMeta?.episodes[0];
     const episodeExport = episodeMeta ? content.episodes.get(episodeMeta.id) : null;
     if (episodeExport) {
-      const completedRows = prisma
-        ? await prisma.storySceneProgress.findMany({
-            where: {
-              userId: user.id,
-              status: "completed",
-              sceneId: { in: episodeExport.scenes.map((item) => item.id) },
-            },
-            select: { sceneId: true },
-          })
-        : [];
-      const completedScenes = new Set(completedRows.map((row) => row.sceneId));
+      const completedScenes = new Set(
+        state.rows
+          .filter((row) => row.status === "completed")
+          .map((row) => row.sceneId),
+      );
       const targetScene =
         episodeExport.scenes.find((item) => !completedScenes.has(item.id)) ?? episodeExport.scenes[0];
       if (targetScene) {
@@ -484,6 +512,7 @@ export async function getExpeditionDashboard(
 export async function getPracticeSet(
   user: Pick<SessionUser, "id" | "explanationLocale">,
   language: string,
+  tier: string | null = null,
   limit = 8,
 ): Promise<PracticeQuestion[]> {
   let content;
@@ -503,10 +532,19 @@ export async function getPracticeSet(
       )
     : new Set<string>();
 
-  const start = content.sceneOrder.findIndex((sceneId) => !completed.has(sceneId));
+  // Practice follows the Cambridge stage the learner picked: only scenes from
+  // that tier are eligible, and each scene contributes at most one question so
+  // the set reads across the story instead of repeating a single scene.
+  const level = tier ? content.levels.find((item) => item.tier === tier) : null;
+  const sceneIds = level
+    ? level.arcs.flatMap((arc) =>
+        arc.episodes.flatMap((episode) => episode.scenes.map((scene) => scene.id)),
+      )
+    : content.sceneOrder;
+  const start = sceneIds.findIndex((sceneId) => !completed.has(sceneId));
   const ordered = [
-    ...content.sceneOrder.slice(Math.max(0, start)),
-    ...content.sceneOrder.slice(0, Math.max(0, start)),
+    ...sceneIds.slice(Math.max(0, start)),
+    ...sceneIds.slice(0, Math.max(0, start)),
   ];
 
   const questions: PracticeQuestion[] = [];
@@ -514,36 +552,32 @@ export async function getPracticeSet(
     if (questions.length >= limit) break;
     const scene = content.scenes.get(sceneId);
     if (!scene) continue;
-    const arcId = scene.id.replace(/-p\d+$/, "");
-    const sceneNumber = Number(scene.id.match(/-p(\d+)$/)?.[1] ?? "1");
-    const episodeId = `${arcId}-l${String(Math.ceil(sceneNumber / 10)).padStart(2, "0")}`;
-    const episode = content.episodes.get(episodeId);
+    const exercise = scene.exercises.find(
+      (item) => item.choices && item.choices.length >= 2,
+    );
+    if (!exercise?.choices) continue;
+    const episode = content.episodes.get(content.episodeBySceneId.get(scene.id) ?? "");
     const firstLine = scene.lines[0];
-    for (const exercise of scene.exercises) {
-      if (questions.length >= limit) break;
-      if (!exercise.choices || exercise.choices.length < 2) continue;
-      const choices = exercise.choices.map((choice) => ({ id: choice.id, text: choice.text }));
-      questions.push({
-        sceneId: scene.id,
-        exerciseId: exercise.id,
-        skill: exercise.skill,
-        type: exercise.type,
-        prompt: exercise.prompt,
-        choices,
-        sceneTitle: scene.title,
-        episodeTitle: episode?.nativeTitle ?? scene.title,
-        context: firstLine
-          ? {
-              text: firstLine.text,
-              translation: localized(
-                firstLine.translation as unknown as Record<string, string>,
-                user.explanationLocale,
-              ),
-              romanization: firstLine.romanization?.value ?? null,
-            }
-          : null,
-      });
-    }
+    questions.push({
+      sceneId: scene.id,
+      exerciseId: exercise.id,
+      skill: exercise.skill,
+      type: exercise.type,
+      prompt: exercise.prompt,
+      choices: exercise.choices.map((choice) => ({ id: choice.id, text: choice.text })),
+      sceneTitle: scene.title,
+      episodeTitle: episode?.nativeTitle ?? scene.title,
+      context: firstLine
+        ? {
+            text: firstLine.text,
+            translation: localized(
+              firstLine.translation as unknown as Record<string, string>,
+              user.explanationLocale,
+            ),
+            romanization: firstLine.romanization?.value ?? null,
+          }
+        : null,
+    });
   }
   return questions;
 }
