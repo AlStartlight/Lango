@@ -1,6 +1,8 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
+import { pickLocalizedRecord } from "@/lib/i18n/text";
 import { getStoryContent, type StoryWorldContent } from "./content";
+import { episodeIdForSceneId } from "./ids";
 import type {
   ArcExport,
   EpisodeExport,
@@ -128,16 +130,13 @@ export interface ResultsOverview {
 }
 
 function localize(value: LocalizedText | undefined, locale: string): string {
-  if (!value) return "";
-  const record = value as unknown as Record<string, string>;
-  return record[locale] ?? record.id ?? record.en ?? Object.values(record)[0] ?? "";
+  return pickLocalizedRecord(
+    value as unknown as Record<string, string> | undefined,
+    locale,
+  );
 }
 
-export function episodeIdFromSceneId(sceneId: string): string {
-  const arcId = sceneId.replace(/-p\d+$/, "");
-  const sceneNumber = Number(sceneId.match(/-p(\d+)$/)?.[1] ?? "1");
-  return `${arcId}-l${String(Math.ceil(sceneNumber / 10)).padStart(2, "0")}`;
-}
+export const episodeIdFromSceneId = episodeIdForSceneId;
 
 function findLevel(
   content: StoryWorldContent,
@@ -225,7 +224,7 @@ export function vocabFromScenes(
   return rows;
 }
 
-function latestAttempts<T extends { exerciseId: string; createdAt: Date; isCorrect: boolean; xpAwarded: number; timeSpentMs: number }>(
+function latestAttempts<T extends { exerciseId: string; createdAt: Date; isCorrect: boolean }>(
   rows: T[],
 ): T[] {
   const latest = new Map<string, T>();
@@ -274,10 +273,19 @@ export async function getEpisodeReport(
 
   const [progressRows, attemptRows, xpRows, stats] = prisma
     ? await Promise.all([
-        prisma.storySceneProgress.findMany({ where: { userId, sceneId: { in: sceneIds } } }),
+        prisma.storySceneProgress.findMany({
+          where: { userId, sceneId: { in: sceneIds } },
+          select: { sceneId: true, status: true, minutes: true, completedAt: true },
+        }),
         prisma.exerciseAttempt.findMany({
           where: { userId, lessonId: episodeId, exerciseId: { in: exerciseIds } },
           orderBy: { createdAt: "desc" },
+          select: {
+            exerciseId: true,
+            lessonId: true,
+            isCorrect: true,
+            createdAt: true,
+          },
         }),
         prisma.xpEvent.findMany({
           where: {
@@ -456,14 +464,24 @@ export async function getResultsOverview(
         prisma.storySceneProgress.findMany({
           where: { userId, languageCode: language },
           orderBy: { updatedAt: "desc" },
+          select: { sceneId: true, status: true, minutes: true, completedAt: true },
         }),
         prisma.exerciseAttempt.findMany({
           where: { userId, languageCode: language },
           orderBy: { createdAt: "desc" },
           take: 4000,
+          select: {
+            exerciseId: true,
+            lessonId: true,
+            isCorrect: true,
+            createdAt: true,
+          },
         }),
         prisma.xpEvent.findMany({
-          where: { userId },
+          where: {
+            userId,
+            sourceType: { in: ["story_scene", "story_attempt"] },
+          },
           orderBy: { createdAt: "desc" },
           take: 5000,
           select: { amount: true, sourceType: true, sourceId: true },
@@ -496,12 +514,31 @@ export async function getResultsOverview(
   }
 
   const episodeById = new Map<string, { level: LevelExport; arc: ArcExport; episode: EpisodeExport }>();
+  const episodeByExerciseId = new Map<string, string>();
   for (const level of content.levels) {
     for (const arc of level.arcs) {
       for (const episode of arc.episodes) {
         episodeById.set(episode.id, { level, arc, episode });
+        for (const scene of episode.scenes) {
+          for (const exercise of scene.exercises) {
+            episodeByExerciseId.set(exercise.id, episode.id);
+          }
+        }
       }
     }
+  }
+
+  // Aggregate XP once instead of filtering the whole XP history inside the
+  // per-episode loop. The previous shape was O(episodes × xpRows).
+  const xpByEpisode = new Map<string, number>();
+  for (const row of xpRows) {
+    if (!row.sourceId) continue;
+    const episodeId =
+      row.sourceType === "story_scene"
+        ? episodeIdFromSceneId(row.sourceId)
+        : episodeByExerciseId.get(row.sourceId) ?? null;
+    if (!episodeId) continue;
+    xpByEpisode.set(episodeId, (xpByEpisode.get(episodeId) ?? 0) + row.amount);
   }
 
   const episodeIds = new Set(attemptsByEpisode.keys());
@@ -528,15 +565,7 @@ export async function getResultsOverview(
     );
     const correct = latest.filter((row) => row.isCorrect).length;
     const accuracy = latest.length === 0 ? 0 : Math.round((correct / latest.length) * 100);
-    const xp = xpRows
-      .filter(
-        (row) =>
-          (row.sourceType === "story_scene" &&
-            row.sourceId !== null &&
-            episodeIdFromSceneId(row.sourceId) === episodeId) ||
-          (row.sourceType === "story_attempt" && row.sourceId !== null && exerciseIds.has(row.sourceId)),
-      )
-      .reduce((sum, row) => sum + row.amount, 0);
+    const xp = xpByEpisode.get(episodeId) ?? 0;
 
     const exerciseSkill = new Map(
       meta.episode.scenes.flatMap((scene) =>
