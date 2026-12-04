@@ -8,9 +8,14 @@
 // instance by using initReactI18next".
 import '@/i18n';
 
+import { installExternalDomMutationGuard } from '@/lib/dom/external-dom-mutations';
 import CookieConsent from '@/components/privacy/CookieConsent';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import WebVitals from '@/components/analytics/WebVitals';
+
+// Run before React hydrates so a translation extension cannot crash the
+// reconciler mid-commit. No-ops on the server.
+installExternalDomMutationGuard();
 
 export default function ClientProviders({ children }: { children: React.ReactNode }) {
   return (
