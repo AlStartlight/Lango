@@ -14,7 +14,13 @@ import {
   Star,
 } from "lucide-react";
 import { getSessionContext } from "@/lib/auth/session";
-import { isUiLocale, resolveContentLanguage } from "@/lib/i18n/locales";
+import {
+  isUiLocale,
+  pickLocalizedText,
+  resolveContentLanguage,
+  toContentLanguage,
+  toTextLocale,
+} from "@/lib/i18n/locales";
 import { findJejakCaseBySlug } from "@/lib/jejak/content";
 import { getJejakCaseProgress } from "@/lib/jejak/progress";
 import { StoryArtwork } from "@/components/expedition/art";
@@ -37,12 +43,24 @@ export default async function JejakCasePage({
   const uiLocale = isUiLocale(lang) ? lang : "en";
   const copy = jejakCopy(uiLocale);
   const language = resolveContentLanguage(context.user.targetLanguage, uiLocale);
-  const caseItem = findJejakCaseBySlug(language, caseId);
+  // URL `/{locale}/jejak/...` harus tetap membuka berkas untuk locale itu,
+  // meskipun bahasa belajar profil pengguna berbeda.
+  const caseItem =
+    findJejakCaseBySlug(language, caseId) ??
+    findJejakCaseBySlug(toContentLanguage(uiLocale), caseId);
   if (!caseItem) notFound();
+  const textLocale = toTextLocale(uiLocale);
+  const isJapaneseUi = textLocale === "ja";
   const progress = await getJejakCaseProgress(
     context.user.id,
     caseItem,
   );
+  const caseTitle =
+    isJapaneseUi ? progress.titleTranslation.ja ?? progress.title : progress.title;
+  const caseLogline =
+    isJapaneseUi && progress.loglineJa ? progress.loglineJa : progress.logline;
+  const caseSetting =
+    isJapaneseUi && progress.settingJa ? progress.settingJa : progress.setting;
   const nextHref = !progress.completed && progress.nextScene
     ? `/${lang}/jejak/${progress.slug}/${progress.nextScene.slug}`
     : !progress.completed && progress.completedScenes >= progress.totalScenes
@@ -65,7 +83,7 @@ export default async function JejakCasePage({
       <section className="exp-card overflow-hidden">
         <div className="min-h-64 sm:min-h-80">
           <StoryArtwork
-            setting={`${progress.setting} night cafe`}
+            setting={`${caseSetting} night cafe`}
             worldId="ja-jejak"
             palette={progress.palette}
             variantSeed={progress.id}
@@ -87,14 +105,16 @@ export default async function JejakCasePage({
                   </span>
                 ) : null}
               </div>
-              <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-exp-secondary-fixed">
-                {progress.nativeTitle}
-              </p>
+              {!isJapaneseUi ? (
+                <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-exp-secondary-fixed">
+                  {progress.nativeTitle}
+                </p>
+              ) : null}
               <h1 className="mt-1 text-2xl font-extrabold text-exp-surface-lowest drop-shadow sm:text-3xl">
-                {progress.title}
+                {caseTitle}
               </h1>
               <p className="mt-2 max-w-2xl text-[12px] font-semibold leading-relaxed text-exp-container-high">
-                {progress.logline}
+                {caseLogline}
               </p>
             </div>
           </StoryArtwork>
@@ -157,16 +177,21 @@ export default async function JejakCasePage({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-exp-outline">
-                      {copy.chapter} {chapter.chapterNo} · {chapter.nativeTitle}
+                      {copy.chapter} {chapter.chapterNo}
+                      {!isJapaneseUi ? ` · ${chapter.nativeTitle}` : ""}
                     </p>
-                    <h3 className="text-sm font-extrabold">{chapter.title}</h3>
+                    <h3 className="text-sm font-extrabold">
+                      {isJapaneseUi ? chapter.nativeTitle : chapter.title}
+                    </h3>
                   </div>
                   <span className="text-[10px] font-extrabold text-exp-on-surface-variant">
                     {chapter.completed}/{chapter.total}
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] font-medium leading-snug text-exp-on-surface-variant">
-                  {chapter.summary}
+                  {isJapaneseUi && chapter.summaryJa
+                    ? chapter.summaryJa
+                    : chapter.summary}
                 </p>
                 <div className="mt-2 flex flex-col gap-1.5">
                   {chapter.scenes.map((scene) => {
@@ -198,11 +223,11 @@ export default async function JejakCasePage({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[12px] font-extrabold">
-                            {scene.title}
+                            {isJapaneseUi ? scene.nativeTitle : scene.title}
                           </span>
                           <span className="block truncate text-[10px] font-semibold text-exp-on-surface-variant">
-                            {scene.nativeTitle} · {scene.estimatedMinutes}{" "}
-                            {copy.minutes}
+                            {isJapaneseUi ? "" : `${scene.nativeTitle} · `}
+                            {scene.estimatedMinutes} {copy.minutes}
                           </span>
                         </span>
                         {scene.locked ? (
@@ -244,8 +269,7 @@ export default async function JejakCasePage({
               {copy.contentWarning}
             </h2>
             <p className="mt-2 text-[11px] font-medium leading-relaxed text-exp-on-surface-variant">
-              {progress.contentWarning[context.user.explanationLocale as "id" | "en" | "ja"] ??
-                progress.contentWarning.id}
+              {pickLocalizedText(progress.contentWarning, textLocale)}
             </p>
           </section>
 
@@ -293,7 +317,11 @@ export default async function JejakCasePage({
                       : "bg-exp-surface-low/50 text-exp-outline"
                   }`}
                 >
-                  {item.collected ? item.title : copy.locked}
+                  {item.collected
+                    ? isJapaneseUi && item.titleJa
+                      ? item.titleJa
+                      : item.title
+                    : copy.locked}
                 </div>
               ))}
             </div>
