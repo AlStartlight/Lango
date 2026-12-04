@@ -254,6 +254,9 @@ model User {
 
   // v1.4 visa kerja (interview practice)
   interviewSessions InterviewSession[]
+
+  // League ordering: role filter, then XP desc with createdAt as tie-break.
+  @@index([role, xpPoints(sort: Desc), createdAt])
 }
 
 // ──────── v1 Auth ────────
