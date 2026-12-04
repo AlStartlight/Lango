@@ -102,8 +102,8 @@ export function ProfilePanel({
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-12">
-      <div className="mb-8 flex items-center justify-between gap-4">
+    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-primary">
             {t("settings.title")}
@@ -114,7 +114,7 @@ export function ProfilePanel({
         </div>
         <Link
           href={`/${locale}/learn`}
-          className="rounded-xl border border-default px-4 py-2 text-sm font-medium text-secondary-text hover:bg-elevated"
+          className="inline-flex min-h-11 items-center rounded-xl border border-default px-4 text-sm font-medium text-secondary-text hover:bg-elevated"
         >
           {t("settings.backToLearning")}
         </Link>
@@ -146,7 +146,7 @@ export function ProfilePanel({
         )}
       />
 
-      <section className="mt-5 rounded-2xl border border-default bg-surface p-6">
+      <section className="mt-5 rounded-2xl border border-default bg-surface p-4 sm:p-6">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-text">
           {t("settings.accountSection")}
         </h2>
@@ -217,7 +217,7 @@ export function ProfilePanel({
             type="button"
             onClick={resendVerification}
             disabled={sending}
-            className="mt-5 h-10 rounded-xl bg-accent-primary px-4 text-sm font-semibold text-white hover:bg-accent-primary/90 disabled:opacity-50"
+            className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-accent-primary px-4 text-sm font-semibold text-white hover:bg-accent-primary/90 disabled:opacity-50"
           >
             {sending
               ? t("settings.sendingVerification")
@@ -226,7 +226,7 @@ export function ProfilePanel({
         )}
       </section>
 
-      <section className="mt-5 rounded-2xl border border-default bg-surface p-6">
+      <section className="mt-5 rounded-2xl border border-default bg-surface p-4 sm:p-6">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-text">
           {t("settings.passwordSection")}
         </h2>
@@ -279,7 +279,7 @@ export function ProfilePanel({
         )}
       </section>
 
-      <section className="mt-5 rounded-2xl border border-default bg-surface p-6">
+      <section className="mt-5 rounded-2xl border border-default bg-surface p-4 sm:p-6">
         <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-text">
           {t("settings.securitySection")}
         </h2>
@@ -290,7 +290,7 @@ export function ProfilePanel({
           type="button"
           onClick={logoutAll}
           disabled={loggingOut}
-          className="mt-4 h-10 rounded-xl border border-state-error/30 bg-state-error/5 px-4 text-sm font-semibold text-state-error hover:bg-state-error/10 disabled:opacity-50"
+          className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-state-error/30 bg-state-error/5 px-4 text-sm font-semibold text-state-error hover:bg-state-error/10 disabled:opacity-50"
         >
           {loggingOut ? t("settings.loggingOut") : t("settings.logoutAll")}
         </button>

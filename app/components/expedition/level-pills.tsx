@@ -41,7 +41,7 @@ export function LevelPills({
             href={hrefFor(level.tier)}
             prefetch={false}
             aria-current={active ? "page" : undefined}
-            className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold transition-colors ${
+            className={`inline-flex min-h-11 items-center rounded-full px-3.5 text-[11px] font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-exp-primary ${
               active
                 ? "bg-exp-primary text-exp-on-primary shadow-[0_2px_0_var(--exp-primary)]"
                 : "bg-exp-surface-lowest text-exp-on-surface-variant hover:bg-exp-container"

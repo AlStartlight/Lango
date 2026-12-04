@@ -18,7 +18,7 @@ export default function RatingsSection() {
     <section className="w-full py-16 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
-          <div className="flex items-center gap-8 md:gap-16">
+          <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-8 md:w-auto md:gap-16">
             {ratings.map((r, i) => (
               <RatingBadge key={r.label} score={r.score} source={r.label} stars={r.stars} index={i} />
             ))}
@@ -29,7 +29,7 @@ export default function RatingsSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="max-w-sm"
+            className="max-w-sm md:pb-2"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-3xl md:text-4xl font-bold">{t('howItWorks.ratings.highest')}</span>

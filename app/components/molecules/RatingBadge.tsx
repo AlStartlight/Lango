@@ -19,7 +19,7 @@ export default function RatingBadge({ score, source, stars, index = 0 }: RatingB
       transition={{ duration: 0.5, delay: index * 0.15 }}
       className="flex flex-col items-start"
     >
-      <span className="text-5xl md:text-6xl font-bold text-gray-900">{score}</span>
+      <span className="text-4xl font-bold text-gray-900 sm:text-5xl md:text-6xl">{score}</span>
       <RatingStars rating={stars} size="md" />
       <span className="text-sm text-gray-500 mt-1">{source}</span>
     </motion.div>

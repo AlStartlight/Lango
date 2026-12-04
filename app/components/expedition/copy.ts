@@ -1,6 +1,8 @@
 export interface ExpeditionCopy {
   // Navigation & chrome
   map: string;
+  jejak: string;
+  jejakTip: string;
   interactive: string;
   practice: string;
   vault: string;
@@ -226,6 +228,8 @@ export interface ExpeditionCopy {
 
 const EN: ExpeditionCopy = {
   map: "Adventure Map",
+  jejak: "Jejak Kota",
+  jejakTip: "Urban legend cases",
   interactive: "Interactive Story",
   practice: "Practice & Quiz",
   vault: "Word Vault",
@@ -444,6 +448,8 @@ const EN: ExpeditionCopy = {
 const ID: ExpeditionCopy = {
   ...EN,
   map: "Peta Petualangan",
+  jejak: "Jejak Kota",
+  jejakTip: "Berkas urban legend",
   interactive: "Cerita Interaktif",
   practice: "Latihan & Kuis",
   vault: "Brankas Kata",
@@ -661,6 +667,8 @@ const ID: ExpeditionCopy = {
 const JA: ExpeditionCopy = {
   ...EN,
   map: "冒険マップ",
+  jejak: "街の足跡",
+  jejakTip: "都市伝説ファイル",
   interactive: "インタラクティブ物語",
   practice: "練習 & クイズ",
   vault: "単語金庫",

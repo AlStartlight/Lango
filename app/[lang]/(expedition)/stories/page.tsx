@@ -176,7 +176,7 @@ export default async function StoriesPage({
             key={support.code}
             href={`/${lang}/stories?language=${support.code}`}
             aria-current={support.code === language ? "page" : undefined}
-            className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-extrabold transition-colors ${
+            className={`inline-flex min-h-10 shrink-0 items-center rounded-full px-3.5 text-[11px] font-extrabold transition-colors ${
               support.code === language
                 ? "bg-exp-primary text-exp-on-primary"
                 : "bg-exp-surface-lowest text-exp-on-surface-variant hover:bg-exp-container"

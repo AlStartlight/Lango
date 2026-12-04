@@ -286,7 +286,7 @@ export function StoryLibrary({
               key={pill.key}
               type="button"
               onClick={() => setTier(pill.key)}
-              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-extrabold transition-all ${
+              className={`inline-flex min-h-10 shrink-0 items-center rounded-full px-4 text-xs font-extrabold transition-all ${
                 tier === pill.key
                   ? "bg-exp-primary text-exp-on-primary shadow-[0_3px_0_var(--exp-on-primary-container)]"
                   : "bg-exp-surface-lowest text-exp-on-surface-variant shadow-sm hover:bg-exp-container-high"
@@ -298,14 +298,14 @@ export function StoryLibrary({
           <button
             type="button"
             onClick={() => setOnlyNew((value) => !value)}
-            className={`flex shrink-0 items-center gap-1 rounded-full px-3.5 py-2 text-xs font-extrabold shadow-sm ${
+            className={`inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full px-4 text-xs font-extrabold shadow-sm ${
               onlyNew ? "bg-exp-secondary-container text-exp-on-secondary-container" : "bg-exp-surface-lowest text-exp-on-surface-variant"
             }`}
           >
             <Clock className="h-3.5 w-3.5 text-exp-secondary" aria-hidden="true" />
             {copy.shortStories}
           </button>
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-exp-surface-lowest px-3.5 py-2 text-xs font-extrabold text-exp-on-surface-variant shadow-sm">
+          <span className="inline-flex min-h-10 shrink-0 items-center gap-1 rounded-full bg-exp-surface-lowest px-4 text-xs font-extrabold text-exp-on-surface-variant shadow-sm">
             <Trophy className="h-3.5 w-3.5 text-exp-tertiary" aria-hidden="true" />
             {copy.rpg}
           </span>

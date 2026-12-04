@@ -14,6 +14,7 @@ import {
   Gem,
   Heart,
   LibraryBig,
+  MapPinned,
   Menu,
   ShieldAlert,
   Sparkles,
@@ -33,6 +34,7 @@ import type { ExpeditionHud } from "@/lib/story/expedition";
 
 export type ExpeditionSection =
   | "map"
+  | "jejak"
   | "reader"
   | "practice"
   | "vault"
@@ -54,6 +56,7 @@ function sectionFromPath(pathname: string): ExpeditionSection | null {
   const segments = pathname.split("/").filter(Boolean);
   const section = segments[1];
   if (section === "learn") return segments[2] === "survival" ? "survival" : "map";
+  if (section === "jejak") return "jejak";
   if (section === "reader") return "reader";
   if (section === "practice") return "practice";
   if (section === "vault") return "vault";
@@ -145,6 +148,7 @@ export function ExpeditionShell({
 
   const nav: NavItem[] = [
     { key: "map", href: `/${lang}/learn`, icon: Compass, label: copy.map },
+    { key: "jejak", href: `/${lang}/jejak`, icon: MapPinned, label: copy.jejak },
     { key: "reader", href: readerHref, icon: BookOpen, label: copy.interactive },
     { key: "practice", href: `/${lang}/practice`, icon: Dumbbell, label: copy.practice },
     { key: "vault", href: `/${lang}/vault`, icon: BookMarked, label: copy.vault },
@@ -401,7 +405,10 @@ export function ExpeditionShell({
             {!emailVerified && (
               <div className="flex flex-wrap items-center justify-center gap-2 border-b border-exp-secondary/30 bg-exp-secondary-fixed px-4 py-2 text-center text-xs font-semibold text-exp-secondary">
                 <span>Verifikasi email untuk mengamankan progres ekspedisimu.</span>
-                <Link href={`/${lang}/profile`} className="underline underline-offset-2">
+                <Link
+                  href={`/${lang}/profile`}
+                  className="inline-flex min-h-9 items-center rounded-full bg-exp-surface-lowest/70 px-3 font-extrabold underline decoration-2 underline-offset-2 hover:bg-exp-surface-lowest"
+                >
                   {copy.profile}
                 </Link>
               </div>

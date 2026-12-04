@@ -27,15 +27,15 @@ export default function HomeThumbnail() {
           >
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-4xl md:text-6xl font-light">{t('home.hero.titlePart1')}</span>
+                <span className="text-4xl sm:text-5xl lg:text-6xl font-light">{t('home.hero.titlePart1')}</span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-4xl md:text-6xl font-light">{t('home.hero.titlePart2')}</span>
+                <span className="text-4xl sm:text-5xl lg:text-6xl font-light">{t('home.hero.titlePart2')}</span>
                 <ChopThumbnail bgcolor="fuchia" textcolor="black" textsize="xtrahuge" nospace>
                   {t('home.hero.adapts')}
                 </ChopThumbnail>
               </div>
-              <span className="text-4xl md:text-6xl font-light block">{t('home.hero.titlePart3')}</span>
+              <span className="text-4xl sm:text-5xl lg:text-6xl font-light block">{t('home.hero.titlePart3')}</span>
             </div>
 
             <p className="text-gray-600 text-lg max-w-lg">
@@ -68,13 +68,13 @@ export default function HomeThumbnail() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 0.5 }}
-              className="absolute top-4 right-4 bg-white rounded-2xl shadow-xl p-4 min-w-45"
+              className="mt-3 w-full rounded-2xl bg-white p-3 shadow-lg sm:absolute sm:right-4 sm:top-4 sm:mt-0 sm:w-auto sm:min-w-45 sm:p-4 sm:shadow-xl"
             >
               <div className="space-y-2">
                  {languages.map((item) => (
                   <div
                       key={item.key}
-                    className={`flex items-center gap-3 px-3 py-2 rounded-xl cursor-pointer transition-all duration-200 ${
+                    className={`flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 transition-all duration-200 ${
                       item.active
                         ? 'bg-green-500 text-white'
                         : 'hover:bg-gray-50'

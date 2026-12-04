@@ -30,7 +30,8 @@
     "content:stories:check": "tsx scripts/story/check-authoring.ts",
     "test:story": "tsx scripts/story/test.ts",
     "check:story:packed": "tsx scripts/story/check-packed.ts",
-    "interview:validate": "tsx scripts/interview/validate.ts"
+    "interview:validate": "tsx scripts/interview/validate.ts",
+    "test:jejak": "tsx scripts/jejak/validate.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
