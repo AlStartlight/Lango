@@ -15,6 +15,8 @@ export interface ExpeditionCopy {
   survival: string;
   visaKerja: string;
   visaKerjaTip: string;
+  speaking: string;
+  speakingTip: string;
   passport: string;
   adventurer: string;
   shellTip: string;
@@ -255,6 +257,8 @@ const EN: ExpeditionCopy = {
   passport: "Passport",
   visaKerja: "Work Visa",
   visaKerjaTip: "Interview practice",
+  speaking: "Speaking Room",
+  speakingTip: "Voice conversation practice",
   adventurer: "Active Adventurer",
   shellTip: "Finish one more chapter today to unlock the mystery chest!",
   survivalTip: "Focused drill",
@@ -486,6 +490,8 @@ const ID: ExpeditionCopy = {
   passport: "Paspor",
   visaKerja: "Visa Kerja",
   visaKerjaTip: "Latihan wawancara",
+  speaking: "Ruang Bicara",
+  speakingTip: "Latihan percakapan suara",
   adventurer: "Petualang Aktif",
   shellTip: "Selesaikan 1 bab lagi hari ini untuk membuka peti misteri!",
   survivalTip: "Latihan fokus",
@@ -716,6 +722,8 @@ const JA: ExpeditionCopy = {
   passport: "パスポート",
   visaKerja: "就労ビザ",
   visaKerjaTip: "面接練習",
+  speaking: "スピーキングルーム",
+  speakingTip: "音声会話の練習",
   adventurer: "アクティブな冒険者",
   shellTip: "今日もう1章クリアしてミステリーチェストを開けよう！",
   survivalTip: "集中ドリル",

@@ -97,9 +97,13 @@ const nextConfig: NextConfig = {
             value: 'strict-origin-when-cross-origin',
           },
           // Permissions Policy
+          // `microphone=(self)` is required for the speaking room and dictation:
+          // a blanket `microphone=()` disables getUserMedia and the Web Speech
+          // API for every origin, so a learner who already granted the browser
+          // permission still gets "denied" (NotAllowedError).
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
+            value: 'camera=(), microphone=(self), geolocation=()',
           },
           // Content Security Policy
           {
@@ -110,6 +114,8 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com",
               "img-src 'self' blob: data: https:",
+              // DeepSeek TTS returns a blob URL played through <audio>.
+              "media-src 'self' blob: data:",
                "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
               "frame-src 'self' https://www.youtube.com https://player.vimeo.com",
               "manifest-src 'self'",

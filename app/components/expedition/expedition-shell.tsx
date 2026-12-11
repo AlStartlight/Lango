@@ -16,6 +16,7 @@ import {
   LibraryBig,
   MapPinned,
   Menu,
+  Mic,
   ShieldAlert,
   Sparkles,
   Store,
@@ -44,6 +45,7 @@ export type ExpeditionSection =
   | "store"
   | "survival"
   | "visa"
+  | "speaking"
   | "passport"
   | "ambience";
 
@@ -65,6 +67,7 @@ function sectionFromPath(pathname: string): ExpeditionSection | null {
   if (section === "leaderboard") return "leaderboard";
   if (section === "store") return "store";
   if (section === "visa-kerja") return "visa";
+  if (section === "bicara") return "speaking";
   if (section === "passport") return "passport";
   if (section === "settings") return segments[2] === "ambience" ? "ambience" : null;
   return null;
@@ -150,6 +153,7 @@ export function ExpeditionShell({
     { key: "map", href: `/${lang}/learn`, icon: Compass, label: copy.map },
     { key: "jejak", href: `/${lang}/jejak`, icon: MapPinned, label: copy.jejak },
     { key: "reader", href: readerHref, icon: BookOpen, label: copy.interactive },
+    { key: "speaking", href: `/${lang}/bicara`, icon: Mic, label: copy.speaking },
     { key: "practice", href: `/${lang}/practice`, icon: Dumbbell, label: copy.practice },
     { key: "vault", href: `/${lang}/vault`, icon: BookMarked, label: copy.vault },
     { key: "results", href: `/${lang}/results`, icon: BadgeCheck, label: copy.results },
