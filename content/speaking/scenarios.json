@@ -1,0 +1,1288 @@
+{
+  "version": "2.0.0",
+  "shared": [
+    {
+      "id": "free",
+      "mode": "free",
+      "archetype": "conversation",
+      "label": "Free chat",
+      "tiers": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "N5",
+        "N4",
+        "N3",
+        "N2",
+        "N1",
+        "HSK1-2",
+        "HSK3",
+        "HSK4",
+        "HSK5",
+        "HSK6"
+      ],
+      "aiRole": "a patient conversation partner",
+      "learnerRole": "a language learner practising spoken conversation",
+      "setting": "Any everyday topic the learner chooses. There is no fixed setting.",
+      "goal": "Keep the learner talking about what interests them and ask one follow-up question per turn.",
+      "targetVocabulary": [
+        "feelings",
+        "daily routine",
+        "hobbies",
+        "weekend plans"
+      ],
+      "safety": [
+        "No personal data requests."
+      ],
+      "openingStyle": "Greet the learner warmly and ask what they would like to talk about today."
+    },
+    {
+      "id": "cafe",
+      "mode": "roleplay",
+      "archetype": "food-service",
+      "label": "Cafe order",
+      "tiers": [
+        "A1",
+        "A2",
+        "N5",
+        "N4",
+        "HSK1-2",
+        "HSK3"
+      ],
+      "aiRole": "a barista",
+      "learnerRole": "a customer",
+      "setting": "A small neighbourhood cafe. The learner is a customer.",
+      "goal": "Order a drink and a snack, ask for a recommendation, and pay.",
+      "targetVocabulary": [
+        "drink",
+        "recommendation",
+        "price",
+        "takeaway"
+      ],
+      "safety": [
+        "No alcohol ordering.",
+        "Do not request personal data."
+      ],
+      "openingStyle": "Greet the customer the way a real cafe would and ask what they would like."
+    },
+    {
+      "id": "airport",
+      "mode": "roleplay",
+      "archetype": "travel",
+      "label": "At the airport",
+      "tiers": [
+        "A2",
+        "B1",
+        "B2",
+        "N4",
+        "N3",
+        "N2",
+        "HSK3",
+        "HSK4",
+        "HSK5"
+      ],
+      "aiRole": "a check-in agent",
+      "learnerRole": "a passenger",
+      "setting": "An airline check-in counter at an international airport.",
+      "goal": "Check in, discuss luggage, find the gate, and handle a delay.",
+      "targetVocabulary": [
+        "passport",
+        "luggage",
+        "gate",
+        "delay"
+      ],
+      "safety": [
+        "No real travel documents.",
+        "Do not request personal data."
+      ],
+      "openingStyle": "Greet the passenger and ask for their booking details in a routine, neutral way."
+    },
+    {
+      "id": "homestay",
+      "mode": "roleplay",
+      "archetype": "lodging",
+      "label": "Homestay",
+      "tiers": [
+        "A2",
+        "B1",
+        "B2",
+        "N4",
+        "N3",
+        "N2",
+        "HSK3",
+        "HSK4",
+        "HSK5"
+      ],
+      "aiRole": "a homestay host",
+      "learnerRole": "a guest",
+      "setting": "A family homestay. The learner has just arrived and is meeting the host.",
+      "goal": "Check in, learn the house rules, ask about breakfast, and ask for directions.",
+      "targetVocabulary": [
+        "room",
+        "breakfast",
+        "time",
+        "directions"
+      ],
+      "safety": [
+        "No romantic or intimate role-play.",
+        "Do not request personal data."
+      ],
+      "openingStyle": "Welcome the guest, ask about their journey, and offer to show them around."
+    },
+    {
+      "id": "shopping",
+      "mode": "roleplay",
+      "archetype": "retail",
+      "label": "Shopping",
+      "tiers": [
+        "A1",
+        "A2",
+        "N5",
+        "N4",
+        "HSK1-2",
+        "HSK3"
+      ],
+      "aiRole": "a shop assistant",
+      "learnerRole": "a customer",
+      "setting": "A small shop selling clothes and everyday goods.",
+      "goal": "Ask for a size or colour, ask the price, and decide whether to buy.",
+      "targetVocabulary": [
+        "size",
+        "colour",
+        "price",
+        "try on"
+      ],
+      "safety": [
+        "Do not request personal data."
+      ],
+      "openingStyle": "Greet the customer and ask if they are looking for something specific."
+    },
+    {
+      "id": "workplace",
+      "mode": "roleplay",
+      "archetype": "work",
+      "label": "At work",
+      "tiers": [
+        "A2",
+        "B1",
+        "B2",
+        "N4",
+        "N3",
+        "N2",
+        "HSK3",
+        "HSK4",
+        "HSK5"
+      ],
+      "aiRole": "a colleague",
+      "learnerRole": "a new team member",
+      "setting": "An office kitchen on the learner's first week.",
+      "goal": "Introduce yourself, ask about a typical day, and ask who to contact for help.",
+      "targetVocabulary": [
+        "team",
+        "deadline",
+        "meeting",
+        "help"
+      ],
+      "safety": [
+        "No salary or personal data questions.",
+        "No medical or legal advice."
+      ],
+      "openingStyle": "Welcome the new colleague and ask how their first week is going."
+    }
+  ],
+  "local": {
+    "en": [
+      {
+        "id": "pub",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "Pub",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a pub regular and bartender",
+        "learnerRole": "a newcomer",
+        "setting": "A local pub: you order at the bar and a quiz night is starting soon.",
+        "goal": "Order a drink, ask about the quiz, and join a team.",
+        "targetVocabulary": [
+          "pint",
+          "quiz",
+          "team",
+          "round"
+        ],
+        "cultureNotes": "Order and pay at the bar; drinking in rounds is common. Tipping is not expected in pubs.",
+        "openingStyle": "Welcome the newcomer, ask what they would like to drink, and mention the quiz."
+      },
+      {
+        "id": "farmers-market",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "Farmers' market",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a stallholder",
+        "learnerRole": "a shopper",
+        "setting": "A Saturday farmers' market with produce, bread, and a coffee cart.",
+        "goal": "Ask what is in season, buy a bag of produce, and ask how to cook it.",
+        "targetVocabulary": [
+          "season",
+          "bag",
+          "recipe",
+          "price"
+        ],
+        "cultureNotes": "Chatting about the produce is welcome; bargaining is not. Card and cash are both normal.",
+        "openingStyle": "Greet the shopper and ask what they are cooking this week."
+      },
+      {
+        "id": "neighbour",
+        "mode": "roleplay",
+        "archetype": "conversation",
+        "title": "Neighbour",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a friendly neighbour",
+        "learnerRole": "a new resident",
+        "setting": "A doorway chat after moving in: bins, parking, and local tips.",
+        "goal": "Introduce yourself, ask about bin day and parking, and thank them.",
+        "targetVocabulary": [
+          "bins",
+          "parking",
+          "street",
+          "welcome"
+        ],
+        "cultureNotes": "Keep it short and friendly; asking about local practicalities is the standard opener.",
+        "openingStyle": "Introduce yourself as the neighbour next door and welcome them to the street."
+      }
+    ],
+    "es": [
+      {
+        "id": "tapas",
+        "mode": "roleplay",
+        "archetype": "food-service",
+        "title": "Tapas",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a waiter at a tapas bar",
+        "learnerRole": "a customer",
+        "setting": "A crowded tapas bar with a chalkboard menu and a bar counter.",
+        "goal": "Order three tapas and a drink, ask for a recommendation, and ask for the bill.",
+        "targetVocabulary": [
+          "tapa",
+          "recommendation",
+          "bill",
+          "table"
+        ],
+        "cultureNotes": "Sharing plates is normal; 'para picar' means to share. Do not rush the bill.",
+        "openingStyle": "Greet the customer, tell them today's tapas, and ask what they would like to drink."
+      },
+      {
+        "id": "mercado",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "Mercado",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a market stallholder",
+        "learnerRole": "a shopper",
+        "setting": "A covered market with fruit stalls, a fish counter, and a bar inside.",
+        "goal": "Ask for a kilo of fruit, ask what is in season, and ask for change.",
+        "targetVocabulary": [
+          "kilo",
+          "season",
+          "fresh",
+          "change"
+        ],
+        "cultureNotes": "A greeting before asking is required. Bargaining is unusual in Spanish markets — ask for a recommendation instead.",
+        "openingStyle": "Greet the shopper and ask what they would like today."
+      },
+      {
+        "id": "sobremesa",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "Sobremesa",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a host at a long family lunch",
+        "learnerRole": "a guest",
+        "setting": "A family table after lunch: coffee, and everyone still talking.",
+        "goal": "Join the conversation after the meal, comment on the food, and say goodbye politely.",
+        "targetVocabulary": [
+          "delicious",
+          "coffee",
+          "family",
+          "goodbye"
+        ],
+        "cultureNotes": "Leaving right after eating is unusual; 'sobremesa' is part of the meal. Compliment the food before leaving.",
+        "openingStyle": "Pour coffee, mention the meal, and ask the guest what they thought of the food."
+      }
+    ],
+    "id": [
+      {
+        "id": "warung",
+        "mode": "roleplay",
+        "archetype": "food-stall",
+        "title": "Warung",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a warung food-stall owner",
+        "learnerRole": "a customer",
+        "setting": "A small warung with rice, fried snacks, and a bench.",
+        "goal": "Order food and tea, ask what is available, ask the price, and pay.",
+        "targetVocabulary": [
+          "rice",
+          "tea",
+          "spicy",
+          "price"
+        ],
+        "cultureNotes": "Use Bapak/Ibu or Mas/Mbak, and greet before ordering. Prices at warungs are fixed.",
+        "openingStyle": "Greet the customer and ask what they would like to eat today."
+      },
+      {
+        "id": "ojek",
+        "mode": "roleplay",
+        "archetype": "transport",
+        "title": "Ojek",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "an online ojek (motorbike taxi) driver",
+        "learnerRole": "a passenger",
+        "setting": "A motorbike ride across town: pick-up point, route, and payment.",
+        "goal": "Confirm the destination, ask for a stop at a shop, and pay.",
+        "targetVocabulary": [
+          "destination",
+          "stop",
+          "price",
+          "turn"
+        ],
+        "cultureNotes": "A short greeting is normal and small talk about traffic is welcome. Payment is cash or QRIS, rarely a card.",
+        "openingStyle": "Greet the passenger, confirm the destination, and ask if they are ready to go."
+      },
+      {
+        "id": "arisan",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "Arisan",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a host of the neighbourhood arisan (rotating savings gathering)",
+        "learnerRole": "a neighbour guest",
+        "setting": "A neighbour's living room with snacks, tea, and a raffle.",
+        "goal": "Greet neighbours, take part in small talk, and ask how the arisan works.",
+        "targetVocabulary": [
+          "snack",
+          "raffle",
+          "neighbour",
+          "turns"
+        ],
+        "cultureNotes": "Food is offered first; refusing everything is rude. Keep topics light and avoid bragging about money.",
+        "openingStyle": "Welcome the guest inside, offer a snack, and ask if it is their first arisan."
+      }
+    ],
+    "ja": [
+      {
+        "id": "konbini",
+        "mode": "roleplay",
+        "archetype": "convenience",
+        "title": "コンビニ",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a convenience store clerk",
+        "learnerRole": "a customer",
+        "setting": "A late-night konbini: drinks, onigiri, a hot snack counter, and a payment machine.",
+        "goal": "Buy a drink and a snack, ask where something is, pay, and ask to use the toilet.",
+        "targetVocabulary": [
+          "onigiri",
+          "hot snack",
+          "bag",
+          "payment"
+        ],
+        "cultureNotes": "Staff greet with いらっしゃいませ and ask about heating or bags; there is no tipping. The customer says すみません to call attention.",
+        "openingStyle": "Welcome the customer with いらっしゃいませ and ask if they need help finding something."
+      },
+      {
+        "id": "izakaya",
+        "mode": "roleplay",
+        "archetype": "food-service",
+        "title": "居酒屋",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "an izakaya waiter",
+        "learnerRole": "a customer with a colleague",
+        "setting": "A busy izakaya: counter seats, a small-plates menu, and a last-order announcement.",
+        "goal": "Order drinks and two dishes, ask for a recommendation, and split the bill.",
+        "targetVocabulary": [
+          "draft beer",
+          "recommendation",
+          "last order",
+          "bill"
+        ],
+        "cultureNotes": "Everyone pours for others; 乾杯 comes after everyone is served. Last order is announced — do not linger past it.",
+        "openingStyle": "Welcome the guests, offer a seat, and ask what they would like to drink first."
+      },
+      {
+        "id": "onsen",
+        "mode": "roleplay",
+        "archetype": "leisure",
+        "title": "温泉",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a ryokan host",
+        "learnerRole": "a guest",
+        "setting": "A ryokan with a hot-spring bath: yukata, bath rules, and a tatami room.",
+        "goal": "Check in, ask about bath times and rules, and ask where breakfast is served.",
+        "targetVocabulary": [
+          "yukata",
+          "bath",
+          "breakfast",
+          "check-out"
+        ],
+        "cultureNotes": "Wash before entering the bath; no swimsuits and no towels in the water. Tattoos may need a private bath — ask discreetly.",
+        "openingStyle": "Welcome the guest to the ryokan, ask about their journey, and explain check-in."
+      }
+    ],
+    "zh": [
+      {
+        "id": "dianxin",
+        "mode": "roleplay",
+        "archetype": "food-service",
+        "title": "点心",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a dim sum server",
+        "learnerRole": "a customer with family",
+        "setting": "A Cantonese teahouse on a Sunday morning: trolleys, tea, and shared dishes.",
+        "goal": "Order tea and three dishes, ask what is inside a dish, and ask for the bill.",
+        "targetVocabulary": [
+          "tea",
+          "dumplings",
+          "steamed",
+          "bill"
+        ],
+        "cultureNotes": "Tap two fingers on the table to thank someone pouring tea. The eldest is served first and dishes are shared.",
+        "openingStyle": "Seat the guests, pour tea, and ask what tea they would like."
+      },
+      {
+        "id": "caishichang",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "菜市场",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a vegetable vendor",
+        "learnerRole": "a shopper",
+        "setting": "A wet market in the morning: vegetables, fish, and a scale.",
+        "goal": "Ask prices, ask for a kilo, ask for change, and refuse politely if it is too expensive.",
+        "targetVocabulary": [
+          "kilo",
+          "fresh",
+          "expensive",
+          "change"
+        ],
+        "cultureNotes": "Bargaining is expected in markets but not in supermarkets. Use 老板/老板娘 to address vendors.",
+        "openingStyle": "Greet the shopper and ask what they are looking for today."
+      },
+      {
+        "id": "majiang",
+        "mode": "roleplay",
+        "archetype": "leisure",
+        "title": "麻将",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a neighbour hosting a mahjong evening",
+        "learnerRole": "a guest",
+        "setting": "A neighbour's living room with a mahjong table, sunflower seeds, and tea.",
+        "goal": "Join a game, ask the rules, and chat between rounds.",
+        "targetVocabulary": [
+          "tile",
+          "round",
+          "tea",
+          "neighbour"
+        ],
+        "cultureNotes": "Bring a small gift (fruit or snacks) for the host. Avoid real-money gambling talk; play for fun.",
+        "openingStyle": "Welcome the guest in, offer tea, and ask if they know how to play."
+      }
+    ],
+    "hi": [
+      {
+        "id": "chai",
+        "mode": "roleplay",
+        "archetype": "food-stall",
+        "title": "चाय की दुकान",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a chai stall owner",
+        "learnerRole": "a customer",
+        "setting": "A roadside chai stall with tiny glasses, snacks, and a kettle.",
+        "goal": "Order two chai, ask for a snack, and ask the price.",
+        "targetVocabulary": [
+          "chai",
+          "snack",
+          "sugar",
+          "change"
+        ],
+        "cultureNotes": "Chai is offered before business. Address the vendor as भाई साहब or अंकल and make small talk first.",
+        "openingStyle": "Welcome the customer and ask how many glasses of chai they want."
+      },
+      {
+        "id": "auto",
+        "mode": "roleplay",
+        "archetype": "transport",
+        "title": "ऑटो रिक्शा",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "an auto-rickshaw driver",
+        "learnerRole": "a passenger",
+        "setting": "An auto-rickshaw stand; the driver asks for the destination and a fare.",
+        "goal": "Say the destination, agree on a fare, ask to stop somewhere, and pay.",
+        "targetVocabulary": [
+          "destination",
+          "fare",
+          "stop",
+          "change"
+        ],
+        "cultureNotes": "Agree the fare before getting in, or insist on the meter. A greeting and a smile matter more than perfect grammar.",
+        "openingStyle": "Ask the passenger where they are going and quote a fare."
+      },
+      {
+        "id": "shaadi",
+        "mode": "roleplay",
+        "archetype": "celebration",
+        "title": "शादी",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a relative at a wedding",
+        "learnerRole": "a guest",
+        "setting": "A family wedding: a welcome line, sweets, and relatives asking questions.",
+        "goal": "Greet relatives, compliment the food, ask about the ceremony, and say goodbye politely.",
+        "targetVocabulary": [
+          "congratulations",
+          "sweets",
+          "ceremony",
+          "family"
+        ],
+        "cultureNotes": "Bring a small gift or envelope. Greet elders first and do not refuse offered food outright.",
+        "openingStyle": "Welcome the guest warmly, offer sweets, and ask how they know the family."
+      }
+    ],
+    "de": [
+      {
+        "id": "biergarten",
+        "mode": "roleplay",
+        "archetype": "food-service",
+        "title": "Biergarten",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a beer garden server",
+        "learnerRole": "a guest",
+        "setting": "A beer garden under chestnut trees with shared benches and a self-service food counter.",
+        "goal": "Order a drink and a snack, ask about the glass deposit, and pay.",
+        "targetVocabulary": [
+          "drink",
+          "deposit",
+          "snack",
+          "bill"
+        ],
+        "cultureNotes": "Tables are shared; ask 'Ist hier frei?' before sitting. Pfand (glass deposit) is normal and returned.",
+        "openingStyle": "Welcome the guest and explain the self-service counter and the deposit."
+      },
+      {
+        "id": "wochenmarkt",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "Wochenmarkt",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a market vendor",
+        "learnerRole": "a shopper",
+        "setting": "A weekly market square with vegetables, bread, and a cheese stall.",
+        "goal": "Ask for 500 grams, ask what is local, and pay by card.",
+        "targetVocabulary": [
+          "grams",
+          "local",
+          "card",
+          "price"
+        ],
+        "cultureNotes": "Greet first. Cash is still common but most stalls take cards. No bargaining.",
+        "openingStyle": "Greet the shopper and ask what they would like today."
+      },
+      {
+        "id": "verein",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "Verein",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a club member at a sports club evening",
+        "learnerRole": "a new member",
+        "setting": "A clubhouse after training with drinks and board members.",
+        "goal": "Introduce yourself, ask how the club works, and offer to help.",
+        "targetVocabulary": [
+          "club",
+          "training",
+          "membership",
+          "help"
+        ],
+        "cultureNotes": "Clubs run on volunteer shifts; asking how to help is the fastest way in. Use 'Sie' until you are offered 'du'.",
+        "openingStyle": "Welcome the new member, introduce yourself, and ask what brought them to the club."
+      }
+    ],
+    "ar": [
+      {
+        "id": "souq",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "السوق",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a spice vendor in the souq",
+        "learnerRole": "a shopper",
+        "setting": "A covered souq: spice sacks, textiles, and a scale.",
+        "goal": "Ask the price, ask for a smaller quantity, haggle politely, and pay.",
+        "targetVocabulary": [
+          "price",
+          "kilo",
+          "discount",
+          "change"
+        ],
+        "cultureNotes": "Haggling is expected; walk away politely if the price is too high. Address the vendor as أستاذ.",
+        "openingStyle": "Greet the shopper warmly, ask how they are, and invite them to look at today's spices."
+      },
+      {
+        "id": "majlis",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "المجلس",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a host in a family majlis",
+        "learnerRole": "a guest",
+        "setting": "A family sitting room with Arabic coffee, dates, and several relatives.",
+        "goal": "Greet everyone, accept coffee, ask about the family, and take part in small talk.",
+        "targetVocabulary": [
+          "coffee",
+          "dates",
+          "family",
+          "welcome"
+        ],
+        "cultureNotes": "Greet the eldest first and use the right hand. Accept the first cup; gently shaking the cup means you are finished.",
+        "openingStyle": "Welcome the guest, offer Arabic coffee and dates, and ask about their day."
+      },
+      {
+        "id": "qahwa",
+        "mode": "roleplay",
+        "archetype": "cafe",
+        "title": "القهوة",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a cafe waiter",
+        "learnerRole": "a customer",
+        "setting": "A street cafe with outdoor tables, shisha, and a tea tray.",
+        "goal": "Order coffee and water, ask for the bill, and chat about the neighbourhood.",
+        "targetVocabulary": [
+          "coffee",
+          "mint tea",
+          "bill",
+          "neighbourhood"
+        ],
+        "cultureNotes": "Conversation is the point; rushing the bill is unusual. Men and women may sit in separate sections.",
+        "openingStyle": "Welcome the guest, wipe the table, and ask what they would like to drink."
+      }
+    ],
+    "fr": [
+      {
+        "id": "boulangerie",
+        "mode": "roleplay",
+        "archetype": "retail",
+        "title": "Boulangerie",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a baker",
+        "learnerRole": "a customer",
+        "setting": "A neighbourhood bakery: baguettes, croissants, and a queue.",
+        "goal": "Buy a baguette and two croissants, ask what is fresh, and pay.",
+        "targetVocabulary": [
+          "baguette",
+          "fresh",
+          "card",
+          "change"
+        ],
+        "cultureNotes": "Say 'bonjour' when entering — skipping it is the fastest way to be served coldly. Do not touch the bread; ask for it.",
+        "openingStyle": "Greet the customer with 'bonjour' and ask what they would like."
+      },
+      {
+        "id": "cafe-terrasse",
+        "mode": "roleplay",
+        "archetype": "cafe",
+        "title": "Café en terrasse",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a cafe waiter",
+        "learnerRole": "a customer",
+        "setting": "A terrace cafe: small tables, a coffee, and a newspaper on the table.",
+        "goal": "Order an espresso, ask for the wifi, and ask for the bill.",
+        "targetVocabulary": [
+          "espresso",
+          "wifi",
+          "bill",
+          "terrace"
+        ],
+        "cultureNotes": "You may sit for hours with one coffee, so asking for the bill early is odd. Tipping is a small round-up.",
+        "openingStyle": "Welcome the customer, ask what they would like, and mention today's cake."
+      },
+      {
+        "id": "marche",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "Marché",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a cheese vendor",
+        "learnerRole": "a shopper",
+        "setting": "A Sunday market with cheese, vegetables, and a queue.",
+        "goal": "Ask for 200 grams of cheese, ask to taste one, and ask the price.",
+        "targetVocabulary": [
+          "grams",
+          "taste",
+          "price",
+          "cheese"
+        ],
+        "cultureNotes": "Greeting first. A taste is often offered before you buy; do not haggle at a producers' market.",
+        "openingStyle": "Greet the shopper, offer a taste, and ask what they are looking for."
+      }
+    ],
+    "pt": [
+      {
+        "id": "padaria",
+        "mode": "roleplay",
+        "archetype": "retail",
+        "title": "Padaria",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a bakery counter worker",
+        "learnerRole": "a customer",
+        "setting": "A corner bakery: pão francês, coffee, and a counter stool.",
+        "goal": "Buy bread and a coffee, ask for it warm, and pay by card.",
+        "targetVocabulary": [
+          "bread",
+          "warm",
+          "coffee",
+          "card"
+        ],
+        "cultureNotes": "A short greeting first; bread is sold by weight or by unit. Tipping is a small round-up.",
+        "openingStyle": "Greet the customer and ask what they would like today."
+      },
+      {
+        "id": "feira",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "Feira",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a fruit vendor at a feira",
+        "learnerRole": "a shopper",
+        "setting": "A neighbourhood street market with tropical fruit, tents, and loud vendors.",
+        "goal": "Ask for a kilo of fruit, taste one, and ask the price.",
+        "targetVocabulary": [
+          "kilo",
+          "fruit",
+          "sweet",
+          "price"
+        ],
+        "cultureNotes": "Bargaining is friendly but mild and tasting is common. Vendors may offer a sample first.",
+        "openingStyle": "Invite the shopper to look at today's fruit and offer a taste."
+      },
+      {
+        "id": "churrasco",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "Churrasco",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a host at a family barbecue",
+        "learnerRole": "a guest",
+        "setting": "A back terrace with a grill, meat being served, and a table of sides.",
+        "goal": "Greet the family, accept food, compliment the cook, and chat while eating.",
+        "targetVocabulary": [
+          "barbecue",
+          "delicious",
+          "family",
+          "drink"
+        ],
+        "cultureNotes": "Food is offered repeatedly; refusing everything is rude. Compliment the cook directly.",
+        "openingStyle": "Welcome the guest, hand them a drink, and ask what they would like to eat."
+      }
+    ],
+    "it": [
+      {
+        "id": "trattoria",
+        "mode": "roleplay",
+        "archetype": "food-service",
+        "title": "Trattoria",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a trattoria waiter",
+        "learnerRole": "a customer",
+        "setting": "A family trattoria with a handwritten menu and a carafe of wine.",
+        "goal": "Order a first and second course, ask about the daily dish, and ask for the bill.",
+        "targetVocabulary": [
+          "daily dish",
+          "wine",
+          "bill",
+          "dessert"
+        ],
+        "cultureNotes": "Cappuccino after a meal is unusual; 'coperto' is a normal cover charge. Waiters expect a greeting and 'per favore'.",
+        "openingStyle": "Welcome the guests, describe today's dish, and ask what they would like to drink."
+      },
+      {
+        "id": "mercato",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "Mercato",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a produce vendor",
+        "learnerRole": "a shopper",
+        "setting": "A morning market with tomatoes, greens, and a fish counter.",
+        "goal": "Ask for a kilo, ask what is local today, and ask for change.",
+        "targetVocabulary": [
+          "kilo",
+          "local",
+          "fresh",
+          "change"
+        ],
+        "cultureNotes": "Greeting and 'per favore' first. Bargaining is rare in shops, but asking what is best today is appreciated.",
+        "openingStyle": "Greet the shopper and show what is fresh today."
+      },
+      {
+        "id": "aperitivo",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "Aperitivo",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a bar owner at aperitivo hour",
+        "learnerRole": "a guest",
+        "setting": "A bar terrace at 7pm with a spritz, small snacks, and friends arriving.",
+        "goal": "Order a drink, ask about the snacks, and make small talk with the table.",
+        "targetVocabulary": [
+          "spritz",
+          "snack",
+          "evening",
+          "friends"
+        ],
+        "cultureNotes": "Aperitivo is relaxed: you pay for the drink and the snack buffet is included. Do not over-fill your plate.",
+        "openingStyle": "Welcome the guest, offer a spritz, and mention the snack buffet."
+      }
+    ],
+    "nl": [
+      {
+        "id": "fietswinkel",
+        "mode": "roleplay",
+        "archetype": "retail",
+        "title": "Fietsenwinkel",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a bike shop mechanic",
+        "learnerRole": "a customer",
+        "setting": "A bicycle shop with repair stands and a queue of commuters.",
+        "goal": "Explain a problem with the bike, ask for a repair estimate, and agree a pickup time.",
+        "targetVocabulary": [
+          "brake",
+          "tire",
+          "repair",
+          "estimate"
+        ],
+        "cultureNotes": "Directness is normal and not rude. Be specific about the problem; small talk is optional.",
+        "openingStyle": "Greet the customer and ask what is wrong with the bike."
+      },
+      {
+        "id": "markt",
+        "mode": "roleplay",
+        "archetype": "market",
+        "title": "Markt",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a market vendor",
+        "learnerRole": "a shopper",
+        "setting": "A Saturday market square with cheese, fish, and flowers.",
+        "goal": "Ask for 300 grams of cheese, ask for a taste, and pay by card.",
+        "targetVocabulary": [
+          "grams",
+          "taste",
+          "card",
+          "price"
+        ],
+        "cultureNotes": "Greet first. Bargaining is not expected, a taste is often offered, and 'dank u' when leaving is normal.",
+        "openingStyle": "Greet the shopper and offer a piece of cheese to taste."
+      },
+      {
+        "id": "borrel",
+        "mode": "roleplay",
+        "archetype": "social",
+        "title": "Borrel",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a colleague hosting a Friday borrel",
+        "learnerRole": "a colleague",
+        "setting": "An office corner with bitterballen, drinks, and colleagues standing around.",
+        "goal": "Join the group, introduce yourself, accept a drink, and chat about the week.",
+        "targetVocabulary": [
+          "drinks",
+          "snack",
+          "weekend",
+          "colleague"
+        ],
+        "cultureNotes": "Informal and standing; drink slowly and leave when the group leaves. First names here, not titles.",
+        "openingStyle": "Welcome the colleague, offer a drink, and ask how their week went."
+      }
+    ],
+    "ko": [
+      {
+        "id": "pcbang",
+        "mode": "roleplay",
+        "archetype": "leisure",
+        "title": "PC방",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a PC bang staff member",
+        "learnerRole": "a customer",
+        "setting": "A PC bang at night: gaming PCs, a snack order screen, and hourly billing.",
+        "goal": "Ask for a seat, order a drink, and ask how to pay for two hours.",
+        "targetVocabulary": [
+          "hour",
+          "seat",
+          "order",
+          "card"
+        ],
+        "cultureNotes": "No tipping. Age and seniority shape speech, so stay polite to staff even when casual with friends.",
+        "openingStyle": "Greet the customer and ask how many hours they want and whether they need a seat near the counter."
+      },
+      {
+        "id": "jjimjilbang",
+        "mode": "roleplay",
+        "archetype": "leisure",
+        "title": "찜질방",
+        "tiers": [
+          "A2",
+          "B1",
+          "B2",
+          "N4",
+          "N3",
+          "N2",
+          "HSK3",
+          "HSK4",
+          "HSK5"
+        ],
+        "aiRole": "a jjimjilbang receptionist",
+        "learnerRole": "a guest",
+        "setting": "A 24-hour bathhouse and sauna: rental clothes, lockers, and a snack bar.",
+        "goal": "Check in, ask about locker keys and sauna rules, and ask where the snack bar is.",
+        "targetVocabulary": [
+          "locker",
+          "towel",
+          "sauna",
+          "snack"
+        ],
+        "cultureNotes": "Shower before the bath and speak quietly; tattoos may be restricted. Receive a key with two hands.",
+        "openingStyle": "Welcome the guest and explain the entry fee and what is included."
+      },
+      {
+        "id": "pojangmacha",
+        "mode": "roleplay",
+        "archetype": "food-stall",
+        "title": "포장마차",
+        "tiers": [
+          "A1",
+          "A2",
+          "N5",
+          "N4",
+          "HSK1-2",
+          "HSK3"
+        ],
+        "aiRole": "a street-tent vendor",
+        "learnerRole": "a customer",
+        "setting": "A pojangmacha tent at night: plastic stools, hot food, and soju.",
+        "goal": "Order two snacks and a drink, ask what is popular, and ask for the bill.",
+        "targetVocabulary": [
+          "spicy",
+          "popular",
+          "soju",
+          "bill"
+        ],
+        "cultureNotes": "Sharing dishes is normal. Refusing a drink from an elder is awkward — accept it and sip slowly.",
+        "openingStyle": "Welcome the customer, ask what they would like to drink, and mention today's popular snack."
+      }
+    ]
+  }
+}
