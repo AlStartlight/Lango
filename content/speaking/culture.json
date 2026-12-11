@@ -1,0 +1,96 @@
+{
+  "version": "1.0.0",
+  "profiles": {
+    "en": {
+      "addressForm": "First names are normal among peers; use 'Mr/Ms + surname' with older strangers and at work until invited otherwise.",
+      "serviceScript": "Staff open with 'Hi, how can I help?' and expect a direct request; small talk before the transaction is optional.",
+      "norms": ["Tip 15-20% at sit-down restaurants.", "Queue on the left in the UK, on the right in the US.", "Keep a polite distance and avoid commenting on weight or age."],
+      "smallTalk": ["weather", "weekend plans", "food", "sports"],
+      "avoid": ["income and salary", "religion", "politics at the table"]
+    },
+    "es": {
+      "addressForm": "Use 'usted' with strangers, elders, and staff; 'tú' only after the other person offers it. Greet before asking anything.",
+      "serviceScript": "A greeting is expected before ordering; 'por favor' and 'gracias' carry the whole interaction.",
+      "norms": ["Tipping is small and optional, but leaving nothing at a sit-down place reads as rude.", "Two cheek kisses are common between friends, not in formal settings.", "Lunch is the main meal; shops may close in the afternoon."],
+      "smallTalk": ["family", "football", "food and local bars", "weekend plans"],
+      "avoid": ["personal income", "politics", "criticising the region's food or language"]
+    },
+    "id": {
+      "addressForm": "Use 'Bapak/Ibu' with older people and strangers; 'Mas/Mbak' on Java for peers; drop to 'kamu' only with close friends.",
+      "serviceScript": "A warm greeting or smile is normal; staff often chat briefly. Prices may be negotiated in markets, never in malls.",
+      "norms": ["Tipping is not expected for warungs but appreciated for good service.", "Use the right hand to give and receive; avoid touching heads.", "Remove shoes when entering a home."],
+      "smallTalk": ["food", "traffic", "family", "local holidays"],
+      "avoid": ["religion", "ethnicity", "personal income"]
+    },
+    "ja": {
+      "addressForm": "Use です/ます with staff and strangers; keigo when you are the customer's inferior (job interviews, hotels). Never use given names without さん.",
+      "serviceScript": "Staff greet with いらっしゃいませ and speak in keigo; the customer stays soft-spoken and says すみません to call attention.",
+      "norms": ["No tipping — it can confuse or embarrass.", "Queue exactly and keep your voice low on trains.", "Take off shoes at the genkan before stepping inside."],
+      "smallTalk": ["weather", "seasons", "food", "travel"],
+      "avoid": ["salary and job rank", "politics", "family probing"]
+    },
+    "zh": {
+      "addressForm": "Use 您 with elders and strangers; 你 with peers. Address people by surname + 老师/先生/女士 rather than their first name.",
+      "serviceScript": "Direct ordering is normal; staff may reply with 好 or 没有 rather than a full sentence. Loud, brisk service is not rudeness.",
+      "norms": ["No tipping in mainland China.", "Pass and receive with both hands when accepting something important.", "Elders are served first at the table."],
+      "smallTalk": ["food", "travel", "the city", "holidays"],
+      "avoid": ["politics", "Taiwan/Hong Kong framing", "personal income"]
+    },
+    "hi": {
+      "addressForm": "Use आप + जी for elders and strangers (अंकल/आंटी is warm and common); तुम only with very close friends.",
+      "serviceScript": "A short greeting first, then the request; shopkeepers expect a little bargaining in local markets.",
+      "norms": ["Remove shoes before entering a home or temple.", "Accept offered chai before getting to business.", "Use the right hand for food and money."],
+      "smallTalk": ["family", "food", "festivals", "cricket"],
+      "avoid": ["caste", "religion", "personal income"]
+    },
+    "de": {
+      "addressForm": "Use 'Sie + Herr/Frau' with strangers and at work until 'du' is offered; using first names too early is awkward.",
+      "serviceScript": "Direct and efficient; a greeting when entering a shop is expected, but small talk is not.",
+      "norms": ["Be on time — lateness is read as disrespect.", "Cash is still common in small shops.", "Separate your rubbish; Pfand bottles are returned."],
+      "smallTalk": ["weather", "travel", "food", "local clubs"],
+      "avoid": ["Nazi-era references", "personal income", "comparisons with neighbours"]
+    },
+    "ar": {
+      "addressForm": "Use أستاذ/أستاذة or حضرتك with strangers; greetings come first and can take several turns before business.",
+      "serviceScript": "Souk pricing is negotiated; in shops the price is fixed. A little hospitality (tea, coffee) is normal before talking business.",
+      "norms": ["Use the right hand to give and receive.", "Do not show the soles of your feet or point with a finger.", "Ask about family but never about female relatives in detail."],
+      "smallTalk": ["family wellbeing", "food", "travel", "weather"],
+      "avoid": ["politics", "religion debates", "questions about female family members"]
+    },
+    "fr": {
+      "addressForm": "Use 'vous' with strangers, staff, and anyone older; switch to 'tu' only when invited. Say 'bonjour' on entering a shop.",
+      "serviceScript": "A greeting and 's'il vous plaît' are mandatory; skipping them reads as rude. Waiters do not rush you.",
+      "norms": ["Tipping is small (round up, or 5-10%).", "Do not ask about salary.", "Keep voice low in restaurants and on public transport."],
+      "smallTalk": ["food", "holidays", "culture", "local neighbourhood"],
+      "avoid": ["money", "politics", "commenting on accent"]
+    },
+    "pt": {
+      "addressForm": "Use 'o senhor/a senhora' with elders and strangers (Brazil) or 'você' in most of Portugal; family terms like 'doutor' are respectful.",
+      "serviceScript": "Warm, chatty service; greeting before the request is expected.",
+      "norms": ["Tipping 10% is normal in restaurants.", "Arrive a little late for social invitations, on time for work.", "Shake hands with everyone when entering a room."],
+      "smallTalk": ["football", "family", "food", "music"],
+      "avoid": ["politics", "personal income", "comparing Portugal and Brazil unkindly"]
+    },
+    "it": {
+      "addressForm": "Use 'Lei' with strangers and elders; 'tu' with peers and in casual shops. Use titles like 'dottore' playfully or respectfully.",
+      "serviceScript": "Greeting and 'per favore' first; a chat about the food is normal and welcome.",
+      "norms": ["Tipping is optional ('coperto' may already be charged).", "Cappuccino after a meal is unusual.", "Dress neatly to enter a church."],
+      "smallTalk": ["food", "family", "football", "the local town"],
+      "avoid": ["politics", "personal income", "criticising local food"]
+    },
+    "nl": {
+      "addressForm": "Use 'u' with strangers and elders; 'jij/je' is common with peers and in shops. First names are used quickly.",
+      "serviceScript": "Direct and efficient; staff may skip small talk entirely, which is not rudeness.",
+      "norms": ["Be on time.", "Pay by card almost everywhere; tipping is a small round-up.", "Do not comment on how tall or direct someone is."],
+      "smallTalk": ["weather", "cycling", "holidays", "football"],
+      "avoid": ["personal income", "religion", "the colonial past"]
+    },
+    "ko": {
+      "addressForm": "Use honorific 요 endings and 선생님/사장님; use two hands when giving or receiving. Ask age early — it decides the register.",
+      "serviceScript": "Staff may be brisk; the customer keeps a soft, polite tone and says 저기요 to call attention.",
+      "norms": ["No tipping.", "Remove shoes in homes and some restaurants.", "Pour drinks for others, not yourself; elders eat first."],
+      "smallTalk": ["food", "hobbies", "travel", "dramas"],
+      "avoid": ["North Korea politics", "personal income", "age-related jokes"]
+    }
+  }
+}

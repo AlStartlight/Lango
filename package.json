@@ -13,6 +13,7 @@
     "db:check": "tsx scripts/db-check.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
+    "db:migrate:direct": "node scripts/speaking/apply-pending-migrations.mjs",
     "check:locales": "node scripts/check-locales.mjs",
     "content:validate": "tsx scripts/content/validate.ts",
     "content:import": "tsx scripts/content/import.ts",
@@ -32,7 +33,11 @@
     "test:story": "tsx scripts/story/test.ts",
     "check:story:packed": "tsx scripts/story/check-packed.ts",
     "interview:validate": "tsx scripts/interview/validate.ts",
-    "test:jejak": "tsx scripts/jejak/validate.ts"
+    "test:jejak": "tsx scripts/jejak/validate.ts",
+    "test:deepseek": "tsx scripts/speaking/smoke-deepseek.ts",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "test:speaking": "node scripts/speaking/e2e-speaking.mjs",
+    "check:speaking": "tsx scripts/speaking/check-content.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

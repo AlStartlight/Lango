@@ -155,6 +155,30 @@ The story layer is an additive extension of FS-09, not a second content platform
 - **APIs:** `POST /api/v1/jejak/attempts`, `POST /api/v1/jejak/progress`, `POST /api/v1/jejak/deduction`, `POST /api/v1/jejak/quests/claim`. All are authenticated, Zod-validated, server-graded and transaction-scoped with a 15s timeout.
 - **Rollout honesty:** only `ja` has a case; the hub lists the other 12 languages as `comingSoon`. The case is labelled **beta** and every surface carries the pending native/cultural/pedagogy review note. `npm run test:jejak` validates case structure, unique IDs, Japanese readings/romanization, answer keys, evidence references, and the deduction key.
 
+## Ruang Bicara — DeepSeek Speaking Tutor (FS-10, cost-first)
+
+`/[lang]/bicara` is a **text-first conversation surface with an optional voice layer**. The pipeline is deliberately three discrete, independently priced stages — there is no speech-to-speech call anywhere.
+
+```text
+learner transcript (browser STT / typed)  ──┐
+                                             ├─→ DeepSeek chat (text in, text out) → SSE text
+learner audio ─→ DeepSeek ASR (text out)  ──┘                                          │
+                                                                                        ▼
+                                                    browser `useSpeech` (text in → audio out, $0)
+```
+
+- **Cost policy (the point of this module):** TTS never sits inside an AI request. The server returns **text only**; the client converts text to voice with the existing `app/lib/use-speech.ts` + `app/lib/speech/voice-catalog.ts`. `SPEAKING_TTS_MODE=browser` is the default and costs nothing. `deepseek` enables the optional `/api/v1/speech/tts` proxy (6 languages, 1.500 chars/24h); `off` hides audio entirely. There is no `NEXT_PUBLIC_*` DeepSeek variable.
+- **STT is optional too:** a turn accepts **either** `audio` (DeepSeek ASR) **or** `transcript` (browser SpeechRecognition or typed). Browser/typed text is free, so the cheapest session is text-in/text-out with zero ASR and zero TTS spend.
+- **One chat call per turn:** `deepseek-flash`, `thinking: disabled`, a stable system prompt prefix (KV-cache friendly), and a capped history window (`SPEAKING_HISTORY_TURNS`, default 6 pairs). Coach runs in a separate compact JSON call and can be disabled with `SPEAKING_COACH_MODE=off`.
+- **Modes are language-aware and culture-adaptive:** the catalogue is two layers — six shared modes (free chat, cafe, airport, homestay, shopping, work) available in every language, plus three local modes per language (Japanese konbini/izakaya/onsen, Indonesian warung/ojek/arisan, Arabic souq/majlis/qahwa, …) for **45 modes / 45 unique ids**. `content/speaking/culture.json` holds one profile per language (address form, service script, norms, safe small talk, topics to avoid) that the system prompt injects, so behaviour adapts to the culture instead of relying on 45 hand-written scripts. `GET /api/v1/speaking/scenarios?language=` returns shared + local for that language, `POST /sessions` rejects a mode that does not belong to the requested language, and `content/speaking/*.json` is validated by `npm run check:speaking`.
+- **Session clock measures practice, not wall time:** `TutorSession.durationMs` accumulates active time on each completed turn (idle gap capped at 2 minutes), and both the 10-minute session limit and the recorded study minutes read that column. A session opened hours ago but never used still accepts its first turn; the first turn starts the clock. Wall-clock time since creation is never used for limits or `DailyActivity`.
+- **DeepSeek request constraints (learned in production):** `safety_check` turns on a strict conversation validator that rejects an assistant message which does not follow a user message, so every request is normalized by `app/lib/ai/messages.ts` (`normalizeChatMessages`). `safety_check` and `response_format: json_object` cannot be combined (HTTP 400), so the coach/summary calls keep `safety_check` and rely on the prompt plus a lenient Zod schema that truncates instead of rejecting.
+- **Boundaries:** `app/lib/ai/deepseek.ts` is the only module that knows DeepSeek URLs, headers, models, retries, and timeouts (server-only). `app/lib/speaking/**` holds domain logic (prompt, quota, cost estimate, WAV validation, repository). `app/api/v1/speaking/**` stays thin. `content/speaking/scenarios.json` is server-only authoring data.
+- **Model data:** `TutorSession` / `TutorMessage` are reused and extended (mode, scenario, locale, level snapshot, status, turnCount, durationMs, summary, endedAt, deletedAt; clientTurnId idempotency, coach JSON, tokens, latency, status). **No audio table, no audio column, no blob.** Vocabulary reuses `SpacedReviewItem` with `sourceType='speaking_word'`.
+- **Evaluation is text-only:** corrections come from the transcript. Pronunciation/accent/fluency scores are never produced or stored; every surface labels the product a practice signal.
+- **Quota and budget:** rolling 24h (sessions, learner turns, TTS characters) enforced server-side, plus an in-process `SPEAKING_DAILY_BUDGET_USD` estimate that trips a circuit breaker. `SPEAKING_ENABLED=false` is the product kill switch.
+- **Degradation:** missing key → `503 AI_NOT_CONFIGURED`; provider 429/503 → one retry then `AI_RATE_LIMITED`/`AI_UNAVAILABLE`; ASR empty → `422 TRANSCRIPT_EMPTY`; coach failure never fails the turn; TTS failure falls back to browser, then to text with a `no-voice` label.
+
 ## Invariants
 
 1. Request handlers do not run long-lived AI work — that belongs in background tasks.
@@ -172,3 +196,7 @@ The story layer is an additive extension of FS-09, not a second content platform
 12. Interview feedback is persisted as localized codes + numeric metrics, not as generated prose.
 13. Jejak Kota case answer keys, ordering keys, key evidence and deduction answers never leave the server; scene/chapter locks are enforced on both reads and mutations.
 14. Jejak Kota reuses `LessonProgress`, `StorySceneProgress`, `ExerciseAttempt`, `XpEvent` and `UserStats`; it adds no schema until the pilot is reviewed.
+15. Speaking audio is never written to disk, blob, database, or logs; only transcripts and token/latency metadata are persisted.
+16. Speaking TTS runs in the browser by default. No AI request in this module returns audio unless `SPEAKING_TTS_MODE=deepseek`, and pronunciation scoring is never produced.
+17. Every speaking turn passes auth, ownership, and rolling-24h quota checks on the server before any provider call.
+18. The DeepSeek API key never reaches the client; `user_id` is a stable SHA-256 hash, never an email or learner id.
