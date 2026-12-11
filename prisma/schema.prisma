@@ -94,26 +94,57 @@ model Choice {
 }
 
 model TutorSession {
-  id        String         @id
-  userId    String?
-  title     String
-  language  String
-  tutorName String
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
-  user      User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
-  messages  TutorMessage[]
+  id          String         @id @default(cuid())
+  userId      String?
+  title       String
+  language    String
+  tutorName   String
+  // ── Ruang Bicara (FS-10) ──
+  mode        String         @default("free") // free | roleplay
+  scenarioId  String?
+  level       String? // snapshot of curriculumLevel when the session started
+  locale      String         @default("en") // explanation locale, not the target language
+  status      String         @default("active") // active | ended | abandoned
+  turnCount   Int            @default(0)
+  durationMs  Int            @default(0)
+  xpAwarded   Int            @default(0)
+  summary     Json?
+  endedAt     DateTime?
+  lastTurnAt  DateTime?
+  deletedAt   DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  user        User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  messages    TutorMessage[]
+
+  @@index([userId, createdAt])
+  @@index([userId, status])
 }
 
 model TutorMessage {
-  id          String       @id
-  sessionId   String
-  role        String
-  text        String
-  translation String?
-  grammarTip  String?
-  createdAt   DateTime     @default(now())
-  session     TutorSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  id           String       @id @default(cuid())
+  sessionId    String
+  role         String
+  text         String
+  translation  String?
+  grammarTip   String?
+  // ── Ruang Bicara (FS-10) ──
+  reading      String? // romaji/pinyin for ja/zh
+  clientTurnId String? // idempotency: user turn = id, assistant = `${id}:reply`
+  audioMs      Int?
+  ttsChars     Int? // only when DeepSeek TTS actually ran (browser TTS is free)
+  coach        Json?
+  model        String?
+  promptVersion String?
+  tokensIn     Int?
+  tokensOut    Int?
+  latencyMs    Int?
+  status       String       @default("complete") // complete | partial | aborted | failed
+  createdAt    DateTime     @default(now())
+  session      TutorSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, clientTurnId])
+  @@index([sessionId, createdAt])
 }
 
 model GrammarDetail {
