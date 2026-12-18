@@ -104,6 +104,7 @@ export interface JejakSceneResult {
   clue: {
     id: string;
     title: string;
+    titleEn?: string;
     titleJa?: string;
     body: Record<string, string>;
   } | null;
@@ -268,15 +269,19 @@ function sceneDto(
     chapterId: chapter.id,
     chapterSlug: chapter.slug,
     chapterTitle: chapter.title,
+    chapterTitleEn: chapter.titleEn,
     chapterNativeTitle: chapter.nativeTitle,
     chapterNo: chapter.chapterNo,
     sceneNo: scene.sceneNo,
     title: scene.title,
+    titleEn: scene.titleEn,
     nativeTitle: scene.nativeTitle,
     setting: scene.setting,
+    settingEn: scene.settingEn,
     settingJa: scene.settingJa,
     estimatedMinutes: scene.estimatedMinutes,
     hook: scene.hook,
+    hookEn: scene.hookEn,
     hookJa: scene.hookJa,
     languageCode: caseItem.languageCode,
     tier: caseItem.tier,
@@ -284,6 +289,7 @@ function sceneDto(
     caseId: caseItem.id,
     caseSlug: caseItem.slug,
     caseTitle: caseItem.title,
+    caseTitleEn: caseItem.titleTranslation.en,
     caseNativeTitle: caseItem.nativeTitle,
     palette: caseItem.palette,
     contentWarning: caseItem.contentWarning,
@@ -346,8 +352,10 @@ export const getJejakCaseProgress = cache(async function getJejakCaseProgress(
       slug: chapter.slug,
       chapterNo: chapter.chapterNo,
       title: chapter.title,
+      titleEn: chapter.titleEn,
       nativeTitle: chapter.nativeTitle,
       summary: chapter.summary,
+      summaryEn: chapter.summaryEn,
       summaryJa: chapter.summaryJa,
       completed: chapterCompleted,
       total: chapter.scenes.length,
@@ -362,6 +370,7 @@ export const getJejakCaseProgress = cache(async function getJejakCaseProgress(
           slug: scene.slug,
           sceneNo: scene.sceneNo,
           title: scene.title,
+          titleEn: scene.titleEn,
           nativeTitle: scene.nativeTitle,
           estimatedMinutes: scene.estimatedMinutes,
           completed: completed.has(scene.id),
@@ -388,8 +397,10 @@ export const getJejakCaseProgress = cache(async function getJejakCaseProgress(
     nativeTitle: caseItem.nativeTitle,
     titleTranslation: caseItem.titleTranslation,
     logline: caseItem.logline,
+    loglineEn: caseItem.loglineEn,
     loglineJa: caseItem.loglineJa,
     setting: caseItem.setting,
+    settingEn: caseItem.settingEn,
     settingJa: caseItem.settingJa,
     palette: caseItem.palette,
     contentWarning: caseItem.contentWarning,
@@ -399,6 +410,7 @@ export const getJejakCaseProgress = cache(async function getJejakCaseProgress(
     evidence: caseItem.evidence.map((item) => ({
       id: item.id,
       title: item.title,
+      titleEn: item.titleEn,
       titleJa: item.titleJa,
       body: item.body,
       sceneId: item.sceneId,
@@ -667,6 +679,7 @@ export async function getJejakArchive(userId: string): Promise<{
     slug: string;
     languageCode: string;
     title: string;
+    titleTranslation: JejakCase["titleTranslation"];
     nativeTitle: string;
     stars: number;
     completedAt: string | null;
@@ -694,6 +707,7 @@ export async function getJejakArchive(userId: string): Promise<{
         slug: caseItem.slug,
         languageCode: caseItem.languageCode,
         title: caseItem.title,
+        titleTranslation: caseItem.titleTranslation,
         nativeTitle: caseItem.nativeTitle,
         stars: deduction.stars,
         completedAt: row.completedAt?.toISOString() ?? null,
@@ -705,6 +719,7 @@ export async function getJejakArchive(userId: string): Promise<{
     slug: string;
     languageCode: string;
     title: string;
+    titleTranslation: JejakCase["titleTranslation"];
     nativeTitle: string;
     stars: number;
     completedAt: string | null;
@@ -926,6 +941,7 @@ export async function saveJejakSceneProgress(input: {
       clue: {
         id: found.scene.clue.id,
         title: found.scene.clue.title,
+        titleEn: found.scene.clue.titleEn,
         titleJa: found.scene.clue.titleJa,
         body: {
           id: found.scene.clue.body.id,

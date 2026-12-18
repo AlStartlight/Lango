@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import type { JejakCaseDto } from "@/lib/jejak/content";
 import { pickLocalizedText, toTextLocale } from "@/lib/i18n/locales";
-import type { JejakCopy } from "./copy";
+import { pickJejakField, type JejakCopy } from "./copy";
 
 interface DeductionResult {
   correct: boolean;
@@ -40,11 +40,15 @@ export function JejakDeduction({
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const textLocale = toTextLocale(lang);
-  const isJapaneseUi = textLocale === "ja";
-  const evidenceTitle = (item: { title: string; titleJa?: string }) =>
-    isJapaneseUi && item.titleJa ? item.titleJa : item.title;
-  const summary =
-    isJapaneseUi && caseFile.loglineJa ? caseFile.loglineJa : caseFile.logline;
+  const evidenceTitle = (item: {
+    title: string;
+    titleEn?: string;
+    titleJa?: string;
+  }) => pickJejakField({ id: item.title, en: item.titleEn, ja: item.titleJa }, textLocale);
+  const summary = pickJejakField(
+    { id: caseFile.logline, en: caseFile.loglineEn, ja: caseFile.loglineJa },
+    textLocale,
+  );
 
   const evidenceById = new Map(caseFile.evidence.map((item) => [item.id, item]));
   const timelineEvidence = timeline
@@ -95,11 +99,11 @@ export function JejakDeduction({
       });
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.data) {
-        throw new Error(payload?.error?.message ?? "Deduksi belum bisa dinilai.");
+        throw new Error(copy.deductionSaveError);
       }
       setResult(payload.data as DeductionResult);
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : "Deduksi belum bisa dinilai.");
+      setNotice(cause instanceof Error ? cause.message : copy.deductionSaveError);
     } finally {
       setSaving(false);
     }

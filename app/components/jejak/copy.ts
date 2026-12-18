@@ -1,3 +1,5 @@
+import { toTextLocale } from "@/lib/i18n/locales";
+
 export interface JejakCopy {
   title: string;
   tagline: string;
@@ -86,11 +88,16 @@ export interface JejakCopy {
   lockedScene: string;
   openCase: string;
   reviewNote: string;
+  audioUnavailable: string;
+  answerSaveError: string;
+  progressSaveError: string;
+  questClaimError: string;
+  deductionSaveError: string;
   skills: Record<string, string>;
 }
 
 const EN: JejakCopy = {
-  title: "Jejak Kota",
+  title: "City Trail",
   tagline: "Urban legends. Real language. One clue at a time.",
   beta: "Beta · original pilot",
   backToMap: "Back to map",
@@ -118,7 +125,7 @@ const EN: JejakCopy = {
   noArchiveBody:
     "Finish a case to collect its seal, evidence cards and cultural notes.",
   pilotUnavailable:
-    "Jejak Kota is currently available for Japanese (N5). Switch your learning language to Japanese to open the pilot.",
+    "City Trail is currently available for Japanese (N5). Switch your learning language to Japanese to open the pilot.",
   changeLanguage: "Change learning language",
   availability: "Available archives",
   available: "Available",
@@ -143,7 +150,7 @@ const EN: JejakCopy = {
   questScene: "Finish one scene",
   questCorrect: "Answer 8 questions correctly",
   questReview: "Review 5 cards",
-  questSceneBody: "Any Jejak Kota scene counts.",
+  questSceneBody: "Any City Trail scene counts.",
   questCorrectBody: "First or repeat attempts count today.",
   questReviewBody: "Open the Word Vault and review five due cards.",
   deduction: "Evidence board",
@@ -161,7 +168,7 @@ const EN: JejakCopy = {
   caseComplete: "Case sealed",
   caseCompleteBody:
     "You finished the pilot case. The archive is ready for the next story.",
-  backToJejak: "Back to Jejak Kota",
+  backToJejak: "Back to City Trail",
   contentWarning: "Content note",
   readAloud: "Read aloud",
   stop: "Stop",
@@ -183,6 +190,11 @@ const EN: JejakCopy = {
   openCase: "Open case",
   reviewNote:
     "Pilot content is in beta. Native-language, cultural and pedagogy review are pending.",
+  audioUnavailable: "Audio is not available yet. You can still read the text.",
+  answerSaveError: "The answer could not be evaluated. Please try again.",
+  progressSaveError: "Progress could not be saved. Please try again.",
+  questClaimError: "The reward could not be claimed yet. Please try again.",
+  deductionSaveError: "The deduction could not be evaluated. Please try again.",
   skills: {
     reading: "Reading",
     listening: "Listening",
@@ -284,6 +296,11 @@ const ID: JejakCopy = {
   openCase: "Buka berkas",
   reviewNote:
     "Konten pilot masih beta. Review bahasa, budaya, dan pedagogi belum selesai.",
+  audioUnavailable: "Audio belum tersedia. Teks tetap bisa dibaca.",
+  answerSaveError: "Jawaban belum bisa dinilai. Silakan coba lagi.",
+  progressSaveError: "Progres belum tersimpan. Silakan coba lagi.",
+  questClaimError: "Belum bisa mengklaim. Silakan coba lagi.",
+  deductionSaveError: "Deduksi belum bisa dinilai. Silakan coba lagi.",
   skills: {
     reading: "Membaca",
     listening: "Menyimak",
@@ -384,6 +401,11 @@ const JA: JejakCopy = {
   lockedScene: "前のシーンを先に完了してください。",
   openCase: "ファイルを開く",
   reviewNote: "パイロットコンテンツはベータです。言語・文化・教育のレビューは未完了です。",
+  audioUnavailable: "音声はまだ利用できません。テキストは読めます。",
+  answerSaveError: "答えを判定できませんでした。もう一度お試しください。",
+  progressSaveError: "進捗を保存できませんでした。もう一度お試しください。",
+  questClaimError: "まだ報酬を受け取れません。もう一度お試しください。",
+  deductionSaveError: "推理を判定できませんでした。もう一度お試しください。",
   skills: {
     reading: "読解",
     listening: "聴解",
@@ -397,4 +419,19 @@ export function jejakCopy(locale: string): JejakCopy {
   if (locale === "id") return ID;
   if (locale === "ja" || locale === "jp") return JA;
   return EN;
+}
+
+/**
+ * Selects an authored Jejak metadata string by UI locale. The case content
+ * stores Indonesian as the base value plus explicit English and Japanese
+ * variants; every other UI locale resolves to English.
+ */
+export function pickJejakField(
+  value: { id: string; en?: string; ja?: string },
+  locale: string,
+): string {
+  const textLocale = toTextLocale(locale);
+  if (textLocale === "ja") return value.ja?.trim() || value.id;
+  if (textLocale === "id") return value.id;
+  return value.en?.trim() || value.id;
 }

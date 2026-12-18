@@ -24,7 +24,7 @@ import {
 import { findJejakCaseBySlug } from "@/lib/jejak/content";
 import { getJejakCaseProgress } from "@/lib/jejak/progress";
 import { StoryArtwork } from "@/components/expedition/art";
-import { jejakCopy } from "@/components/jejak/copy";
+import { jejakCopy, pickJejakField } from "@/components/jejak/copy";
 
 export const dynamic = "force-dynamic";
 
@@ -55,12 +55,11 @@ export default async function JejakCasePage({
     context.user.id,
     caseItem,
   );
-  const caseTitle =
-    isJapaneseUi ? progress.titleTranslation.ja ?? progress.title : progress.title;
-  const caseLogline =
-    isJapaneseUi && progress.loglineJa ? progress.loglineJa : progress.logline;
-  const caseSetting =
-    isJapaneseUi && progress.settingJa ? progress.settingJa : progress.setting;
+  const caseTitle = pickLocalizedText(progress.titleTranslation, textLocale);
+  const caseLogline = pickJejakField(
+    { id: progress.logline, en: progress.loglineEn, ja: progress.loglineJa },
+    textLocale,
+  );
   const nextHref = !progress.completed && progress.nextScene
     ? `/${lang}/jejak/${progress.slug}/${progress.nextScene.slug}`
     : !progress.completed && progress.completedScenes >= progress.totalScenes
@@ -83,7 +82,7 @@ export default async function JejakCasePage({
       <section className="exp-card overflow-hidden">
         <div className="min-h-64 sm:min-h-80">
           <StoryArtwork
-            setting={`${caseSetting} night cafe`}
+            setting={`${progress.setting} night cafe`}
             worldId="ja-jejak"
             palette={progress.palette}
             variantSeed={progress.id}
@@ -181,7 +180,14 @@ export default async function JejakCasePage({
                       {!isJapaneseUi ? ` · ${chapter.nativeTitle}` : ""}
                     </p>
                     <h3 className="text-sm font-extrabold">
-                      {isJapaneseUi ? chapter.nativeTitle : chapter.title}
+                      {pickJejakField(
+                        {
+                          id: chapter.title,
+                          en: chapter.titleEn,
+                          ja: chapter.nativeTitle,
+                        },
+                        textLocale,
+                      )}
                     </h3>
                   </div>
                   <span className="text-[10px] font-extrabold text-exp-on-surface-variant">
@@ -189,9 +195,14 @@ export default async function JejakCasePage({
                   </span>
                 </div>
                 <p className="mt-1 text-[11px] font-medium leading-snug text-exp-on-surface-variant">
-                  {isJapaneseUi && chapter.summaryJa
-                    ? chapter.summaryJa
-                    : chapter.summary}
+                  {pickJejakField(
+                    {
+                      id: chapter.summary,
+                      en: chapter.summaryEn,
+                      ja: chapter.summaryJa,
+                    },
+                    textLocale,
+                  )}
                 </p>
                 <div className="mt-2 flex flex-col gap-1.5">
                   {chapter.scenes.map((scene) => {
@@ -223,7 +234,14 @@ export default async function JejakCasePage({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[12px] font-extrabold">
-                            {isJapaneseUi ? scene.nativeTitle : scene.title}
+                            {pickJejakField(
+                              {
+                                id: scene.title,
+                                en: scene.titleEn,
+                                ja: scene.nativeTitle,
+                              },
+                              textLocale,
+                            )}
                           </span>
                           <span className="block truncate text-[10px] font-semibold text-exp-on-surface-variant">
                             {isJapaneseUi ? "" : `${scene.nativeTitle} · `}
@@ -318,9 +336,10 @@ export default async function JejakCasePage({
                   }`}
                 >
                   {item.collected
-                    ? isJapaneseUi && item.titleJa
-                      ? item.titleJa
-                      : item.title
+                    ? pickJejakField(
+                        { id: item.title, en: item.titleEn, ja: item.titleJa },
+                        textLocale,
+                      )
                     : copy.locked}
                 </div>
               ))}

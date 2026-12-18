@@ -35,11 +35,11 @@ export function JejakQuestList({
       });
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.data) {
-        throw new Error(payload?.error?.message ?? "Belum bisa mengklaim.");
+        throw new Error(copy.questClaimError);
       }
       startTransition(() => router.refresh());
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Belum bisa mengklaim.");
+      setError(cause instanceof Error ? cause.message : copy.questClaimError);
     } finally {
       setBusy(null);
     }
