@@ -31,6 +31,7 @@ import { AmbienceProvider } from "./ambience/ambience-provider";
 import { AmbienceDock } from "./ambience/ambience-dock";
 import { AmbienceOverlay } from "./ambience/ambience-overlay";
 import { ambienceCopy } from "./ambience/ambience-copy";
+import { JapaneseGuide } from "./japanese-guide/japanese-guide";
 import type { ExpeditionHud } from "@/lib/story/expedition";
 
 export type ExpeditionSection =
@@ -146,6 +147,13 @@ export function ExpeditionShell({
     100,
     Math.round((hud.minutesToday / Math.max(1, hud.goalMinutes)) * 100),
   );
+  // Reader, vault, results, and practice own bottom action or feedback layers.
+  // Lift the guide trigger above them so it never covers a primary action.
+  const guideRaised =
+    active === "reader" ||
+    active === "vault" ||
+    active === "results" ||
+    active === "practice";
 
   const readerHref = `/${lang}/reader`;
 
@@ -422,6 +430,7 @@ export function ExpeditionShell({
           </div>
 
           <AmbienceOverlay />
+          <JapaneseGuide locale={lang} raised={guideRaised} />
           <AmbienceDock locale={lang} raised={active === "reader"} />
         </div>
       </div>

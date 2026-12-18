@@ -23,6 +23,7 @@
     "check:cambridge": "tsx scripts/curriculum/check-cambridge.ts",
     "test:locale": "tsx scripts/test-locales.ts",
     "test:speech": "tsx scripts/test-speech.ts",
+    "test:guide": "tsx scripts/guide/validate.ts",
     "content:publish": "tsx scripts/content/publish.ts",
     "content:stories:generate": "tsx scripts/story/generate.ts",
     "content:stories:pack": "tsx scripts/story/pack.ts",
