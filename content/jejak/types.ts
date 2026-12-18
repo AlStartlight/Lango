@@ -45,6 +45,8 @@ export interface JejakExercise {
 export interface JejakClue {
   id: string;
   title: string;
+  /** Judul bahasa Inggris; dipakai saat UI `en`. */
+  titleEn?: string;
   /** Judul bahasa Jepang; dipakai saat UI `jp`. */
   titleJa?: string;
   body: JejakText;
@@ -55,12 +57,18 @@ export interface JejakScene {
   slug: string;
   sceneNo: number;
   title: string;
+  /** Judul bahasa Inggris; dipakai saat UI `en`. */
+  titleEn?: string;
   nativeTitle: string;
   setting: string;
+  /** Lokasi bahasa Inggris; dipakai saat UI `en`. */
+  settingEn?: string;
   /** Lokasi bahasa Jepang; dipakai saat UI `jp`. */
   settingJa?: string;
   estimatedMinutes: number;
   hook: string;
+  /** Kalimat pemicu bahasa Inggris; dipakai saat UI `en`. */
+  hookEn?: string;
   /** Kalimat pemicu bahasa Jepang; dipakai saat UI `jp`. */
   hookJa?: string;
   lines: JejakLine[];
@@ -73,8 +81,12 @@ export interface JejakChapter {
   slug: string;
   chapterNo: number;
   title: string;
+  /** Judul bab bahasa Inggris; dipakai saat UI `en`. */
+  titleEn?: string;
   nativeTitle: string;
   summary: string;
+  /** Ringkasan bahasa Inggris; dipakai saat UI `en`. */
+  summaryEn?: string;
   /** Ringkasan bahasa Jepang; dipakai saat UI `jp`. */
   summaryJa?: string;
   scenes: JejakScene[];
@@ -83,6 +95,8 @@ export interface JejakChapter {
 export interface JejakEvidence {
   id: string;
   title: string;
+  /** Judul bahasa Inggris; dipakai saat UI `en`. */
+  titleEn?: string;
   /** Judul bahasa Jepang; dipakai saat UI `jp`. */
   titleJa?: string;
   body: JejakText;
@@ -92,6 +106,8 @@ export interface JejakEvidence {
 
 export interface JejakDeduction {
   prompt: string;
+  /** Pertanyaan bahasa Inggris; dipakai saat UI `en`. */
+  promptEn?: string;
   /** Pertanyaan bahasa Jepang; dipakai saat UI `jp`. */
   promptJa?: string;
   timeline: string[];
@@ -106,6 +122,8 @@ export interface JejakCharacter {
   name: string;
   nativeName: string;
   role: string;
+  /** Peran bahasa Inggris; dipakai saat UI `en`. */
+  roleEn?: string;
   /** Peran bahasa Jepang; dipakai saat UI `jp`. */
   roleJa?: string;
 }
@@ -113,6 +131,8 @@ export interface JejakCharacter {
 export interface JejakCultureNote {
   id: string;
   title: string;
+  /** Judul bahasa Inggris; dipakai saat UI `en`. */
+  titleEn?: string;
   /** Judul bahasa Jepang; dipakai saat UI `jp`. */
   titleJa?: string;
   body: JejakText;
@@ -138,9 +158,13 @@ export interface JejakCase {
   nativeTitle: string;
   titleTranslation: JejakText;
   logline: string;
+  /** Logline bahasa Inggris; dipakai saat UI `en`. */
+  loglineEn?: string;
   /** Logline bahasa Jepang; dipakai saat UI `jp`. */
   loglineJa?: string;
   setting: string;
+  /** Latar bahasa Inggris; dipakai saat UI `en`. */
+  settingEn?: string;
   /** Latar bahasa Jepang; dipakai saat UI `jp`. */
   settingJa?: string;
   palette: string;

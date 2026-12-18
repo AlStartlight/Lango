@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, ScrollText, Star, Trophy } from "lucide-react";
 import { getSessionContext } from "@/lib/auth/session";
-import { isUiLocale, toTextLocale } from "@/lib/i18n/locales";
+import { isUiLocale, pickLocalizedText, toTextLocale } from "@/lib/i18n/locales";
 import { getJejakArchive } from "@/lib/jejak/progress";
 import { jejakCopy } from "@/components/jejak/copy";
 
@@ -22,7 +22,8 @@ export default async function JejakArchivePage({
   if (!context) redirect(`/${lang}/sign-in`);
   const uiLocale = isUiLocale(lang) ? lang : "en";
   const copy = jejakCopy(uiLocale);
-  const isJapaneseUi = toTextLocale(uiLocale) === "ja";
+  const textLocale = toTextLocale(uiLocale);
+  const isJapaneseUi = textLocale === "ja";
   const archive = await getJejakArchive(context.user.id);
 
   return (
@@ -76,14 +77,14 @@ export default async function JejakArchivePage({
               className="exp-card group flex items-center gap-3 p-4 transition-transform hover:-translate-y-0.5"
             >
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-exp-primary-fixed text-lg font-extrabold text-exp-primary">
-                {item.nativeTitle.slice(0, 1)}
+                {pickLocalizedText(item.titleTranslation, textLocale).slice(0, 1)}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[10px] font-extrabold uppercase tracking-wide text-exp-outline">
                   {item.languageCode.toUpperCase()} · {item.stars}/3 {copy.stars}
                 </span>
                 <span className="mt-0.5 block truncate text-sm font-extrabold">
-                  {isJapaneseUi ? item.nativeTitle : item.title}
+                  {pickLocalizedText(item.titleTranslation, textLocale)}
                 </span>
                 {!isJapaneseUi ? (
                   <span className="block truncate text-[10px] font-semibold text-exp-on-surface-variant">

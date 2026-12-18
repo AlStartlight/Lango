@@ -191,7 +191,7 @@ Layout rules:
 
 ## Jejak Kota (Gamified Urban-Legend Cases)
 
-`/[lang]/jejak` is the gamified case-file layer. The sidebar entry **Jejak Kota** sits directly after **Peta Petualangan**; mobile uses the same drawer. It is intentionally a separate experience from the slice-of-life story reader, but reuses the expedition shell, tokens, typography and artwork registry.
+`/[lang]/jejak` is the gamified case-file layer. The sidebar entry sits directly after **Peta Petualangan**; mobile uses the same drawer. It is intentionally a separate experience from the slice-of-life story reader, but reuses the expedition shell, tokens, typography and artwork registry. The English label and hub title are **City Trail**; Indonesian keeps **Jejak Kota** and Japanese uses **街の足跡**. English hub, back-link, quest, and pilot-availability copy use **City Trail** consistently.
 
 - **Surfaces.** Hub (`/jejak`), case map (`/jejak/[caseId]`), scene player (`/jejak/[caseId]/[sceneId]`), evidence board (`/jejak/[caseId]/bukti`), archive (`/jejak/arsip`).
 - **Hub.** Beta pill, case hero with local artwork, active-file progress, hearts/streak/XP/level stat cards, chapter/scene rail, daily-quest card with claim buttons, archive summary, and an honest 13-language availability list (only `ja` is open in the pilot).
@@ -202,6 +202,7 @@ Layout rules:
 - **Visual rules.** `--exp-*` tokens only; `.exp-card`, `.exp-pill`, `.exp-progress`, `.exp-btn`, `.exp-answer`. The case identity is archive paper, ink, seals and evidence cards—not a second palette. Avoid `text-base` (legacy `--color-base` sets the text colour); use `text-[16px]`.
 - **Artwork.** Reuse local `public/images/stitch/**` through `StoryArtwork`; pass a fixed-height wrapper (`h-56`, `h-64`, etc.). Do not use `absolute inset-0` on `StoryArtwork` itself: the component has a `relative` base and the conflicting class can collapse the image to height 0.
 - **Honesty.** Pilot is beta; every surface carries the pending native/cultural/pedagogy review note. The hub only marks a language available when a case exists. The deduction is a learning assessment, not a factual claim about a real urban legend.
+- **Metadata localization.** Case metadata carries explicit English variants (`loglineEn`, `titleEn`, `summaryEn`, `settingEn`, `hookEn`, evidence/clue `titleEn`, role/culture-note `titleEn`) next to the Indonesian base and Japanese variants. Hub, case, player, deduction board, and archive select by the URL locale via `pickJejakField`; English must never fall back to Indonesian metadata. Japanese target-language dialogue and native titles remain visible as learning content.
 - **Accessibility.** 44px controls, keyboard A–D / Enter, visible focus, `aria-pressed` on choices/tokens, `aria-live` feedback, no timer, no jumpscare, content note visible before the case.
 
 Reference screenshots: `docs/assets/jejak-hub.png`, `jejak-player.png`, `jejak-case.png`, `jejak-archive.png`, `jejak-mobile-hub.png`, `jejak-mobile-player.png`.
@@ -221,6 +222,17 @@ A device-local atmosphere for the learner workspace: falling sakura, snowfall, d
 - **Performance & a11y.** Layers are `aria-hidden` and `pointer-events-none`; the canvas pauses when the tab is hidden, caps DPR at 2, and prints hidden. Sound state is announced with icon + text, never colour alone.
 
 Reference screenshots: `docs/assets/ambience-learn-day.png`, `ambience-learn-night.png`, `ambience-learn-rain.png`, `ambience-learn-snow.png`, `ambience-dock.png`, `ambience-settings.png`, `ambience-mobile.png`.
+
+## Japanese Grammar Guide (Panduan Jepang)
+
+Every learner surface inside `ExpeditionShell` exposes one shared Japanese grammar guide at the bottom-left. It is mounted once in the shell, so the eight named menus and all their subpages get the same entry point without page-level duplication.
+
+- **Component:** `app/components/expedition/japanese-guide/japanese-guide.tsx` renders a Base UI dialog with six tabs — Hiragana, Kanji, Kosakata, Kalimat, Paragraf, and Tata Bahasa. Content, copy, and types live beside it in `guide-content.ts`, `guide-copy.ts`, and `guide-types.ts`.
+- **Context-aware defaults:** the opening tab follows the current menu — Peta Petualangan and Latihan & Kuis open Tata Bahasa, Jejak Kota opens Kanji, Brankas Kata opens Kosakata, Cerita Interaktif and Perpustakaan Cerita open Paragraf, while Ruang Bicara and Visa Kerja open Kalimat. The user can switch tabs freely.
+- **Placement:** the trigger uses `fixed left-4`, shifting to `lg:left-[19rem]` so the 18rem desktop sidebar cannot cover it, and is raised above the bottom action/feedback layers on reader, vault, results, and practice pages. The mobile dialog constrains its grid to one column (`grid-cols-1` plus `min-w-0`) so the six-tab strip scrolls inside the dialog instead of widening it. It must not overlap the reader’s mobile action bar or the ambience dock (bottom-right).
+- **Content:** Indonesian, English, and Japanese explanations with Japanese examples, hiragana readings, and romaji. Hiragana charts cover 46 basic and 25 voiced characters; kanji, counters, particles, paragraph samples, and N5–N4 patterns are reference material, not a replacement for the graded curriculum.
+- **Visual rules:** `--exp-*` tokens only, `.exp-card` surfaces, 44px trigger and close controls, `.script-jpan` with `lang="ja"` for all Japanese text, enumerated tab labels, and an explicit close label. The dialog uses the shared `DialogContent` with a custom higher overlay z-index so the ambience dock cannot sit above it.
+- **Content changes:** run `npm run test:guide`; the validator checks all six tabs, localized text completeness, 46/25 kana coverage, required reference entries, and example structure.
 
 ## Visa Kerja (Interview Practice)
 

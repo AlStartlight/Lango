@@ -32,15 +32,19 @@ export interface JejakSceneDto {
   chapterId: string;
   chapterSlug: string;
   chapterTitle: string;
+  chapterTitleEn?: string;
   chapterNativeTitle: string;
   chapterNo: number;
   sceneNo: number;
   title: string;
+  titleEn?: string;
   nativeTitle: string;
   setting: string;
+  settingEn?: string;
   settingJa?: string;
   estimatedMinutes: number;
   hook: string;
+  hookEn?: string;
   hookJa?: string;
   languageCode: string;
   tier: string;
@@ -48,6 +52,7 @@ export interface JejakSceneDto {
   caseId: string;
   caseSlug: string;
   caseTitle: string;
+  caseTitleEn?: string;
   caseNativeTitle: string;
   palette: string;
   contentWarning: JejakText;
@@ -83,8 +88,10 @@ export interface JejakCaseDto {
   nativeTitle: string;
   titleTranslation: JejakText;
   logline: string;
+  loglineEn?: string;
   loglineJa?: string;
   setting: string;
+  settingEn?: string;
   settingJa?: string;
   palette: string;
   contentWarning: JejakText;
@@ -95,8 +102,10 @@ export interface JejakCaseDto {
     slug: string;
     chapterNo: number;
     title: string;
+    titleEn?: string;
     nativeTitle: string;
     summary: string;
+    summaryEn?: string;
     summaryJa?: string;
     completed: number;
     total: number;
@@ -106,6 +115,7 @@ export interface JejakCaseDto {
       slug: string;
       sceneNo: number;
       title: string;
+      titleEn?: string;
       nativeTitle: string;
       estimatedMinutes: number;
       completed: boolean;
@@ -115,6 +125,7 @@ export interface JejakCaseDto {
   evidence: Array<{
     id: string;
     title: string;
+    titleEn?: string;
     titleJa?: string;
     body: JejakText;
     sceneId: string;
@@ -127,6 +138,7 @@ export interface JejakCaseDto {
   collectedClues: Array<{
     id: string;
     title: string;
+    titleEn?: string;
     titleJa?: string;
     body: JejakText;
   }>;

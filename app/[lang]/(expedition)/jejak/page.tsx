@@ -27,7 +27,7 @@ import {
 import { findJejakCaseForLanguage } from "@/lib/jejak/content";
 import { getJejakHub } from "@/lib/jejak/progress";
 import { StoryArtwork } from "@/components/expedition/art";
-import { jejakCopy } from "@/components/jejak/copy";
+import { jejakCopy, pickJejakField } from "@/components/jejak/copy";
 import { JejakQuestList } from "@/components/jejak/quest-list";
 
 export const dynamic = "force-dynamic";
@@ -63,12 +63,15 @@ export default async function JejakPage({
     goalMinutes: context.user.dailyGoalMinutes,
   });
   const active = data.case;
-  const activeTitle =
-    active && isJapaneseUi ? active.titleTranslation.ja ?? active.title : active?.title;
-  const activeLogline =
-    active && isJapaneseUi && active.loglineJa ? active.loglineJa : active?.logline;
-  const activeSetting =
-    active && isJapaneseUi && active.settingJa ? active.settingJa : active?.setting;
+  const activeTitle = active
+    ? pickLocalizedText(active.titleTranslation, textLocale)
+    : undefined;
+  const activeLogline = active
+    ? pickJejakField(
+        { id: active.logline, en: active.loglineEn, ja: active.loglineJa },
+        textLocale,
+      )
+    : undefined;
   const nextHref =
     active?.nextScene
       ? `/${lang}/jejak/${active.slug}/${active.nextScene.slug}`
@@ -126,7 +129,7 @@ export default async function JejakPage({
             <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="min-h-56 lg:min-h-72">
                 <StoryArtwork
-                  setting={`${activeSetting} night cafe`}
+                  setting={`${active.setting} night cafe`}
                   worldId="ja-jejak"
                   palette={active.palette}
                   variantSeed={active.id}
@@ -246,7 +249,14 @@ export default async function JejakPage({
                           {!isJapaneseUi ? ` · ${chapter.nativeTitle}` : ""}
                         </p>
                         <h3 className="mt-0.5 text-sm font-extrabold">
-                          {isJapaneseUi ? chapter.nativeTitle : chapter.title}
+                          {pickJejakField(
+                            {
+                              id: chapter.title,
+                              en: chapter.titleEn,
+                              ja: chapter.nativeTitle,
+                            },
+                            textLocale,
+                          )}
                         </h3>
                       </div>
                       <span className="text-[10px] font-extrabold text-exp-on-surface-variant">
@@ -254,9 +264,14 @@ export default async function JejakPage({
                       </span>
                     </div>
                     <p className="mt-1 text-[11px] font-medium leading-snug text-exp-on-surface-variant">
-                      {isJapaneseUi && chapter.summaryJa
-                        ? chapter.summaryJa
-                        : chapter.summary}
+                      {pickJejakField(
+                        {
+                          id: chapter.summary,
+                          en: chapter.summaryEn,
+                          ja: chapter.summaryJa,
+                        },
+                        textLocale,
+                      )}
                     </p>
                     <div className="mt-2 flex flex-col gap-1.5">
                       {chapter.scenes.map((scene) => {
@@ -289,7 +304,14 @@ export default async function JejakPage({
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-[12px] font-extrabold">
-                                {isJapaneseUi ? scene.nativeTitle : scene.title}
+                                {pickJejakField(
+                                  {
+                                    id: scene.title,
+                                    en: scene.titleEn,
+                                    ja: scene.nativeTitle,
+                                  },
+                                  textLocale,
+                                )}
                               </span>
                               <span className="block truncate text-[10px] font-semibold text-exp-on-surface-variant">
                                 {isJapaneseUi ? "" : `${scene.nativeTitle} · `}

@@ -17,6 +17,41 @@ function hasJapanese(value: { ja?: string }): boolean {
   return typeof value.ja === "string" && value.ja.trim().length > 0;
 }
 
+function assertEnglishCase(caseItem: (typeof JEJAK_CASES)[number]) {
+  const prefix = `${caseItem.id}`;
+  assert(Boolean(caseItem.titleTranslation.en?.trim()), `${prefix}: titleTranslation.en required`);
+  assert(Boolean(caseItem.loglineEn?.trim()), `${prefix}: loglineEn required`);
+  assert(Boolean(caseItem.settingEn?.trim()), `${prefix}: settingEn required`);
+  assert(Boolean(caseItem.contentWarning.en?.trim()), `${prefix}: content warning en required`);
+  for (const character of caseItem.characters) {
+    assert(Boolean(character.roleEn?.trim()), `${character.id}: roleEn required`);
+  }
+  for (const note of caseItem.cultureNotes) {
+    assert(Boolean(note.titleEn?.trim()), `${note.id}: titleEn required`);
+    assert(Boolean(note.body.en?.trim()), `${note.id}: body en required`);
+  }
+  for (const item of caseItem.vocabulary) {
+    assert(Boolean(item.gloss.en?.trim()), `${item.term}: gloss en required`);
+  }
+  for (const evidence of caseItem.evidence) {
+    assert(Boolean(evidence.titleEn?.trim()), `${evidence.id}: titleEn required`);
+    assert(Boolean(evidence.body.en?.trim()), `${evidence.id}: body en required`);
+  }
+  assert(Boolean(caseItem.deduction.promptEn?.trim()), `${prefix}: deduction promptEn required`);
+  assert(Boolean(caseItem.deduction.explanation.en?.trim()), `${prefix}: deduction explanation en required`);
+  for (const chapter of caseItem.chapters) {
+    assert(Boolean(chapter.titleEn?.trim()), `${chapter.id}: titleEn required`);
+    assert(Boolean(chapter.summaryEn?.trim()), `${chapter.id}: summaryEn required`);
+    for (const scene of chapter.scenes) {
+      assert(Boolean(scene.titleEn?.trim()), `${scene.id}: titleEn required`);
+      assert(Boolean(scene.settingEn?.trim()), `${scene.id}: settingEn required`);
+      assert(Boolean(scene.hookEn?.trim()), `${scene.id}: hookEn required`);
+      assert(Boolean(scene.clue.titleEn?.trim()), `${scene.clue.id}: titleEn required`);
+      assert(Boolean(scene.clue.body.en?.trim()), `${scene.clue.id}: body en required`);
+    }
+  }
+}
+
 function assertJapaneseCase(caseItem: (typeof JEJAK_CASES)[number]) {
   const prefix = `${caseItem.id}`;
   assert(Boolean(caseItem.loglineJa?.trim()), `${prefix}: loglineJa required`);
@@ -126,6 +161,7 @@ for (const caseItem of JEJAK_CASES) {
   for (const id of caseItem.deduction.timeline) {
     assert(evidenceIds.has(id), `${caseItem.id}: timeline evidence ${id} missing`);
   }
+  assertEnglishCase(caseItem);
   if (caseItem.languageCode === "ja") {
     assertJapaneseCase(caseItem);
   }

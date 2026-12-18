@@ -244,7 +244,7 @@ export interface ExpeditionCopy {
 
 const EN: ExpeditionCopy = {
   map: "Adventure Map",
-  jejak: "Jejak Kota",
+  jejak: "City Trail",
   jejakTip: "Urban legend cases",
   interactive: "Interactive Story",
   practice: "Practice & Quiz",

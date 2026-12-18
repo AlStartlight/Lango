@@ -21,7 +21,7 @@ import type { JejakSceneDto } from "@/lib/jejak/content";
 import { StoryArtwork } from "@/components/expedition/art";
 import { useSpeech, useSpeechGender } from "@/lib/use-speech";
 import { toSpeechLocale, toTextLocale, pickLocalizedText } from "@/lib/i18n/locales";
-import type { JejakCopy } from "./copy";
+import { pickJejakField, type JejakCopy } from "./copy";
 
 type Phase = "story" | "practice" | "complete";
 
@@ -44,6 +44,7 @@ interface SceneResult {
   clue: {
     id: string;
     title: string;
+    titleEn?: string;
     titleJa?: string;
     body: Record<string, string>;
   } | null;
@@ -65,10 +66,18 @@ export function JejakPlayer({
   const speechLocale = toSpeechLocale(scene.languageCode);
   const textLocale = toTextLocale(lang);
   const isJapaneseUi = textLocale === "ja";
-  const sceneTitle = isJapaneseUi ? scene.nativeTitle : scene.title;
-  const sceneSetting =
-    isJapaneseUi && scene.settingJa ? scene.settingJa : scene.setting;
-  const sceneHook = isJapaneseUi && scene.hookJa ? scene.hookJa : scene.hook;
+  const sceneTitle = pickJejakField(
+    { id: scene.title, en: scene.titleEn, ja: scene.nativeTitle },
+    textLocale,
+  );
+  const sceneSetting = pickJejakField(
+    { id: scene.setting, en: scene.settingEn, ja: scene.settingJa },
+    textLocale,
+  );
+  const sceneHook = pickJejakField(
+    { id: scene.hook, en: scene.hookEn, ja: scene.hookJa },
+    textLocale,
+  );
   const [lineIndex, setLineIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("story");
   const [exerciseIndex, setExerciseIndex] = useState(0);
@@ -113,16 +122,16 @@ export function JejakPlayer({
         onEnd: () => setSpeaking(null),
         onError: () => {
           setSpeaking(null);
-          setNotice("Audio belum tersedia. Teks tetap bisa dibaca.");
+          setNotice(copy.audioUnavailable);
         },
       });
       if (!response.ok) {
-        setNotice("Audio belum tersedia. Teks tetap bisa dibaca.");
+        setNotice(copy.audioUnavailable);
         return;
       }
       setSpeaking(id);
     },
-    [cancelSpeech, speakText, speechLocale, speaking, voiceGender],
+    [cancelSpeech, copy.audioUnavailable, speakText, speechLocale, speaking, voiceGender],
   );
 
   const startPractice = () => {
@@ -158,14 +167,14 @@ export function JejakPlayer({
       });
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.data) {
-        throw new Error(payload?.error?.message ?? "Jawaban belum bisa dinilai.");
+        throw new Error(copy.answerSaveError);
       }
       const data = payload.data as AttemptFeedback;
       setFeedback(data);
       setHearts((value) => data.hearts ?? value);
       setCalmMode(Boolean(data.calmMode));
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : "Jawaban belum bisa dinilai.");
+      setNotice(cause instanceof Error ? cause.message : copy.answerSaveError);
     } finally {
       setSaving(false);
     }
@@ -203,13 +212,13 @@ export function JejakPlayer({
       });
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.data) {
-        throw new Error(payload?.error?.message ?? "Progres belum tersimpan.");
+        throw new Error(copy.progressSaveError);
       }
       setResult(payload.data as SceneResult);
       setHearts((value) => (payload.data as SceneResult).hearts ?? value);
       setPhase("complete");
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : "Progres belum tersimpan.");
+      setNotice(cause instanceof Error ? cause.message : copy.progressSaveError);
     } finally {
       setSaving(false);
     }
@@ -247,7 +256,7 @@ export function JejakPlayer({
       <section className="exp-card overflow-hidden">
         <div className="min-h-44 sm:min-h-56">
           <StoryArtwork
-            setting={`${sceneSetting} night cafe`}
+            setting={`${scene.setting} night cafe`}
             worldId="ja-jejak"
             palette={scene.palette}
             variantSeed={scene.id}
@@ -257,7 +266,15 @@ export function JejakPlayer({
             <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-exp-inverse-surface/85 via-exp-inverse-surface/10 to-transparent p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-exp-inverse-surface/80 px-2.5 py-1 text-[10px] font-extrabold text-exp-inverse-on-surface backdrop-blur">
-                  {copy.chapter} {scene.chapterNo} · {scene.chapterNativeTitle}
+                  {copy.chapter} {scene.chapterNo} ·{" "}
+                  {pickJejakField(
+                    {
+                      id: scene.chapterTitle,
+                      en: scene.chapterTitleEn,
+                      ja: scene.chapterNativeTitle,
+                    },
+                    textLocale,
+                  )}
                 </span>
                 <span className="rounded-full bg-exp-secondary-fixed px-2.5 py-1 text-[10px] font-extrabold text-exp-secondary">
                   {scene.sceneNo}/{scene.totalScenes} {copy.scene}
@@ -639,9 +656,16 @@ export function JejakPlayer({
               {copy.clueUnlocked}
             </p>
             <h2 className="mt-1 text-2xl font-extrabold">
-              {isJapaneseUi && result.clue?.titleJa
-                ? result.clue.titleJa
-                : result.clue?.title}
+              {result.clue
+                ? pickJejakField(
+                    {
+                      id: result.clue.title,
+                      en: result.clue.titleEn,
+                      ja: result.clue.titleJa,
+                    },
+                    textLocale,
+                  )
+                : null}
             </h2>
             <p className="mt-2 text-sm font-medium leading-relaxed text-exp-on-surface-variant">
               {result.clue

@@ -26,8 +26,11 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
   },
   logline:
     "Aoi mendengar pesanan “itsumo no” pukul 03.03 di kedai yang sudah tutup. Buku catatan merah neneknya menyimpan janji yang belum selesai.",
+  loglineEn:
+    "Aoi hears an order for “the usual” at 3:03 a.m. in a café that has already closed. Her grandmother's red notebook holds a promise left unfinished.",
   loglineJa: "Aoiは閉店後の午前三時三分に、「いつもの」という注文を聞きました。祖母の赤いノートには、まだ果たされていない約束が残っていました。",
   setting: "Kedai Komorebi, Sendai — malam musim panas",
+  settingEn: "Komorebi Café, Sendai — a summer night",
   settingJa: "仙台の喫茶店「こもれび」—夏の夜",
   palette: "#4C3B6B",
   contentWarning: {
@@ -43,6 +46,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       name: "Aoi",
       nativeName: "ササキ・アオイ",
       role: "Penjaga kedai sementara",
+      roleEn: "Temporary caretaker of the café",
       roleJa: "店を任された孫",
     },
     {
@@ -50,6 +54,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       name: "Sato",
       nativeName: "佐藤さん",
       role: "Pelanggan tetap selama 40 tahun",
+      roleEn: "Regular customer for 40 years",
       roleJa: "四十年通う常連客",
     },
     {
@@ -57,6 +62,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       name: "Fumiko",
       nativeName: "フミコさん",
       role: "Nenek Aoi, pemilik kedai",
+      roleEn: "Aoi's grandmother and the café's owner",
       roleJa: "Aoiの祖母で、店の持ち主",
     },
     {
@@ -64,6 +70,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       name: "Michiko",
       nativeName: "ミチコさん",
       role: "Tamu berjaket biru",
+      roleEn: "Guest in a blue coat",
       roleJa: "青いコートの客",
     },
   ],
@@ -71,6 +78,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-culture-kissaten",
       title: "Kissaten dan pelanggan tetap",
+      titleEn: "Kissaten and Regular Customers",
       titleJa: "喫茶店と常連客",
       body: {
         id: "Kissaten adalah kedai kopi tradisional Jepang. Pelanggan tetap sering punya pesanan yang tidak perlu diucapkan lagi—cukup “itsumo no” (yang biasa). Hubungan seperti ini adalah bagian dari kehangatan kedai, bukan sekadar transaksi.",
@@ -83,6 +91,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-culture-303",
       title: "Pukul 03.03",
+      titleEn: "3:03 a.m.",
       titleJa: "午前三時三分",
       body: {
         id: "Dalam cerita ini, pukul 03.03 adalah waktu janji lama. Angka ini sengaja dipakai sebagai jangkar misteri, bukan sebagai kepercayaan atau ritual nyata.",
@@ -111,9 +120,12 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       slug: "bab-1",
       chapterNo: 1,
       title: "Pintu yang Terbuka",
+      titleEn: "The Open Door",
       nativeTitle: "開いたドア",
       summary:
         "Aoi menutup kedai, lalu mendengar bel pintu pukul 03.03. Tidak ada siapa pun di luar—hanya buku catatan merah yang menulis pesanan.",
+      summaryEn:
+        "Aoi closes the café, then hears the doorbell at 3:03 a.m. No one is outside—only a red notebook with an order written inside.",
       summaryJa: "Aoiが店を閉めると、午前三時三分にドアのベルが鳴りました。外にはだれもいません。カウンターには、注文が書かれた赤いノートがありました。",
       scenes: [
         {
@@ -121,11 +133,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s1",
           sceneNo: 1,
           title: "Bel di Malam Hari",
+          titleEn: "The Bell at Night",
           nativeTitle: "夜のベル",
           setting: "Kedai Komorebi, pukul 23.00",
+          settingEn: "Komorebi Café, 11:00 p.m.",
           settingJa: "こもれび、二十三時",
           estimatedMinutes: 5,
           hook: "Aoi sudah membalik papan “tutup” ketika bel pintu berbunyi.",
+          hookEn: "Aoi has already flipped the sign to “closed” when the doorbell rings.",
           hookJa: "Aoiが「閉店」の札を返したとき、ドアのベルが鳴りました。",
           lines: [
             {
@@ -220,6 +235,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue1",
             title: "Bel tanpa tamu",
+            titleEn: "A Bell Without a Guest",
             titleJa: "客のいないベル",
             body: {
               id: "Bel pintu berbunyi pukul 23.00, tetapi tidak ada orang di luar.",
@@ -233,11 +249,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s2",
           sceneNo: 2,
           title: "Buku Catatan Merah",
+          titleEn: "The Red Notebook",
           nativeTitle: "赤いノート",
           setting: "Konter kedai",
+          settingEn: "The café counter",
           settingJa: "店のカウンター",
           estimatedMinutes: 5,
           hook: "Di atas konter ada buku catatan merah yang tidak biasa.",
+          hookEn: "An unfamiliar red notebook sits on the counter.",
           hookJa: "カウンターの上に、見慣れない赤いノートがありました。",
           lines: [
             {
@@ -330,6 +349,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue2",
             title: "Pesanan di buku merah",
+            titleEn: "The Order in the Red Notebook",
             titleJa: "赤いノートの注文",
             body: {
               id: "Pesanan “itsumo no” tertulis di buku merah milik nenek.",
@@ -343,11 +363,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s3",
           sceneNo: 3,
           title: "Foto 1994",
+          titleEn: "The 1994 Photograph",
           nativeTitle: "一九九四年の写真",
           setting: "Meja arsip di belakang konter",
+          settingEn: "The filing desk behind the counter",
           settingJa: "カウンターの後ろの整理机",
           estimatedMinutes: 5,
           hook: "Di antara halaman buku, Aoi menemukan foto lama.",
+          hookEn: "Between the pages, Aoi finds an old photograph.",
           hookJa: "ページの間に、Aoiは古い写真を見つけました。",
           lines: [
             {
@@ -442,6 +465,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue3",
             title: "Foto 1994",
+            titleEn: "The 1994 Photograph",
             titleJa: "一九九四年の写真",
             body: {
               id: "Foto 1994 menunjukkan nenek dan perempuan berjaket biru; di belakangnya tertulis 03.03.",
@@ -457,9 +481,12 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       slug: "bab-2",
       chapterNo: 2,
       title: "Pesanan yang Tidak Ada",
+      titleEn: "The Order That Wasn't There",
       nativeTitle: "ない注文",
       summary:
         "Aoi bertanya kepada Sato tentang “itsumo no” dan mencoba membuatnya. Bel berbunyi lagi, dan sebuah catatan kecil muncul di depan pintu.",
+      summaryEn:
+        "Aoi asks Sato about “the usual” and tries to make it. The bell rings again, and a small note appears at the door.",
       summaryJa: "Aoiは佐藤さんに「いつもの」について聞き、作ってみます。またベルが鳴り、ドアの前に小さな紙が現れました。",
       scenes: [
         {
@@ -467,11 +494,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s4",
           sceneNo: 4,
           title: "Kata-Kata Sato",
+          titleEn: "Sato's Words",
           nativeTitle: "佐藤さんの話",
           setting: "Meja dekat jendela, sore hari",
+          settingEn: "The window seat, late afternoon",
           settingJa: "窓ぎわの席、夕方",
           estimatedMinutes: 5,
           hook: "Sato, pelanggan tetap selama empat puluh tahun, mengenali kata itu.",
+          hookEn: "Sato, a regular for forty years, recognizes the phrase.",
           hookJa: "四十年の常連、佐藤さんがその言葉を覚えていました。",
           lines: [
             {
@@ -562,6 +592,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue4",
             title: "Kesaksian Sato",
+            titleEn: "Sato's Testimony",
             titleJa: "佐藤さんの証言",
             body: {
               id: "Sato tahu “itsumo no” adalah blend lama; perempuan berjaket biru datang setiap tahun.",
@@ -575,11 +606,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s5",
           sceneNo: 5,
           title: "Aroma yang Dikenali",
+          titleEn: "The Scent She Knew",
           nativeTitle: "懐かしい匂い",
           setting: "Dapur kedai",
+          settingEn: "The café kitchen",
           settingJa: "店の厨房",
           estimatedMinutes: 5,
           hook: "Aoi mengikuti resep lama dan tiba-tiba mengenali aromanya.",
+          hookEn: "Aoi follows the old recipe and suddenly recognizes the scent.",
           hookJa: "Aoiは古いレシピ通りに作り、ふと懐かしい香りに気づきました。",
           lines: [
             {
@@ -671,6 +705,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue5",
             title: "Aroma lama",
+            titleEn: "An Old Scent",
             titleJa: "昔の香り",
             body: {
               id: "Aoi membuat blend lama dan mengenali aromanya dari masa kecil; bel berbunyi lagi.",
@@ -684,11 +719,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s6",
           sceneNo: 6,
           title: "Catatan di Depan Pintu",
+          titleEn: "The Note at the Door",
           nativeTitle: "ドアの前の紙",
           setting: "Depan kedai, malam",
+          settingEn: "In front of the café, night",
           settingJa: "店の前、夜",
           estimatedMinutes: 5,
           hook: "Tidak ada tamu, tetapi ada selembar kertas di depan pintu.",
+          hookEn: "There is no guest, but a single sheet of paper lies in front of the door.",
           hookJa: "客はいませんが、ドアの前に紙が一枚ありました。",
           lines: [
             {
@@ -779,6 +817,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue6",
             title: "Janji tahun depan",
+            titleEn: "The Promise for Next Year",
             titleJa: "来年の約束",
             body: {
               id: "Catatan di depan pintu: “Tahun depan juga aku akan datang pukul 03.03.”",
@@ -794,9 +833,12 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
       slug: "bab-3",
       chapterNo: 3,
       title: "Nama di Halaman Terakhir",
+      titleEn: "The Name on the Last Page",
       nativeTitle: "最後のページの名前",
       summary:
         "Surat di halaman terakhir mengungkap janji lama. Aoi menunggu di kedai sampai pukul 03.03 dan akhirnya bertemu Michiko.",
+      summaryEn:
+        "A letter on the last page reveals an old promise. Aoi waits at the café until 3:03 a.m. and finally meets Michiko.",
       summaryJa: "最後のページの手紙が、昔の約束を明かします。Aoiは店で午前三時三分まで待ち、ついにミチコさんに会いました。",
       scenes: [
         {
@@ -804,11 +846,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s7",
           sceneNo: 7,
           title: "Surat di Halaman Terakhir",
+          titleEn: "The Letter on the Last Page",
           nativeTitle: "最後のページの手紙",
           setting: "Meja arsip, tengah malam",
+          settingEn: "The filing desk, midnight",
           settingJa: "整理机、真夜中",
           estimatedMinutes: 6,
           hook: "Di halaman terakhir buku merah, ada surat yang belum pernah dikirim.",
+          hookEn: "On the last page of the red notebook is a letter that was never sent.",
           hookJa: "赤いノートの最後のページに、出していない手紙がありました。",
           lines: [
             {
@@ -903,6 +948,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue7",
             title: "Surat Michiko",
+            titleEn: "Michiko's Letter",
             titleJa: "ミチコさんの手紙",
             body: {
               id: "Surat untuk Fumiko: penulis menyesal tidak datang dan ingin minum kopi itu lagi.",
@@ -916,11 +962,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s8",
           sceneNo: 8,
           title: "Janji di Ruang Rumah Sakit",
+          titleEn: "A Promise in the Hospital Room",
           nativeTitle: "病院の約束",
           setting: "Rumah sakit, keesokan hari",
+          settingEn: "The hospital, the next day",
           settingJa: "病院、翌日",
           estimatedMinutes: 5,
           hook: "Nenek membuka rahasia di balik surat dan foto itu.",
+          hookEn: "Grandma reveals the secret behind the letter and the photograph.",
           hookJa: "おばあちゃんが、手紙と写真の秘密を話しました。",
           lines: [
             {
@@ -1007,6 +1056,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue8",
             title: "Janji Fumiko dan Michiko",
+            titleEn: "Fumiko and Michiko's Promise",
             titleJa: "ふみことミチコの約束",
             body: {
               id: "Nenek menjelaskan bahwa Michiko adalah pengirim surat; mereka berjanji bertemu setiap 03.03.",
@@ -1020,11 +1070,14 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           slug: "s9",
           sceneNo: 9,
           title: "Tamu Jam Tiga",
+          titleEn: "The Three A.M. Guest",
           nativeTitle: "午前三時のお客さん",
           setting: "Kedai Komorebi, pukul 03.03",
+          settingEn: "Komorebi Café, 3:03 a.m.",
           settingJa: "こもれび、午前三時三分",
           estimatedMinutes: 6,
           hook: "Aoi menunggu sampai bel berbunyi untuk terakhir kalinya.",
+          hookEn: "Aoi waits until the bell rings one last time.",
           hookJa: "Aoiは最後にもう一度ベルが鳴るまで待ちました。",
           lines: [
             {
@@ -1119,6 +1172,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
           clue: {
             id: "jejak-ja-sanji-clue9",
             title: "Tamu yang kembali",
+            titleEn: "The Guest Who Came Back",
             titleJa: "帰ってきた客",
             body: {
               id: "Michiko datang pukul 03.03; Aoi menyambutnya dengan “itsumo no” dan Michiko merasa pulang.",
@@ -1134,6 +1188,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev1",
       title: "Bel pukul 23.00",
+      titleEn: "The Bell at 11:00 p.m.",
       titleJa: "二十三時のベル",
       body: {
         id: "Bel pintu berbunyi, tetapi tidak ada tamu di luar.",
@@ -1146,6 +1201,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev2",
       title: "Buku catatan merah",
+      titleEn: "The Red Notebook",
       titleJa: "赤いノート",
       body: {
         id: "Pesanan “itsumo no” tertulis di buku merah milik nenek.",
@@ -1158,6 +1214,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev3",
       title: "Foto 1994",
+      titleEn: "The 1994 Photograph",
       titleJa: "一九九四年の写真",
       body: {
         id: "Foto nenek dan perempuan berjaket biru; di belakangnya tertulis 03.03.",
@@ -1170,6 +1227,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev4",
       title: "Kesaksian Sato",
+      titleEn: "Sato's Testimony",
       titleJa: "佐藤さんの証言",
       body: {
         id: "Sato mengenali blend lama dan mengingat pelanggan berjaket biru yang datang setiap tahun.",
@@ -1182,6 +1240,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
     {
       id: "jejak-ja-sanji-ev5",
       title: "Surat Michiko",
+      titleEn: "Michiko's Letter",
       titleJa: "ミチコさんの手紙",
       body: {
         id: "Michiko menulis bahwa ia tidak bisa datang pada suatu tahun dan ingin minum kopi itu lagi.",
@@ -1194,6 +1253,7 @@ export const JA_KOMOREBI_SANJI: JejakCase = {
   ],
   deduction: {
     prompt: "Apa yang sebenarnya terjadi di Kedai Komorebi?",
+    promptEn: "What really happened at Komorebi Café?",
     promptJa: "こもれびで、本当は何があったのでしょうか。",
     timeline: [
       "jejak-ja-sanji-ev1",
